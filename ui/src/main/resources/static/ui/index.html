@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оболочка управления потоками</title>
+<!-- Адреса относительные, а не абсолютные от корня сервера: за обратным
+     прокси развёртывание обычно смонтировано под префиксом, и `/ui/app.css`
+     ушёл бы мимо него. Страница открывается как `<префикс>/ui/index.html`,
+     поэтому `app.css` и `app.js` — соседи, а `../webjars/` — каталог рядом с
+     `/ui/`. Адреса, которые нужны самому JavaScript, выводятся тем же
+     способом (см. deploymentBase в app.js). -->
+<link rel="stylesheet" href="app.css">
+<!-- Значок вкладки объявлен явно и лежит рядом со страницей: без объявления
+     браузер спрашивает `/favicon.ico` от корня сервера — мимо префикса прокси
+     и вне `/ui/**`, то есть в цепочку, требующую учётных данных. Значок
+     не меняется и ничего не сигналит: состояние потоков — на экранах (UI-21). -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+
+<!-- Шапка. Заголовок — «Синхронизатор», а не «консоль»: словом «консоль»
+     глоссарий называет способность `operator-console`, а не браузерного
+     клиента, и одно слово на два предмета читается как одно.
+
+     Поиск пары стоит ЗДЕСЬ и на каждом экране (UI-15). Довод не в раскладке:
+     поиск отвечает на вопрос «в каком потоке эта запись» (INSP-1), и
+     размещённый на одном верхнеуровневом экране он требует сначала дойти до
+     этого экрана — а оператор приходит с идентификатором записи откуда угодно,
+     в том числе с карточки другой пары. -->
+<header id="topbar" class="topbar hidden">
+  <span class="topbar-title">Синхронизатор</span>
+
+  <!-- Значки — inline SVG 24×24, одноцветные, наследующие currentColor.
+       Второго webjar'а ради набора иконок не заводится: единственная внешняя
+       зависимость оболочки — редактор Monaco, и вторая означала бы ещё одну
+       версию в каталоге, ещё один путь, разрешаемый локатором, и ещё один
+       повод, по которому страница может приехать без части себя. Наследование
+       цвета — не украшение: значок внутри выключенной кнопки обязан гаснуть
+       вместе с её текстом, иначе выключенный раздел читается как доступный. -->
+  <nav class="topbar-nav">
+    <button id="nav-health" type="button" class="nav-link"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 13h4l2-6 3 12 2.5-8 1.5 2H21"/></svg>Здоровье потоков</button>
+    <!-- Пометки НЕ одинаковы, и смешивать их нельзя. У словаря значений,
+         соответствий пользователей и разрешения конфликтов поверхности нет
+         вовсе: «ещё нет» здесь — правда. У отката курсора опроса адрес
+         существует и работает (`POST /api/console/flows/{id}/watermark-rewind`),
+         нет только экрана, — и «ещё нет» на нём сказало бы оператору неправду о
+         том, что развёртыванию доступно по runbook. Он поэтому не здесь, а
+         рядом с watermark на экране потока. -->
+    <button id="nav-dictionary" type="button" class="nav-link" disabled
+            title="Поверхности у словаря значений ещё нет: правки идут SQL по runbook">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/><path d="M6.5 9h2M15.5 9h2"/></svg>Словарь значений <span class="nav-note">ещё нет</span>
+    </button>
+    <button id="nav-users" type="button" class="nav-link" disabled
+            title="Поверхности у реестра соответствий пользователей ещё нет">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="10" r="2.2"/><path d="M15 19a4.6 4.6 0 0 1 5.5-3.6"/></svg>Соответствия пользователей <span class="nav-note">ещё нет</span>
+    </button>
+    <button id="nav-conflicts" type="button" class="nav-link" disabled
+            title="Разрешения конфликтов платформа ещё не делает: расхождение предъявляется">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v7M12 14v1"/><path d="M4.5 20h15L12 5.5z"/></svg>Разрешение конфликтов <span class="nav-note">ещё нет</span>
+    </button>
+  </nav>
+
+  <div class="topbar-search">
+    <label class="visually-hidden" for="pair-search-input">Пара по идентификатору записи</label>
+    <input type="text" id="pair-search-input" placeholder="идентификатор записи">
+    <button id="pair-search-button" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5 21 21"/></svg>Найти</button>
+  </div>
+
+  <span id="topbar-user" class="topbar-user"></span>
+  <button id="logout-button" type="button" class="button-link">Выйти</button>
+</header>
+
+<main id="app">
+
+  <!-- ЭКРАН: вход (UI-3) -->
+  <section id="view-login" class="view">
+    <form id="login-form" class="login-form">
+      <h1>Вход</h1>
+      <label>
+        Имя пользователя
+        <input type="text" id="login-username" autocomplete="username" required>
+      </label>
+      <label>
+        Пароль
+        <input type="password" id="login-password" autocomplete="current-password" required>
+      </label>
+      <button type="submit">Войти</button>
+      <p id="login-error" class="error-text hidden"></p>
+    </form>
+  </section>
+
+  <!-- ЭКРАН: здоровье потоков развёртывания — СТАРТОВЫЙ (UI-16, OPS-21).
+
+       Оператор приходит, не зная, какой поток его ждёт. Экран, требующий
+       сначала выбрать поток, требует у него тот самый ответ, за которым он
+       пришёл, — то же основание, по которому UI-15 вынес поиск пары на верхний
+       уровень.
+
+       Одно чтение на всё развёртывание (OPS-20), а не обход потоков по одному:
+       сложенное браузером было бы вторым определением того, что считать
+       открытым (OPS-1), и разошлось бы с представлением при первой правке
+       любого из них. Перечень потоков — раздел ЭТОГО экрана, а не
+       самостоятельный вход. -->
+  <section id="view-health" class="view hidden">
+    <div class="view-toolbar">
+      <h1>Здоровье потоков</h1>
+      <button id="refresh-health-button" type="button">Обновить</button>
+    </div>
+    <p id="health-error" class="error-text hidden"></p>
+    <!-- Пустая таблица не объясняет ни что такое поток, ни откуда он берётся
+         (UI-16.4). -->
+    <p id="health-empty" class="hint-text hidden">
+      В развёртывании не заведено ни одного потока, поэтому гореть нечему.
+      Поток — это одна пара систем и её выборки, описанные одним конфигурационным
+      документом; заводится он здесь же, кнопкой «Создать поток» в разделе
+      «Потоки», и начинает работу после того, как его документ сохранён и поток
+      запущен.
+    </p>
+    <div class="table-scroll">
+      <table id="health-table" class="health-table">
+        <thead>
+          <tr>
+            <th>Поток</th>
+            <th>Состояние</th>
+            <th>Инциденты</th>
+            <th>Худшая причина / порог</th>
+            <th>Master / восстановления</th>
+            <th>Решения</th>
+            <th>Требует человека</th>
+            <th>Первичная загрузка</th>
+            <th>Watermark</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="health-tbody"></tbody>
+      </table>
+    </div>
+
+    <!-- ТРИ ОГОВОРКИ (OPS-21). Не текст по вкусу: каждая называет то, о чём
+         число само по себе молчит, а умолчание читается как обратное
+         происходящему. -->
+    <div class="caveats">
+      <p id="health-caveat-threshold" class="hint-text"></p>
+      <p id="health-caveat-watermark" class="hint-text">
+        Продвинутый watermark не означает перенесённых изменений: курсор идёт
+        дальше независимо от того, чем кончилось применение, — включая запись,
+        оставленную в состоянии «требует человека» (CD-19, APL-8).
+      </p>
+      <p id="health-caveat-divergence" class="hint-text">
+        Расхождение обеих сторон предъявляется и не разрешается: такая пара
+        уходит в «требует человека» с инцидентом BOTH_SIDES_DIVERGED и ждёт
+        человека, а не платформы. Число в этой колонке — не очередь, которую
+        платформа разбирает.
+      </p>
+    </div>
+
+    <!-- РАЗДЕЛ: перечень потоков (UI-2.1). Отвечает на другой вопрос, чем
+         таблица выше: что стоит в расписании, есть ли документ и какой он
+         версии. -->
+    <section id="flows-section" class="flows-section">
+      <div class="view-toolbar">
+        <h2>Потоки</h2>
+        <button id="refresh-flows-button" type="button">Обновить</button>
+        <button id="create-flow-button" type="button">Создать поток</button>
+      </div>
+      <p id="flows-error" class="error-text hidden"></p>
+      <!-- ПРИЗНАК УСТАРЕВАНИЯ (UI-8, UI-16). Таблица здоровья выше тянется
+           сама, а этот перечень — нет: по его строкам выполняются действия, и
+           строка, уехавшая из-под курсора, приводит к действию не по тому
+           потоку. Две таблицы одного экрана расходятся из-за этого штатно, и
+           молчание о расхождении читается как согласие — поток, остановленный
+           платформой минуту назад, выше назван остановленным, а здесь
+           по-прежнему активен. -->
+      <p id="flows-stale" class="hint-text hidden">
+        Перечень устарел: поверхность отвечает не тем, что показано здесь. Сам
+        он не обновляется — по его строкам выполняются действия, и строка,
+        перестроившаяся под курсором, приводит к действию по потоку, который
+        только что уехал (UI-8). Нажмите «Обновить».
+      </p>
+      <div class="table-scroll">
+        <table id="flows-table" class="flows-table">
+          <thead>
+            <tr>
+              <th>Имя и идентификатор</th>
+              <th>Желаемое состояние</th>
+              <th>Конфигурация</th>
+              <th>Версия</th>
+              <th>Расписание</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="flows-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+
+  <!-- ЭКРАН: ответ поиска пары (UI-15).
+
+       Собственный экран, а не блок на чужом: ответ несёт таблицу попаданий,
+       попадания по открытым инцидентам, число найденного и охват поиска
+       (INSP-2, INSP-4), и на чужом экране всё это соперничало бы за место с
+       тем, ради чего тот экран открыт. -->
+  <section id="view-search" class="view hidden">
+    <div class="view-toolbar">
+      <button id="back-from-search-button" type="button" class="button-link">← Назад</button>
+      <h1 id="search-title">Пара по идентификатору записи</h1>
+    </div>
+    <p id="pair-search-error" class="error-text hidden"></p>
+    <!-- Молчание о полноте на экране поиска читается как полнота, поэтому
+         число называется; и вместе с ним — где искали и чего этот путь не
+         находит (INSP-2, INSP-3, INSP-4.2). -->
+    <p id="pair-search-summary" class="hint-text hidden"></p>
+    <p id="pair-search-empty" class="hint-text hidden"></p>
+    <div class="table-scroll">
+      <table id="pair-search-table" class="pair-search-table hidden">
+        <thead>
+          <tr>
+            <th>Поток</th><th>Выборка</th><th>Совпало на стороне</th>
+            <th>A</th><th>B</th><th>Состояние</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="pair-search-tbody"></tbody>
+      </table>
+    </div>
+    <div class="table-scroll">
+      <table id="pair-search-incidents-table" class="incidents-table hidden">
+        <thead>
+          <tr><th>Причина</th><th>Поток</th><th>Запись</th><th>Срабатываний</th><th>Деталь</th></tr>
+        </thead>
+        <tbody id="pair-search-incidents-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ЭКРАН: поток (документ, история, состояние) -->
+  <section id="view-flow" class="view hidden">
+    <div class="view-toolbar">
+      <button id="back-to-flows-button" type="button" class="button-link">← К здоровью потоков</button>
+      <!-- Имя потока, а там, где имени нет, — ярлык, выведенный из документа
+           (UI-22). Ярлык вычисляется при показе и не хранится нигде: сохранённый,
+           он расходится с документом при первой же правке сторон или выборок и
+           молчит об этом. -->
+      <h1 id="flow-title"></h1>
+      <span id="flow-name-derived" class="derived-note hidden"></span>
+      <!-- Идентификатор стоит рядом с именем всегда и доступен для копирования:
+           представления PostgreSQL (OPS-13) и runbook имени не знают, и оператор
+           переходит между двумя путями разбора по идентификатору и ни по чему
+           другому. -->
+      <code id="flow-id" class="flow-id"></code>
+      <button id="copy-flow-id-button" type="button" class="button-link">Копировать</button>
+    </div>
+
+    <div class="flow-state-bar">
+      <span id="flow-state-label"></span>
+      <span id="flow-divergence" class="badge badge-warning hidden">
+        расхождение: активен, расписание пусто
+      </span>
+      <button id="start-flow-button" type="button">Запустить</button>
+      <button id="stop-flow-button" type="button">Остановить</button>
+      <button id="rename-flow-button" type="button">Переименовать</button>
+      <button id="refresh-flow-button" type="button">Обновить</button>
+      <button id="delete-flow-button" type="button" class="button-danger">Удалить поток</button>
+    </div>
+    <p id="flow-action-error" class="error-text hidden"></p>
+
+    <nav class="flow-tabs">
+      <button id="tab-document" type="button" class="flow-tab flow-tab-active">Документ</button>
+      <button id="tab-history" type="button" class="flow-tab">История версий</button>
+      <!-- Ход синхронизации и разбор — та же оболочка, а не второй экран со
+           своей формой входа и своей базой адресов (OPS-1, UI-2.4). Прежний
+           запрет (UI-2.3) снят: его довод — «второй, частичный взгляд разошёлся
+           бы с operator-console» — перестал применяться ровно потому, что
+           взгляд стал один. -->
+      <button id="tab-progress" type="button" class="flow-tab">Ход синхронизации</button>
+      <button id="tab-incidents" type="button" class="flow-tab">
+        Инциденты
+        <span id="incidents-new-badge" class="badge badge-warning hidden"></span>
+      </button>
+      <button id="tab-journal" type="button" class="flow-tab">Журнал</button>
+      <!-- Покрытие — отдельная вкладка, а не панель внутри «Документа»
+           (UI-23): проход идёт минутами, панель исчезает при переключении, и
+           человек, ушедший посмотреть историю версий, теряет идущее
+           перечисление из виду. -->
+      <button id="tab-coverage" type="button" class="flow-tab">Покрытие</button>
+      <!-- Уничтоженное — журнал отброшенных значений потока по полю (OCC-1):
+           строки переживают пару (CR-8.3), и показанный только на карточке
+           журнал перенесённого удаления пропал бы ровно тогда, когда его
+           начинают искать. -->
+      <button id="tab-discarded" type="button" class="flow-tab">Уничтоженное</button>
+    </nav>
+
+    <!-- ВКЛАДКА: документ (UI-5, UI-6, UI-9) -->
+    <section id="tab-panel-document" class="tab-panel">
+      <div class="editor-toolbar">
+        <span id="document-version-label"></span>
+        <button id="validate-button" type="button">Проверить</button>
+        <button id="save-button" type="button">Сохранить</button>
+        <span id="save-disabled-reason" class="hint-text hidden"></span>
+        <button id="reload-document-button" type="button">Перечитать</button>
+      </div>
+      <!-- UI-12.5: «каталога нет» — обычное состояние и молчит; «каталог не
+           прочитан» сказано оператору, иначе пустой перечень читается как
+           «в системе нет таких полей». -->
+      <p id="hints-note" class="hint-text hidden"></p>
+      <!-- Заметка о свойстве документа — ИЗ ОТВЕТА ПОВЕРХНОСТИ (UI-20).
+           Посчитать её в браузере — одна строка: документ уже в редакторе,
+           ключа в нём нет. Это ровно то, что запрещено дважды: второе
+           вычисление того, что вычисляет платформа (D135), и вердикт оболочки
+           о документе (D133). Места в тексте она не помечает: не объявленный
+           порог нарушением НЕ является, документ без него поверхность
+           принимает. -->
+      <p id="threshold-note" class="hint-text hidden"></p>
+      <!-- Что эта вкладка не делает — сказано здесь, а не выясняется по
+           отсутствию реакции. -->
+      <aside id="document-tab-limits" class="aside-note">
+        Эта вкладка не проверяет документ сама и не знает схем внешних систем:
+        вердикт о документе выносит поверхность, подсказки же — из описания
+        документа и из каталога полей, объявленного оператором. Имя, которого
+        нет в каталоге, — обычное имя и сохраняется как любое другое; зелёный
+        пробный прогон не обещает, что приёмная система примет патч.
+      </aside>
+      <div id="editor-host" class="editor-host"></div>
+      <div id="violations-panel" class="violations-panel hidden">
+        <h2>Нарушения</h2>
+        <ul id="violations-list"></ul>
+      </div>
+
+      <!-- ПАНЕЛЬ: пробный прогон (UI-14).
+
+           Рядом с редактором, а не отдельной страницей: авторинг — это цикл
+           «правка → прогон → правка», уход на другую страницу его рвёт, а
+           перейти из строки результата в место документа можно только когда
+           документ на экране.
+
+           Считается по тексту, который сейчас в редакторе, а не по
+           сохранённому документу (UI-14.1), и показывается из ответа на
+           действие — сама панель не обновляется и таймеров не заводит
+           (UI-14.2, UI-8). Маркеров в документе не ставит: вердикт о документе
+           выносит поверхность и только она (D133, UI-5). -->
+      <section id="dry-run-panel" class="dry-run-panel">
+        <div class="dry-run-controls">
+          <label for="dry-run-selection">Выборка</label>
+          <input type="text" id="dry-run-selection">
+          <label for="dry-run-side">Сторона</label>
+          <select id="dry-run-side">
+            <option value="A">A</option>
+            <option value="B">B</option>
+          </select>
+          <label for="dry-run-record-id">Запись</label>
+          <input type="text" id="dry-run-record-id" placeholder="идентификатор в этой системе">
+          <button id="dry-run-button" type="button">Пробный прогон</button>
+        </div>
+        <p id="dry-run-error" class="error-text hidden"></p>
+        <!-- Прогон ничего не обещает о существовании нативных полей приёмника:
+             платформа не читает схем внешних систем (D9 и D10 сняты). -->
+        <p id="dry-run-summary" class="hint-text hidden"></p>
+        <div class="table-scroll">
+          <table id="dry-run-table" class="dry-run-table hidden">
+            <thead>
+            <tr>
+              <th>Ступень</th>
+              <th>Поле</th>
+              <th>Нативное имя</th>
+              <th>Значение</th>
+              <th>Исход</th>
+              <th>Чем получено</th>
+            </tr>
+            </thead>
+            <tbody id="dry-run-tbody"></tbody>
+          </table>
+        </div>
+        <p id="dry-run-links" class="hint-text hidden"></p>
+        <!-- Один раз на ответ, а не на каждое поле (DRY-17): утверждение о
+             механизме, а не вердикт о документе — в тексте ничего не
+             помечается (D133). -->
+        <p id="dry-run-attachments" class="hint-text hidden"></p>
+        <p id="dry-run-unpolled" class="hint-text hidden"></p>
+      </section>
+    </section>
+
+    <!-- ВКЛАДКА: ход синхронизации (OPS-14) -->
+    <section id="tab-panel-progress" class="tab-panel hidden">
+      <!-- Обновляется по таймеру: панель без действий, а наблюдение за
+           многочасовой загрузкой без этого превращается в долбёж по кнопке
+           (UI-8.3). Граница проходит по действиям, а не по экранам. -->
+      <p id="progress-error" class="error-text hidden"></p>
+
+      <h2>Пары</h2>
+      <!-- Раскладка называет числа, а карточка адресуется идентификатором пары
+           (UI-15): из числа перейти некуда, поэтому «Показать» разворачивает
+           перечень пар этого состояния, а уже из его строки ведёт переход в
+           карточку (OPS-19). Состояние DEFERRED даёт при этом ту же строку, что
+           v_deferred_stuck отдаёт пришедшему с psql, — с моментом, с которого
+           пара ждёт дольше всего. -->
+      <div class="table-scroll">
+        <table class="pairs-table">
+          <thead><tr><th>Состояние</th><th>Пар</th><th></th></tr></thead>
+          <tbody id="pairs-tbody"></tbody>
+        </table>
+      </div>
+      <!-- Перечень читается нажатием и нажатием же обновляется: числа над ним
+           тянутся сами каждые пять секунд, а строки — нет, и сказать это
+           обязательно, иначе снятая с состояния пара читается как всё ещё в нём. -->
+      <p id="state-pairs-note" class="hint-text hidden"></p>
+      <div class="table-scroll">
+        <table id="state-pairs-table" class="pairs-table hidden">
+          <thead>
+            <tr><th>Пара</th><th>Выборка</th><th>A</th><th>B</th><th>В состоянии с</th>
+              <th>Ждёт с</th><th></th></tr>
+          </thead>
+          <tbody id="state-pairs-tbody"></tbody>
+        </table>
+      </div>
+
+      <h2>Первичная загрузка</h2>
+      <p id="links-waiting" class="hint-text hidden">
+        Фаза связей ждёт: связь ищется среди пар потока целиком, поэтому до
+        конца чтения последней выборки связи не привязываются вовсе.
+      </p>
+      <div class="table-scroll">
+        <table class="loads-table">
+          <thead>
+            <tr><th>Выборка</th><th>Сторона</th><th>Scope</th><th>Прочитано</th><th>Записано</th><th>Состояние</th></tr>
+          </thead>
+          <tbody id="loads-tbody"></tbody>
+        </table>
+      </div>
+      <!-- Доли выполнения здесь нет и не будет: общего числа записей источника
+           платформа не знает, перечисление курсорное (OPS-14). -->
+      <p class="hint-text">
+        Доля выполнения не показывается: общего числа записей источника платформа
+        не знает — перечисление курсорное.
+      </p>
+
+      <h2>Watermark</h2>
+      <p class="hint-text" id="watermark-caveat">
+        Продвинутый watermark не означает перенесённых изменений: пока не выехала
+        применяющая половина, изменение уже спаренной записи обнаруживается,
+        засчитывается и пропускается, а watermark идёт дальше (CD-19).
+      </p>
+      <!-- Колонки «обнаружено» и «пропущено» делают CD-19 ЧИСЛОМ, а не только
+           текстом: «курсор ушёл вперёд» и «изменения перенесены» перестают
+           читаться как одно, когда рядом стоит, сколько записей цикл увидел и
+           сколько прошло мимо.
+
+           Источника у этих двух чисел сегодня НЕТ: `watermark` (V17) счётчиков
+           не несёт, а «прочитано»/«записано» принадлежат первичной загрузке, а
+           не опросу. Поэтому раскладка забрана из мокапа как есть, а числа —
+           константы, названные на экране заглушкой. Названные: неназванная
+           константа читается как измерение, то есть ровно то умолчание, которое
+           OPS-21 делает требованием на соседних числах. -->
+      <div class="table-scroll">
+        <table class="watermarks-table">
+          <thead>
+            <tr><th>Выборка</th><th>Сторона</th><th>Scope</th><th>Положение</th>
+              <th>Обнаружено</th><th>Пропущено</th><th>Последний опрос</th></tr>
+          </thead>
+          <tbody id="watermarks-tbody"></tbody>
+        </table>
+      </div>
+      <p id="watermark-counters-note" class="hint-text">
+        «Обнаружено» и «пропущено» — заглушка, а не измерение: счётчиков опроса
+        платформа сегодня не хранит, и эти два числа одинаковы у всех строк.
+      </p>
+      <!-- Откат курсора опроса — НЕ «ещё нет»: адрес существует и работает
+           (`POST /api/console/flows/{id}/watermark-rewind`, REWIND_WATERMARK),
+           нет только экрана. «Ещё нет» сказало бы оператору неправду о том, что
+           развёртыванию доступно по runbook. -->
+      <p id="watermark-rewind-note" class="hint-text">
+        Откат курсора опроса выполняется, но экрана у него пока нет: решение
+        принимается адресом POST /api/console/flows/{id}/watermark-rewind, с
+        границей и причиной, — так, как это описано в runbook.
+      </p>
+    </section>
+
+    <!-- ВКЛАДКА: инциденты (OPS-1, OPS-13) -->
+    <section id="tab-panel-incidents" class="tab-panel hidden">
+      <div class="view-toolbar">
+        <button id="refresh-incidents-button" type="button">Обновить</button>
+        <span id="incidents-decision-note" class="hint-text hidden"></span>
+      </div>
+      <!-- Сводка по причинам (UI-25, OPS-23). Каждое её число — число из ответа
+           поверхности: итог классификатора посчитан базой, а не сложен из строк
+           причин (одна пара бывает задета двумя причинами одного классификатора),
+           и раскладка по классификаторам приходит готовой. Сама не обновляется:
+           её строки несут переходы (UI-8). -->
+      <div id="incident-causes" class="incident-causes">
+        <h2>Причины</h2>
+        <p id="incident-causes-completeness" class="hint-text"></p>
+        <p id="incident-causes-caveat" class="hint-text">
+          Сводка и список ниже — два чтения: инцидент, поднятый или закрытый между
+          ними, попадает в одно и не попадает в другое, поэтому их числа не
+          сверяются. «Обновить» перечитывает оба.
+        </p>
+        <!-- Постоянная, а не по случаю (UI-26): «решение применено» говорит лишь,
+             что долги перечитывания поставлены, и молчание здесь возвращает ровно
+             то чтение, которое прогон по живым стендам измерил ложным. -->
+        <p id="incident-causes-decision-caveat" class="hint-text">
+          «Исполнение решения» — два числа, посчитанных поверхностью: сколько пар причины
+          ждут перечитывания, которое задолжало решение «повторить причину», и у скольких
+          причина сработала снова уже после него. Причина с открытыми парами, из которых
+          ни одна не ждёт перечитывания, — это причина, по которой платформа исполнила всё,
+          что была должна, и которая жива. Решение, отмеченное применённым, значит только,
+          что долги поставлены.
+        </p>
+        <p id="incident-causes-error" class="error-text hidden"></p>
+        <div class="table-scroll">
+          <table id="incident-causes-table" class="causes-table">
+            <thead>
+              <tr>
+                <th>Причина</th><th>Деталь</th><th>Пар</th><th>Срабатываний</th>
+                <th>Последнее</th><th>Исполнение решения</th><th>Что это значит</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="incident-causes-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <!-- Фильтр КЛИЕНТСКИЙ: список открытых инцидентов приезжает целиком, и
+           серверная фильтрация означала бы параметры у чтения, то есть вторую
+           дорогу к тому же вопросу. Цена — строка «показано N из M»: молчание о
+           полноте читается как полнота (тот же довод, которым INSP-2 обязывает
+           поиск называть охват), а у потока с тысячей открытых инцидентов
+           иного способа прочитать экран нет. -->
+      <div class="incidents-filter">
+        <label for="incidents-filter-cause">Причина</label>
+        <select id="incidents-filter-cause"><option value="">все</option></select>
+        <label for="incidents-filter-level">Уровень</label>
+        <select id="incidents-filter-level">
+          <option value="">все</option>
+          <option value="PAIR">запись</option>
+          <option value="FLOW">поток</option>
+        </select>
+        <label for="incidents-filter-selection">Выборка</label>
+        <select id="incidents-filter-selection"><option value="">все</option></select>
+        <label for="incidents-sort">Порядок</label>
+        <select id="incidents-sort">
+          <option value="last">по последнему срабатыванию</option>
+          <option value="occurrences">по числу срабатываний</option>
+          <option value="cause">по причине</option>
+        </select>
+        <!-- Условие «одна причина» выставляется переходом из сводки и видно как
+             действующее: суженный список без него читается как весь (UI-18). -->
+        <span id="incidents-filter-one-cause" class="filter-condition hidden">
+          <span id="incidents-filter-one-cause-label" class="filter-condition-label"></span>
+          <button id="incidents-filter-one-cause-clear" type="button" class="button-link">снять</button>
+        </span>
+        <span id="incidents-shown" class="hint-text"></span>
+      </div>
+      <!-- Переход, после которого не показано ни одной строки, — не отказ
+           перехода: причина закрылась между двумя чтениями (UI-25.5). -->
+      <p id="incidents-cause-empty" class="hint-text hidden">
+        Строк этой причины в прочитанном списке нет: она могла закрыться после
+        того, как была прочитана сводка. «Обновить» перечитает сводку и список.
+      </p>
+      <p id="incidents-bulk-note" class="hint-text">
+        Массового решения по причине здесь пока нет: адреса, принимающего одно
+        решение сразу на все пары одной причины, поверхность не предлагает, —
+        решение принимается по строке.
+      </p>
+      <p id="incidents-error" class="error-text hidden"></p>
+      <!-- Сам не обновляется: по строкам этого списка оператор нажимает, а
+           страница, перестроившаяся под курсором, приводит к действию по строке,
+           которая только что уехала (UI-8). О новых сообщает признак на вкладке. -->
+      <div class="table-scroll">
+        <table id="incidents-table" class="incidents-table">
+          <thead>
+            <tr>
+              <th>Причина</th><th>Уровень</th><th>Запись</th><th>Двойник</th>
+              <th>Срабатываний</th><th>Последнее</th><th>Деталь</th><th>Последнее решение</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="incidents-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА: журнал и история сохранений на одной ленте (OPS-12.2) -->
+    <section id="tab-panel-journal" class="tab-panel hidden">
+      <p id="journal-error" class="error-text hidden"></p>
+      <div class="table-scroll">
+        <table class="journal-table">
+          <thead><tr><th>Когда</th><th>Что</th><th>Кто</th><th>Причина</th><th>Источник</th></tr></thead>
+          <tbody id="journal-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА: уничтоженные значения потока (OCC-1). Только показ: решений
+         по конфликтам здесь нет (D153), писатель журнала — такт (CR-8). -->
+    <section id="tab-panel-discarded" class="tab-panel hidden">
+      <div class="view-toolbar">
+        <label for="discarded-since">С момента</label>
+        <input type="text" id="discarded-since" placeholder="ISO-8601; пусто — за 30 дней">
+        <button id="discarded-refresh-button" type="button">Показать</button>
+      </div>
+      <p id="discarded-error" class="error-text hidden"></p>
+      <p id="discarded-summary" class="hint-text"></p>
+      <div class="table-scroll">
+        <table class="pair-table">
+          <thead><tr><th>Поле</th><th>Момент</th><th>Событие</th><th>Пара</th>
+            <th>Отброшенное значение</th><th>Запись</th></tr></thead>
+          <tbody id="discarded-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА: покрытие маппинга (UI-23, UI-24).
+
+         Собственных суждений о покрытии вкладка не выносит: и накопленное, и
+         его разрешение приходят с поверхности (D135, UI-5). Она не разрешает
+         значения через словарь сама и не помечает место в документе
+         нарушением — непокрытое значение нарушением НЕ является.
+
+         Таймеров не заводит: страница перечисления — обращение к чужой
+         системе, и делается оно только явным действием (UI-8.1). -->
+    <section id="tab-panel-coverage" class="tab-panel hidden">
+      <p id="coverage-error" class="error-text hidden"></p>
+      <!-- Признак идущего перечисления. Он же объясняет отключённую кнопку
+           «Сохранить» на вкладке документа — ДО нажатия, а не после отказа
+           поверхности (UI-23.1, D146). -->
+      <p id="coverage-running" class="hint-text hidden"></p>
+      <div class="coverage-controls">
+        <label for="coverage-selection">Выборка</label>
+        <input type="text" id="coverage-selection">
+        <label for="coverage-side">Сторона</label>
+        <select id="coverage-side">
+          <option value="A">A</option>
+          <option value="B">B</option>
+        </select>
+        <button id="coverage-start-button" type="button">Начать перечисление</button>
+        <button id="coverage-page-button" type="button">Следующая страница</button>
+        <button id="coverage-cancel-button" type="button">Отменить</button>
+        <button id="coverage-refresh-button" type="button">Перечитать отчёт</button>
+      </div>
+      <!-- Асимметрия двух утверждений (UI-24): «перечислено N» — форма этого
+           правила, а «сколько всего» не называется никогда: поверхность его не
+           сообщает, и вычислить его оболочке неоткуда. -->
+      <p id="coverage-status" class="hint-text hidden"></p>
+      <!-- Пустой перечень на незавершённом перечислении читается как «пока
+           ничего не найдено», и только доведённое до конца вправе сказать, что
+           непокрытого нет. -->
+      <p id="coverage-nothing-found" class="hint-text hidden"></p>
+
+      <div class="table-scroll">
+        <table id="coverage-uncovered-table" class="coverage-table hidden">
+          <thead>
+          <tr><th>Что</th><th>Поле</th><th>Сторона</th><th>Значение</th>
+            <th>Записей</th><th>Пример</th></tr>
+          </thead>
+          <tbody id="coverage-uncovered-tbody"></tbody>
+        </table>
+      </div>
+
+      <h2 id="coverage-absences-heading" class="hidden">Где значения не оказалось</h2>
+      <div class="table-scroll">
+        <table id="coverage-absences-table" class="coverage-table hidden">
+          <thead>
+          <tr><th>Поле</th><th>Сторона</th><th>Записей без значения</th><th>Пример</th></tr>
+          </thead>
+          <tbody id="coverage-absences-tbody"></tbody>
+        </table>
+      </div>
+
+      <h2 id="coverage-sites-heading" class="hidden">Места документа</h2>
+      <div class="table-scroll">
+        <table id="coverage-sites-table" class="coverage-table hidden">
+          <thead>
+          <tr><th>Место</th><th>Срабатываний</th></tr>
+          </thead>
+          <tbody id="coverage-sites-tbody"></tbody>
+        </table>
+      </div>
+
+      <p id="coverage-defaults" class="hint-text hidden"></p>
+
+      <!-- Почему строка отчёта никуда не переводит: указатели адресуют
+           сохранённый документ той версии, против которой считалось покрытие,
+           а в редакторе может лежать другой (UI-23.2). Молчание об этом
+           читается как «переход сломан». -->
+      <p id="coverage-navigation-note" class="hint-text hidden"></p>
+
+      <!-- Четыре оговорки — текстом с поверхности (COV-17). -->
+      <ul id="coverage-caveats" class="coverage-caveats"></ul>
+
+      <h2>Что видно без единого чтения</h2>
+      <p class="hint-text">
+        Ответ ценой в ноль чтений показан отдельно от перечисления выборки:
+        какое из двух действий сейчас тратится, должно быть видно заранее.
+      </p>
+      <button id="coverage-static-button" type="button">Показать</button>
+      <div class="table-scroll">
+        <table id="coverage-static-table" class="coverage-table hidden">
+          <thead>
+          <tr><th>Выборка</th><th>Не везёт ни одно направление</th><th>Приёмник не пишет</th></tr>
+          </thead>
+          <tbody id="coverage-static-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА: история версий (UI-7) -->
+    <section id="tab-panel-history" class="tab-panel hidden">
+      <div class="table-scroll">
+        <table class="revisions-table">
+          <thead>
+            <tr><th>Версия</th><th>Создана</th><th></th></tr>
+          </thead>
+          <tbody id="revisions-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+
+  <!-- ЭКРАН: карточка пары (INSP-5 — INSP-13).
+
+       Адресуется идентификатором пары, а не парой «поток плюс запись»: второй
+       адрес того же экрана — второе место, где решается, что считать состоянием
+       пары (UI-15).
+
+       Ни одного действия над парой (INSP-13): только чтение, явное обновление и
+       переходы. entity_pair — единственная запись о том, что с чем спарено,
+       восстановить её из двух систем нечем (F13), а решение оператора уже имеет
+       единственный путь — вставку resolution (D57, D71).
+
+       Сама не обновляется и таймеров не заводит: перестроившись под курсором,
+       карточка уводит переход на строку, которой уже нет, — а переходы отсюда
+       ведут во внешние системы, то есть промах стоит открытой не той записи
+       (INSP-10, UI-8). -->
+  <section id="view-pair" class="view hidden">
+    <!-- ЛИПКАЯ ШАПКА (UI-17): несёт то, что нельзя терять при прокрутке —
+         поток, состояние пары, обе отметки времени ПОРОЗНЬ (INSP-10; набираются
+         они в разные моменты, и общая соврала бы про обе) и признак того, что
+         пара подавлена под версией документа, отличной от работающей
+         (INSP-6). -->
+    <div id="pair-sticky" class="pair-sticky">
+      <div class="view-toolbar">
+        <button id="back-from-pair-button" type="button" class="button-link">← Назад</button>
+        <h1 id="pair-title"></h1>
+        <button id="pair-refresh-button" type="button">Обновить</button>
+      </div>
+      <div class="pair-state-bar">
+        <span id="pair-flow"></span>
+        <span id="pair-state"></span>
+        <span id="pair-stored-at" class="hint-text"></span>
+      </div>
+      <p id="pair-state-note" class="hint-text hidden"></p>
+      <p id="pair-error" class="error-text hidden"></p>
+    </div>
+
+    <!-- ДВЕ КОЛОНКИ (UI-17.1): слева — чем пара ЯВЛЯЕТСЯ (записи обеих сторон,
+         инциденты, живое чтение), справа — что платформа о ней ПОМНИТ (снапшот,
+         чего ждёт, состояние связей). Инцидент о значении поля и это же поле в
+         снапшоте обязаны читаться одновременно, а не последовательной
+         прокруткой.
+
+         Ни одного действия над парой (INSP-13) здесь нет и не появляется. -->
+    <div class="pair-columns">
+
+      <div id="pair-column-left" class="pair-column pair-column-left">
+        <h2>Записи</h2>
+        <div class="pair-sides">
+          <div id="pair-side-a" class="pair-side"></div>
+          <div id="pair-side-b" class="pair-side"></div>
+        </div>
+        <!-- Прежние номера записей, пересозданных восстановлением (UI-27,
+             INSP-17): о пропавшей записи оператор знает только её старый
+             номер. Ответ поверхности, а не вычисление оболочки. -->
+        <p id="pair-former-numbers" class="hint-text hidden"></p>
+
+        <h2>Инциденты</h2>
+        <div class="table-scroll">
+          <table class="incidents-table">
+            <thead>
+              <tr><th>Причина</th><th>Срабатываний</th><th>Последнее</th><th>Деталь</th>
+                <th>Последнее решение</th><th></th></tr>
+            </thead>
+            <tbody id="pair-incidents-tbody"></tbody>
+          </table>
+        </div>
+        <p id="pair-closed-incidents" class="hint-text"></p>
+        <button id="pair-closed-incidents-button" type="button" class="button-link hidden">
+          Показать закрытые
+        </button>
+        <div class="table-scroll">
+          <table id="pair-closed-table" class="incidents-table hidden">
+            <thead><tr><th>Причина</th><th>Закрыт</th><th>Деталь</th></tr></thead>
+            <tbody id="pair-closed-tbody"></tbody>
+          </table>
+        </div>
+
+        <h2>Живое чтение</h2>
+        <!-- Отдельным действием, а не при открытии карточки: карточку открывают
+             чаще всего тогда, когда одна из систем не отвечает, и открытие, идущее
+             в обе системы, падало бы ровно на том случае, ради которого его открыли
+             (INSP-8). -->
+        <div class="view-toolbar">
+          <button id="pair-live-button" type="button">Прочитать обе стороны</button>
+          <span id="pair-live-at" class="hint-text"></span>
+        </div>
+        <p id="pair-live-error" class="error-text hidden"></p>
+        <!-- Исход стороны — текстом, её ответ — редактором только для чтения:
+             нативная запись бывает в сотню полей, и читать её помогают
+             отступы, подсветка и сворачивание, а не сплошная строка. -->
+        <div class="pair-sides">
+          <div class="pair-live-side">
+            <div id="pair-live-a" class="pair-side"></div>
+            <div id="pair-live-a-payload" class="live-payload-host hidden"></div>
+          </div>
+          <div class="pair-live-side">
+            <div id="pair-live-b" class="pair-side"></div>
+            <div id="pair-live-b-payload" class="live-payload-host hidden"></div>
+          </div>
+        </div>
+
+        <h2>Сравнение</h2>
+        <!-- Чем разошлись снапшот и обе стороны и что с каждым полем сделает
+             следующий такт (OCC-5). Считает поверхность — тем же кодом, каким
+             считает такт (D135), из этих же двух живых ответов; оболочка ни
+             исхода, ни вердикта не выводит. Сторона, не ответившая записью,
+             названа, и с ней ничего не сравнивается (OCC-5.3). Решения по
+             остатку подаются отсюда (INSP-13, D153): только здесь известны
+             хэши показанного, которые они несут (DEC-6). -->
+        <p id="pair-comparison-note" class="hint-text"></p>
+        <div class="table-scroll">
+          <table id="pair-comparison-table" class="pair-table hidden">
+            <thead><tr><th>Поле</th><th>Исход сравнения</th><th>Что сделает такт</th><th></th></tr></thead>
+            <tbody id="pair-comparison-tbody"></tbody>
+          </table>
+        </div>
+
+        <h2>Решения по паре</h2>
+        <!-- Решение — строка resolution и ничего больше (D57, D71): карточка её
+             вставляет, пару двигает такт потока под его блокировкой (OPS-8). Две
+             разрушительные формы несут хэши того, что показал блок сравнения выше,
+             и устаревают, если такт найдёт другое (DEC-6); причина для них
+             обязательна и хранится в решении (DEC-8). Отказ при подаче — ответ
+             поверхности, показанный как есть. -->
+        <div class="view-toolbar">
+          <label for="pair-decision-reason">Почему</label>
+          <input id="pair-decision-reason" type="text" placeholder="обязательно для «Оставить» и «Перенести удаление»">
+          <button id="pair-carry-deletion-button" type="button" class="hidden">Перенести удаление</button>
+          <button id="pair-reread-button" type="button">Перечитать пару</button>
+        </div>
+        <p id="pair-decision-note" class="hint-text hidden"></p>
+        <p id="pair-decision-error" class="error-text hidden"></p>
+        <div class="table-scroll">
+          <table id="pair-decisions-table" class="pair-table hidden">
+            <thead><tr><th>Форма</th><th>Принято</th><th>Забрано тактом</th><th>Судьба</th></tr></thead>
+            <tbody id="pair-decisions-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="pair-column-right" class="pair-column pair-column-right">
+        <h2>Снапшот</h2>
+        <p id="pair-snapshot-note" class="hint-text"></p>
+        <div class="table-scroll">
+          <table class="pair-table">
+            <thead><tr><th>Каноническое поле</th><th>Значение</th></tr></thead>
+            <tbody id="pair-snapshot-tbody"></tbody>
+          </table>
+        </div>
+
+        <h2>Уничтоженные значения</h2>
+        <!-- Журнал того, что платформа уничтожила по объявленному правилу
+             (OCC-1, D52, CR-8): отвечает «почему у поля это значение» там, где
+             она что-то отбросила, и только там. Неподтверждённая строка —
+             решение без подтверждённой записи, а не потерянное значение
+             (CR-8.2). Пустой журнал сказан словами (OCC-1.4). -->
+        <p id="pair-discarded-note" class="hint-text"></p>
+        <div class="table-scroll">
+          <table id="pair-discarded-table" class="pair-table hidden">
+            <thead><tr><th>Поле</th><th>Событие</th><th>Момент</th><th>Отброшенное значение</th>
+              <th>Запись</th></tr></thead>
+            <tbody id="pair-discarded-tbody"></tbody>
+          </table>
+        </div>
+
+        <h2>Чего ждёт</h2>
+        <div class="table-scroll">
+          <table class="pair-table">
+            <thead><tr><th>Зависимость</th><th>Ждёт с</th></tr></thead>
+            <tbody id="pair-waits-tbody"></tbody>
+          </table>
+        </div>
+
+        <h2>Связи</h2>
+        <p id="pair-links-note" class="hint-text"></p>
+
+        <h2>Вложения</h2>
+        <!-- Сторонами, а не сведёнными в пары «это соответствует тому»:
+             соответствие вычисляется по хэшу и не хранится (LINK-28), так что
+             сведённый показ был бы вторым вычислением того, что вычисляет
+             задание, — и первым, которое разойдётся с ним молча (INSP-15.2). -->
+        <div class="table-scroll">
+          <table id="pair-attachments-table" class="pair-table hidden">
+            <thead><tr><th>Сторона</th><th>Файл</th><th>Идентификатор</th><th>Размер</th>
+              <th>Состояние</th></tr></thead>
+            <tbody id="pair-attachments-tbody"></tbody>
+          </table>
+        </div>
+        <p id="pair-attachments-note" class="hint-text"></p>
+
+        <h2>Адрес карточки</h2>
+        <!-- Карточка адресуется идентификатором ПАРЫ, и второго адреса у неё
+             нет: адрес вида «поток плюс запись» был бы вторым местом, где
+             решается, что считать состоянием пары (UI-15). -->
+        <p id="pair-address" class="hint-text"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Диалог сравнения документов (UI-6.1, UI-6.8) -->
+  <section id="view-diff" class="view hidden">
+    <div class="view-toolbar">
+      <button id="close-diff-button" type="button" class="button-link">← Назад</button>
+      <h1 id="diff-title">Сравнение документов</h1>
+    </div>
+    <p id="diff-explanation" class="hint-text"></p>
+    <div id="diff-editor-host" class="editor-host"></div>
+    <div class="editor-toolbar">
+      <button id="diff-resubmit-button" type="button" class="hidden">Подать снова</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- Без номера версии в пути: его подставляет webjars-locator-lite, поэтому
+     версия Monaco записана единственный раз — в gradle/libs.versions.toml. -->
+<script src="../webjars/monaco-editor/min/vs/loader.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "deletions",
+  "description": "Whether this flow carries a deletion confirmed by reconciliation to the opposite side (DEL-13, F9). Flow level, because a flow either carries deletions or does not; today every flow of this repository has one selection, so a per-selection difference is latent, and a flow whose selections disagree about what a deletion means has to be split rather than configured. Off unless declared, and the declaration is what schedules the reconciliation pass at all: a flow that says nothing pays for this capability neither in the flow's advisory lock nor in reads of its external systems. Neither the reconciliation interval nor its read budget is declared here — those answer 'how much are these nodes willing to read', which is the deployment's question and the same one CD-13 answers for the poll interval (DEL-6).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["transferDeletions"],
+  "properties": {
+    "transferDeletions": {
+      "description": "Default: absent, which is off. True makes this flow reconcile both of its sides against its pairs and carry a confirmed, uncontested deletion to the opposite side — where the flow writes at all (DEL-11). Required inside the section rather than optional, so that a section that is present and a flow that carries deletions are the same thing: a section saying nothing would have to be read as one of the two, and both readings are wrong somewhere.",
+      "type": "boolean"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "skipRules",
+  "description": "Conditional record-skipping for one selection (F4), each rule optionally asymmetric between the two sync directions (D106).",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["condition"],
+    "properties": {
+      "condition": {
+        "description": "JSONata boolean expression over the record being considered.",
+        "type": "string",
+        "minLength": 1
+      },
+      "appliesTo": {
+        "description": "Which direction the rule suppresses; absent means both, the symmetric and safe reading (D106).",
+        "enum": ["bothDirections", "toOwn", "toExternal"]
+      }
+    }
+  }
+}

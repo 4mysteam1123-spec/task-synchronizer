@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "incidentThreshold",
+  "description": "How many distinct pairs one cause may hold before this flow stops itself (OPS-11). Flow level, because a flow that keeps breaking on one cause does the same thing every tick across all of its selections, and stopping one selection while leaving the flow active produces exactly the discrepancy between desired state and schedule that the platform presents elsewhere as a fault. The whole section is optional and its absence means no threshold: a default would make a version upgrade change how a running deployment behaves.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["pairsPerCause"],
+  "properties": {
+    "pairsPerCause": {
+      "description": "Distinct pairs, counted against one cause over this flow's open incidents. One number rather than two, because a burst within a tick and a trickle over a day are the same fact — later ticks break on the same thing — and the accumulated count catches both. It resets itself when the cause closes, so nothing has to zero it.",
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

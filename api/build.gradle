@@ -1,0 +1,25 @@
+plugins {
+    id 'java-library'
+}
+
+// Поверхность управления потоком: единственный модуль, приносящий в
+// развёртывание веб-слой и аутентификацию. Отдельный модуль, а не контроллеры в
+// `app`, по той же форме, которой следуют коннекторы (D6, F2): интеграция —
+// это модуль плюс одна строка в `app` и `settings.gradle`, а `app` остаётся
+// списком бинов, который читается целиком за минуту.
+dependencies {
+    api project(':core')
+    // `api`, а не `implementation`: конфигурация Spring, поднимающая эту
+    // поверхность, живёт в `app` (как у коннекторов), и ей нужны те же типы.
+    api libs.spring.boot.starter.web
+    api libs.spring.boot.starter.security
+    api libs.springdoc.openapi.webmvc
+
+    testImplementation libs.junit.jupiter
+    testImplementation libs.assertj.core
+    testImplementation libs.spring.boot.starter.test
+    // Ресурсы поверхности проверяются над той же перенесённой схемой, что и всё
+    // остальное: контейнер приходит фикстурой из `core`, а не вторым его
+    // экземпляром здесь.
+    testImplementation testFixtures(project(':core'))
+}

@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./gradlew build)",
+      "Bash(./gradlew test)",
+      "Bash(./gradlew test:*)",
+      "Bash(./gradlew run)",
+      "Bash(./gradlew :core:build)",
+      "Bash(./gradlew :core:test)",
+      "Bash(./gradlew :core:test:*)",
+      "Bash(./gradlew :core:generateJooq)",
+      "Bash(./gradlew :core:dependencies)",
+      "Bash(./gradlew :app:build)",
+      "Bash(./gradlew :app:test)",
+      "Bash(./gradlew :app:test:*)",
+      "Bash(./gradlew :app:bootRun)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ],
+    "deny": []
+  }
+}

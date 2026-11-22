@@ -1,0 +1,1 @@
+{"$id":"1","innerException":null,"message":"VS800075: The project with id 'b7616072-e1c5-6fa9-e4e9-953a3ec2b404' does not exist, or you do not have permission to access it.","typeName":"Microsoft.TeamFoundation.Core.WebApi.ProjectDoesNotExistException, Microsoft.TeamFoundation.Core.WebApi","typeKey":"ProjectDoesNotExistException","errorCode":0,"eventId":3000}

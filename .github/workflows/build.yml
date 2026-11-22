@@ -1,0 +1,38 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read Java toolchain version
+        id: java-toolchain
+        run: |
+          version=$(grep -oP '(?<=^javaToolchain = ")[^"]+' gradle/libs.versions.toml)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ steps.java-toolchain.outputs.version }}
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      # `build` already runs `check`, which depends on `test` — no separate
+      # test step needed.
+      - name: Build
+        run: ./gradlew build
+
+      # N4: fail on any dependency whose license is not on the allow-list in
+      # config/allowed-licenses.json. Kept as its own step so a licensing
+      # failure is legible as such, rather than buried in a build log.
+      - name: Check dependency licenses
+        run: ./gradlew checkLicense

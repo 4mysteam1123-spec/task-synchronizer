@@ -1,0 +1,1 @@
+{"content":[{"code":"worklog","name":"Учет рабочего времени","type":"dictionary","required":false,"multipleValues":true},{"code":"path","name":"Цепочка родителей","type":"object","required":false,"multipleValues":false},{"code":"checklists","name":"Чек-лист","type":"dictionary","required":false,"multipleValues":true}],"number":2,"totalElements":43,"totalPages":3,"size":3}

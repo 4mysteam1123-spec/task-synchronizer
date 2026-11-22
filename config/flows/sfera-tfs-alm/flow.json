@@ -1,0 +1,809 @@
+{
+  "sides": {
+    "A": {
+      "connector": "sferaTasks",
+      "own": true,
+      "polled": false
+    },
+    "B": {
+      "connector": "msTfs"
+    }
+  },
+  "deferredWork": {
+    "ttl": "P7D",
+    "sweepInterval": "PT15M"
+  },
+  "selections": {
+    "almSupport": {
+      "scope": {
+        "A": {
+          "query": "type in (\"issue\")"
+        },
+        "B": {
+          "teamProject": "ALM-Support",
+          "workItemTypes": [
+            "Issue"
+          ]
+        }
+      },
+      "skipRules": [],
+      "mappings": {
+        "A": {
+          "canonFields": {
+            "activity": {
+              "kind": "scalar"
+            },
+            "actualSprint": {
+              "kind": "scalar"
+            },
+            "affectedUser": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "analysis": {
+              "kind": "scalar"
+            },
+            "area": {
+              "kind": "scalar"
+            },
+            "assignee": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "conversationId": {
+              "kind": "scalar"
+            },
+            "correctiveActionActualResolution": {
+              "kind": "scalar"
+            },
+            "correctiveActionPlan": {
+              "kind": "scalar"
+            },
+            "description": {
+              "kind": "scalar"
+            },
+            "estimation": {
+              "kind": "scalar"
+            },
+            "incidentCategory": {
+              "kind": "scalar"
+            },
+            "incidentDuration": {
+              "kind": "scalar"
+            },
+            "incidentSource": {
+              "kind": "scalar"
+            },
+            "integrationBuild": {
+              "kind": "scalar"
+            },
+            "issueType": {
+              "kind": "scalar"
+            },
+            "itsIncident": {
+              "kind": "scalar"
+            },
+            "itsRFC": {
+              "kind": "scalar"
+            },
+            "label": {
+              "kind": "scalar"
+            },
+            "localizationLanguage": {
+              "kind": "scalar"
+            },
+            "name": {
+              "kind": "scalar"
+            },
+            "originalEstimate": {
+              "kind": "scalar"
+            },
+            "originator": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "priority": {
+              "kind": "scalar"
+            },
+            "prodExpectedDate": {
+              "kind": "scalar"
+            },
+            "product": {
+              "kind": "scalar"
+            },
+            "rank": {
+              "kind": "scalar"
+            },
+            "reason": {
+              "kind": "scalar"
+            },
+            "relatedRiskId": {
+              "kind": "scalar"
+            },
+            "resolvedReason": {
+              "kind": "scalar"
+            },
+            "serviceInSSP": {
+              "kind": "scalar"
+            },
+            "severity": {
+              "kind": "scalar"
+            },
+            "status": {
+              "kind": "scalar"
+            },
+            "storyPoints": {
+              "kind": "scalar"
+            },
+            "subCategory": {
+              "kind": "scalar"
+            },
+            "tag": {
+              "kind": "scalar"
+            },
+            "targetResolveDate": {
+              "kind": "scalar"
+            },
+            "tempChangedBy": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "type": {
+              "kind": "scalar"
+            },
+            "workItemId": {
+              "kind": "scalar"
+            },
+            "workLogRemain": {
+              "kind": "scalar"
+            }
+          },
+          "read": {
+            "activity": "activity",
+            "actualSprint": "actualSprint",
+            "affectedUser": [
+              {
+                "nativeField": "affectedUser",
+                "expression": "$resolveUser(affectedUser, 'login')"
+              }
+            ],
+            "analysis": "analysis",
+            "area": "area",
+            "assignee": [
+              {
+                "nativeField": "assignee",
+                "expression": "$resolveUser(assignee, 'login')"
+              }
+            ],
+            "conversationId": "conversationId",
+            "correctiveActionActualResolution": "correctiveActionActualResolution",
+            "correctiveActionPlan": "correctiveActionPlan",
+            "description": "description",
+            "estimation": "estimation",
+            "incidentCategory": "incidentCategory",
+            "incidentDuration": "incidentDuration",
+            "incidentSource": "incidentSource",
+            "integrationBuild": "integrationBuild",
+            "issueType": "issueType",
+            "itsIncident": "itsIncident",
+            "itsRFC": "itsRFC",
+            "label": "label",
+            "localizationLanguage": "localizationLanguage",
+            "name": "name",
+            "originalEstimate": "originalEstimate",
+            "originator": [
+              {
+                "nativeField": "originator",
+                "expression": "$resolveUser(originator, 'login')"
+              }
+            ],
+            "priority": "priority",
+            "prodExpectedDate": "prodExpectedDate",
+            "product": "product",
+            "rank": "rank",
+            "reason": "reason",
+            "relatedRiskId": "relatedRiskId",
+            "resolvedReason": "resolvedReason",
+            "serviceInSSP": "serviceInSSP",
+            "severity": "severity",
+            "status": "status",
+            "storyPoints": "storyPoints",
+            "subCategory": "subCategory",
+            "tag": "tag",
+            "targetResolveDate": "targetResolveDate",
+            "tempChangedBy": [
+              {
+                "nativeField": "tempChangedBy",
+                "expression": "$resolveUser(tempChangedBy, 'login')"
+              }
+            ],
+            "type": "type",
+            "workItemId": "workItemId",
+            "workLogRemain": "workLogRemain"
+          },
+          "write": {
+            "activity": "activity",
+            "actualSprint": "actualSprint",
+            "affectedUser": [
+              {
+                "nativeField": "affectedUser",
+                "expression": "$resolveUser($, 'login')"
+              }
+            ],
+            "analysis": "analysis",
+            "area": "area",
+            "assignee": [
+              {
+                "nativeField": "assignee",
+                "expression": "$resolveUser($, 'login')"
+              }
+            ],
+            "conversationId": "conversationId",
+            "correctiveActionActualResolution": "correctiveActionActualResolution",
+            "correctiveActionPlan": "correctiveActionPlan",
+            "description": "description",
+            "estimation": "estimation",
+            "incidentCategory": "incidentCategory",
+            "incidentDuration": "incidentDuration",
+            "incidentSource": "incidentSource",
+            "integrationBuild": "integrationBuild",
+            "issueType": "issueType",
+            "itsIncident": "itsIncident",
+            "itsRFC": "itsRFC",
+            "label": "label",
+            "localizationLanguage": "localizationLanguage",
+            "name": "name",
+            "originalEstimate": "originalEstimate",
+            "originator": [
+              {
+                "nativeField": "originator",
+                "expression": "$resolveUser($, 'login')"
+              }
+            ],
+            "priority": "priority",
+            "prodExpectedDate": "prodExpectedDate",
+            "product": "product",
+            "rank": "rank",
+            "reason": "reason",
+            "relatedRiskId": "relatedRiskId",
+            "resolvedReason": "resolvedReason",
+            "serviceInSSP": "serviceInSSP",
+            "severity": "severity",
+            "status": "status",
+            "storyPoints": "storyPoints",
+            "subCategory": "subCategory",
+            "tag": "tag",
+            "targetResolveDate": "targetResolveDate",
+            "tempChangedBy": [
+              {
+                "nativeField": "tempChangedBy",
+                "expression": "$resolveUser($, 'login')"
+              }
+            ],
+            "type": "type",
+            "workItemId": "workItemId",
+            "workLogRemain": "workLogRemain"
+          }
+        },
+        "B": {
+          "enumMap": {
+            "type": {
+              "Issue": "issue"
+            }
+          },
+          "canonFields": {
+            "activatedBy": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "activatedDate": {
+              "kind": "scalar"
+            },
+            "activity": {
+              "kind": "scalar"
+            },
+            "actualSprint": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "affectedUser": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "analysis": {
+              "kind": "scalar"
+            },
+            "area": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "assignee": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "authorizedAs": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "authorizedDate": {
+              "kind": "scalar"
+            },
+            "boardColumn": {
+              "kind": "scalar"
+            },
+            "boardColumnDone": {
+              "kind": "scalar"
+            },
+            "boardLane": {
+              "kind": "scalar"
+            },
+            "closedBy": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "closedDate": {
+              "kind": "scalar"
+            },
+            "conversationId": {
+              "kind": "scalar"
+            },
+            "correctiveActionActualResolution": {
+              "kind": "scalar"
+            },
+            "correctiveActionPlan": {
+              "kind": "scalar"
+            },
+            "createDate": {
+              "kind": "scalar"
+            },
+            "createdBy": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "description": {
+              "kind": "scalar"
+            },
+            "estimation": {
+              "kind": "scalar"
+            },
+            "incidentCategory": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "incidentDuration": {
+              "kind": "scalar"
+            },
+            "incidentSource": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "integrationBuild": {
+              "kind": "scalar"
+            },
+            "issueType": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "itsIncident": {
+              "kind": "scalar"
+            },
+            "itsRFC": {
+              "kind": "scalar"
+            },
+            "label": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "localizationLanguage": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "name": {
+              "kind": "scalar"
+            },
+            "originalEstimate": {
+              "kind": "scalar"
+            },
+            "originator": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "priority": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "prodExpectedDate": {
+              "kind": "scalar"
+            },
+            "product": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "rank": {
+              "kind": "scalar"
+            },
+            "reason": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "relatedRiskId": {
+              "kind": "scalar"
+            },
+            "resolvedBy": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "resolvedDate": {
+              "kind": "scalar"
+            },
+            "resolvedReason": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "serviceInSSP": {
+              "kind": "scalar"
+            },
+            "severity": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "stateChangeDate": {
+              "kind": "scalar"
+            },
+            "status": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "storyPoints": {
+              "kind": "scalar"
+            },
+            "subCategory": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "tag": {
+              "kind": "scalar"
+            },
+            "targetResolveDate": {
+              "kind": "scalar"
+            },
+            "teamProject": {
+              "kind": "scalar"
+            },
+            "tempChangedBy": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "type": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "updateDate": {
+              "kind": "scalar"
+            },
+            "updatedBy": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "workItemChangedBy": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "workItemChangedDate": {
+              "kind": "scalar"
+            },
+            "workItemId": {
+              "kind": "scalar"
+            },
+            "workLogRemain": {
+              "kind": "scalar"
+            }
+          },
+          "read": {
+            "activatedBy": [
+              {
+                "nativeField": "Microsoft.VSTS.Common.ActivatedBy",
+                "expression": "$resolveUser(`Microsoft.VSTS.Common.ActivatedBy`.uniqueName, 'login')"
+              }
+            ],
+            "activatedDate": "Microsoft.VSTS.Common.ActivatedDate",
+            "activity": "Microsoft.VSTS.Common.Activity",
+            "actualSprint": [
+              {
+                "nativeField": "System.IterationPath",
+                "expression": "$mapEnum(`System.IterationPath`)"
+              }
+            ],
+            "affectedUser": [
+              {
+                "nativeField": "KL.AffectedUser",
+                "expression": "$resolveUser(`KL.AffectedUser`.uniqueName, 'login')"
+              }
+            ],
+            "analysis": "Microsoft.VSTS.CMMI.Analysis",
+            "area": [
+              {
+                "nativeField": "System.AreaPath",
+                "expression": "$mapEnum(`System.AreaPath`)"
+              }
+            ],
+            "assignee": [
+              {
+                "nativeField": "System.AssignedTo",
+                "expression": "$resolveUser(`System.AssignedTo`.uniqueName, 'login')"
+              }
+            ],
+            "authorizedAs": [
+              {
+                "nativeField": "System.AuthorizedAs",
+                "expression": "$resolveUser(`System.AuthorizedAs`.uniqueName, 'login')"
+              }
+            ],
+            "authorizedDate": "System.AuthorizedDate",
+            "boardColumn": "System.BoardColumn",
+            "boardColumnDone": "System.BoardColumnDone",
+            "boardLane": "System.BoardLane",
+            "closedBy": [
+              {
+                "nativeField": "Microsoft.VSTS.Common.ClosedBy",
+                "expression": "$resolveUser(`Microsoft.VSTS.Common.ClosedBy`.uniqueName, 'login')"
+              }
+            ],
+            "closedDate": "Microsoft.VSTS.Common.ClosedDate",
+            "conversationId": "KL.ConversationID",
+            "correctiveActionActualResolution": "Microsoft.VSTS.CMMI.CorrectiveActionActualResolution",
+            "correctiveActionPlan": "Microsoft.VSTS.CMMI.CorrectiveActionPlan",
+            "createDate": "System.CreatedDate",
+            "createdBy": [
+              {
+                "nativeField": "System.CreatedBy",
+                "expression": "$resolveUser(`System.CreatedBy`.uniqueName, 'login')"
+              }
+            ],
+            "description": "System.Description",
+            "estimation": "Microsoft.VSTS.Scheduling.OriginalEstimate",
+            "incidentCategory": [
+              {
+                "nativeField": "KL.IncidentCategory",
+                "expression": "$mapEnum(`KL.IncidentCategory`)"
+              }
+            ],
+            "incidentDuration": "KL.IncidentDuration",
+            "incidentSource": [
+              {
+                "nativeField": "KL.IncidentSource",
+                "expression": "$mapEnum(`KL.IncidentSource`)"
+              }
+            ],
+            "integrationBuild": "Microsoft.VSTS.Build.IntegrationBuild",
+            "issueType": [
+              {
+                "when": "$exists(`KL.IssueType`)",
+                "nativeFields": [
+                  "System.WorkItemType",
+                  "KL.IssueType"
+                ],
+                "expression": "$mapEnum(`System.WorkItemType` & '/' & `KL.IssueType`)"
+              }
+            ],
+            "itsIncident": "KL.ItsIncident",
+            "itsRFC": "KL.ItsRFC",
+            "label": [
+              {
+                "nativeField": "System.Tags",
+                "expression": "`System.Tags` ? [$map($filter($split(`System.Tags`, ';'), function($tag) { $trim($tag) != '' }), function($tag) { $mapEnum($trim($tag)) })]"
+              }
+            ],
+            "localizationLanguage": [
+              {
+                "nativeField": "KL.RND.LocalizationLanguage",
+                "expression": "$mapEnum(`KL.RND.LocalizationLanguage`)"
+              }
+            ],
+            "name": "System.Title",
+            "originalEstimate": "Microsoft.VSTS.Scheduling.OriginalEstimate",
+            "originator": [
+              {
+                "nativeField": "KL.Originator",
+                "expression": "$resolveUser(`KL.Originator`.uniqueName, 'login')"
+              }
+            ],
+            "priority": [
+              {
+                "when": "$exists(`Microsoft.VSTS.Common.Priority`)",
+                "nativeField": "Microsoft.VSTS.Common.Priority",
+                "expression": "$mapEnum(`Microsoft.VSTS.Common.Priority`)"
+              },
+              {
+                "nativeField": "System.Id",
+                "expression": "'average'"
+              }
+            ],
+            "prodExpectedDate": "KL.PRODExpectedDate",
+            "product": [
+              {
+                "when": "$exists(`KL.Product`)",
+                "nativeFields": [
+                  "System.WorkItemType",
+                  "KL.Product"
+                ],
+                "expression": "$mapEnum(`System.WorkItemType` & '/' & `KL.Product`)"
+              }
+            ],
+            "rank": "Microsoft.VSTS.Common.StackRank",
+            "reason": [
+              {
+                "when": "$exists(`System.Reason`)",
+                "nativeFields": [
+                  "System.WorkItemType",
+                  "System.Reason"
+                ],
+                "expression": "$mapEnum(`System.WorkItemType` & '/' & `System.Reason`)"
+              }
+            ],
+            "relatedRiskId": "KL.RelatedRiskId",
+            "resolvedBy": [
+              {
+                "nativeField": "Microsoft.VSTS.Common.ResolvedBy",
+                "expression": "$resolveUser(`Microsoft.VSTS.Common.ResolvedBy`.uniqueName, 'login')"
+              }
+            ],
+            "resolvedDate": "Microsoft.VSTS.Common.ResolvedDate",
+            "resolvedReason": [
+              {
+                "nativeField": "Microsoft.VSTS.Common.ResolvedReason",
+                "expression": "$mapEnum(`Microsoft.VSTS.Common.ResolvedReason`)"
+              }
+            ],
+            "serviceInSSP": "KL.ServiceInSSP",
+            "severity": [
+              {
+                "nativeField": "Microsoft.VSTS.Common.Severity",
+                "expression": "$mapEnum(`Microsoft.VSTS.Common.Severity`)"
+              }
+            ],
+            "stateChangeDate": "Microsoft.VSTS.Common.StateChangeDate",
+            "status": [
+              {
+                "when": "$exists(`System.State`)",
+                "nativeFields": [
+                  "System.WorkItemType",
+                  "System.State"
+                ],
+                "expression": "$mapEnum(`System.WorkItemType` & '/' & `System.State`)"
+              }
+            ],
+            "storyPoints": "Microsoft.VSTS.Scheduling.StoryPoints",
+            "subCategory": [
+              {
+                "nativeField": "KL.SubCategory",
+                "expression": "$mapEnum(`KL.SubCategory`)"
+              }
+            ],
+            "tag": "KL.Tag",
+            "targetResolveDate": "Microsoft.VSTS.CMMI.TargetResolveDate",
+            "teamProject": "System.TeamProject",
+            "tempChangedBy": [
+              {
+                "nativeField": "KL.TempChangedBy",
+                "expression": "$resolveUser(`KL.TempChangedBy`.uniqueName, 'login')"
+              }
+            ],
+            "type": [
+              {
+                "nativeField": "System.WorkItemType",
+                "expression": "$mapEnum(`System.WorkItemType`)"
+              }
+            ],
+            "updateDate": "System.ChangedDate",
+            "updatedBy": [
+              {
+                "nativeField": "System.ChangedBy",
+                "expression": "$resolveUser(`System.ChangedBy`.uniqueName, 'login')"
+              }
+            ],
+            "workItemChangedBy": [
+              {
+                "nativeField": "System.ChangedBy",
+                "expression": "$resolveUser(`System.ChangedBy`.uniqueName, 'login')"
+              }
+            ],
+            "workItemChangedDate": "System.ChangedDate",
+            "workItemId": "System.Id",
+            "workLogRemain": "Microsoft.VSTS.Scheduling.RemainingWork"
+          }
+        }
+      }
+    }
+  }
+}

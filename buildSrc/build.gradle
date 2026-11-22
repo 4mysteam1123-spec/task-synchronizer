@@ -1,0 +1,31 @@
+plugins {
+    id 'java'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(libs.versions.javaToolchain.get())
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation libs.jooq.codegen
+    implementation libs.jooq.meta
+    implementation libs.jooq
+    implementation libs.flyway.core
+    implementation libs.flyway.database.postgresql
+    implementation libs.postgresql
+    implementation libs.testcontainers
+    implementation libs.testcontainers.postgresql
+
+    // buildSrc's compile classpath is merged onto the root build's plugin
+    // classpath. Testcontainers pulls an old commons-compress (1.24.0)
+    // that lacks a ZipArchiveOutputStream overload the Spring Boot Gradle
+    // plugin's bootJar task needs — bump it so normal version conflict
+    // resolution picks the newer one instead.
+    implementation libs.commons.compress
+}

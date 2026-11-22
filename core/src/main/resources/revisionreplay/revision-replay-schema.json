@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "revisionReplay",
+  "description": "Whether the history a source accumulates between two polls of this selection is carried revision by revision, or collapsed into one update to its latest state (F20, D109). Declared per selection, and off unless declared: unlike the replay at creation, which runs once at a fixed price, this one runs on every cycle where an entity gained more than one revision, at a price proportional to how often that entity changes. It is turned on for the two cases that need it — a target status model that refuses a jump between non-adjacent statuses, and an integration that may not lose the transitions in between — and nowhere else. A section of its own rather than a key of `changeDetection`: that one answers how far back a poll reaches, this one answers what is done with what the poll finds.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "replayUpdateRevisions": {
+      "description": "Default: false. True carries the accumulated revisions one at a time, in chronological order, by the same algorithm the creation path uses (D84). It only does anything where the side the history is read from declares `supportsRevisions` — a connector that keeps no history has none to replay, and the flag then does nothing rather than failing.",
+      "type": "boolean"
+    }
+  }
+}

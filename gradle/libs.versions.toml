@@ -1,0 +1,158 @@
+# Every dependency below is licensed Apache-2.0, except jqwik (EPL-2.0), azd
+# (MIT), jsoup (MIT), monaco-editor (MIT), webjars-locator-lite (MIT) and
+# graaljs (UPL-1.0 or MIT, with a bundled ICU under the Unicode/ICU license) —
+# all OSI-approved (N4) — matches
+# docs/sync-platform-requirements-v2.0.md §8.1.
+[versions]
+javaToolchain = "21"
+springBoot = "3.5.16"
+dbScheduler = "16.12.0"
+hikari = "6.3.3"
+jooq = "3.21.7"
+jackson = "2.21.2"
+slf4j = "2.0.17"
+# The logback `app` resolves through Spring Boot's starter, written out because
+# `core` resolves no Spring BOM and would otherwise test on another one — as it
+# did, on 1.5.16 against a deployment running this. Not maintained by hand:
+# `:core:checkLogbackMatchesTheDeployment` fails the build when the two part,
+# and the Spring Boot bump that moves it is what the failure names.
+logback = "1.5.34"
+flyway = "13.2.0"
+postgresql = "42.7.13"
+jsonata = "0.9.10"
+# The HTML parser the core translates a comment's text with (CMT-6). MIT.
+#
+# In the core and not in a connector: a connector translates nothing (D104),
+# and two of them translating would be two answers to one question. Parsing
+# rather than regular expressions is not fastidiousness — what arrives is a
+# real system's stored markup, and a text mangled on the way out reaches a
+# person in somebody else's comment feed rather than a build failure.
+jsoup = "1.21.2"
+jsonCanonicalization = "1.1"
+zjsonpatch = "0.4.16"
+jsonSchemaValidator = "3.0.6"
+resilience4j = "2.4.0"
+micrometer = "1.17.0"
+opentelemetryJavaagent = "2.30.0"
+springdoc = "2.8.13"
+junit = "5.14.4"
+testcontainers = "1.21.4"
+wiremock = "3.13.2"
+assertj = "3.27.7"
+jqwik = "1.10.1"
+awaitility = "4.2.2"
+commonsCompress = "1.28.0"
+# The Azure DevOps / TFS REST client the ms-tfs connector reaches its system
+# through. Pinned to the latest version *published to Maven Central*: the
+# library's repository carries a higher tag that Central does not, and taking
+# that one from source would mean vendoring the artifact (D-T2).
+azd = "7.1.0"
+# The document editor of the flow-admin-ui shell (Р2): a webjar, not a
+# vendored file and not an npm build step. MIT license.
+#
+# This is the ONLY place the version is written. The shell asks for the editor
+# by a version-less path (/webjars/monaco-editor/min/vs/...), which
+# webjars-locator-lite resolves against whatever is on the classpath — so
+# raising the version here needs no matching edit in the HTML, the JavaScript
+# or a test, and cannot leave the shell asking for a version that is no longer
+# there (a 404 on loader.js, with nothing reported to the operator).
+monacoEditor = "0.52.2"
+webjarsLocator = "1.1.4"
+# The JavaScript engine the shell is exercised in — test scope only, in `ui`.
+# Not a browser and not Node: no image to pull, no toolchain on the build.
+graaljs = "24.2.2"
+
+[libraries]
+# Runtime
+spring-boot-starter = { module = "org.springframework.boot:spring-boot-starter", version.ref = "springBoot" }
+# The flow-admin surface, and nothing else, needs a servlet container and
+# authentication. Both arrive through the `api` module: adding them to `app`
+# directly would put a web layer behind every deployment, and the surface is off
+# by default (FAPI-10).
+spring-boot-starter-web = { module = "org.springframework.boot:spring-boot-starter-web", version.ref = "springBoot" }
+spring-boot-starter-security = { module = "org.springframework.boot:spring-boot-starter-security", version.ref = "springBoot" }
+spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test", version.ref = "springBoot" }
+# The contract description FAPI-12 asks for, generated from the implementation.
+# The `-api` artifact and not `-ui`: v1 ships no operator UI (N8), and the
+# deployment artifact stays one service JAR (N6). Apache-2.0.
+springdoc-openapi-webmvc = { module = "org.springdoc:springdoc-openapi-starter-webmvc-api", version.ref = "springdoc" }
+db-scheduler = { module = "com.github.kagkarlsson:db-scheduler", version.ref = "dbScheduler" }
+hikaricp = { module = "com.zaxxer:HikariCP", version.ref = "hikari" }
+jooq = { module = "org.jooq:jooq", version.ref = "jooq" }
+jooq-codegen = { module = "org.jooq:jooq-codegen", version.ref = "jooq" }
+jooq-meta = { module = "org.jooq:jooq-meta", version.ref = "jooq" }
+flyway-core = { module = "org.flywaydb:flyway-core", version.ref = "flyway" }
+flyway-database-postgresql = { module = "org.flywaydb:flyway-database-postgresql", version.ref = "flyway" }
+postgresql = { module = "org.postgresql:postgresql", version.ref = "postgresql" }
+jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind", version.ref = "jackson" }
+# Required by db-scheduler's JacksonSerializer, which registers JavaTimeModule
+# unconditionally: task_data is stored as JSON so an operator can read (and,
+# per F12/D33, change) a flow's schedule straight from the table.
+jackson-datatype-jsr310 = { module = "com.fasterxml.jackson.datatype:jackson-datatype-jsr310", version.ref = "jackson" }
+slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
+# A logging backend for core's *tests* only, and logback specifically. The
+# module is a library and deliberately binds none — the deployable JAR brings
+# logback through Spring Boot's starter — but with no provider at all slf4j
+# installs a NOP MDC adapter, so `MDC.put` stores nothing and the correlation
+# FlowJobLogging exists for is untestable: the test would pass against an
+# implementation that does nothing. `slf4j-simple` does not answer this and was
+# tried first: it installs `NOPMDCAdapter` too, because SimpleLogger renders no
+# MDC. Logback is what the deployment actually runs, so the test exercises the
+# same `LogbackMDCAdapter` production does rather than a stand-in.
+#
+# The version is the one Spring Boot manages for `app`, and it is **checked and
+# not remembered**: `:core:checkLogbackMatchesTheDeployment` resolves both
+# classpaths and fails the build when they disagree. The BOM itself is not
+# applied to core's test runtime — it constrains everything on it, and its
+# Jetty 12 replaces the Jetty 11 WireMock needs to start a server at all.
+logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
+jsonata = { module = "com.dashjoin:jsonata", version.ref = "jsonata" }
+jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }
+json-canonicalization = { module = "io.github.erdtman:java-json-canonicalization", version.ref = "jsonCanonicalization" }
+zjsonpatch = { module = "com.flipkart.zjsonpatch:zjsonpatch", version.ref = "zjsonpatch" }
+json-schema-validator = { module = "com.networknt:json-schema-validator", version.ref = "jsonSchemaValidator" }
+resilience4j-core = { module = "io.github.resilience4j:resilience4j-core", version.ref = "resilience4j" }
+resilience4j-retry = { module = "io.github.resilience4j:resilience4j-retry", version.ref = "resilience4j" }
+resilience4j-ratelimiter = { module = "io.github.resilience4j:resilience4j-ratelimiter", version.ref = "resilience4j" }
+resilience4j-circuitbreaker = { module = "io.github.resilience4j:resilience4j-circuitbreaker", version.ref = "resilience4j" }
+micrometer-core = { module = "io.micrometer:micrometer-core", version.ref = "micrometer" }
+opentelemetry-javaagent = { module = "io.opentelemetry.javaagent:opentelemetry-javaagent", version.ref = "opentelemetryJavaagent" }
+
+# Test
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+testcontainers = { module = "org.testcontainers:testcontainers", version.ref = "testcontainers" }
+testcontainers-postgresql = { module = "org.testcontainers:postgresql", version.ref = "testcontainers" }
+testcontainers-junit-jupiter = { module = "org.testcontainers:junit-jupiter", version.ref = "testcontainers" }
+wiremock = { module = "org.wiremock:wiremock", version.ref = "wiremock" }
+assertj-core = { module = "org.assertj:assertj-core", version.ref = "assertj" }
+jqwik = { module = "net.jqwik:jqwik", version.ref = "jqwik" }
+awaitility = { module = "org.awaitility:awaitility", version.ref = "awaitility" }
+commons-compress = { module = "org.apache.commons:commons-compress", version.ref = "commonsCompress" }
+azd = { module = "io.github.hkarthik7:azd", version.ref = "azd" }
+# Test only: runs the browser shell's own JavaScript inside the JVM. Two
+# artifacts by design — `polyglot` is the API the test compiles against, and
+# `js-community` is the engine behind it, pulled at runtime.
+graalvm-polyglot = { module = "org.graalvm.polyglot:polyglot", version.ref = "graaljs" }
+graaljs = { module = "org.graalvm.polyglot:js-community", version.ref = "graaljs" }
+# Served from the classpath at /webjars/monaco-editor/<version>/... by Spring
+# Boot's default static resource handler (Р2, N4) — no Node on the build, no
+# JavaScript library file vendored into this repository.
+webjars-monaco-editor = { module = "org.webjars.npm:monaco-editor", version.ref = "monacoEditor" }
+# Resolves /webjars/<name>/<path> to the version actually on the classpath, so
+# the shell's markup and JavaScript carry no copy of the version above.
+webjars-locator-lite = { module = "org.webjars:webjars-locator-lite", version.ref = "webjarsLocator" }
+
+[bundles]
+test-unit = ["junit-jupiter", "assertj-core", "jqwik"]
+# Awaitility belongs with the integration bundle: asynchronous outcomes (a
+# db-scheduler execution firing, a lock becoming acquirable) are waited on by
+# polling the condition, never by sleeping a guessed duration.
+test-integration = ["testcontainers", "testcontainers-postgresql", "testcontainers-junit-jupiter", "awaitility", "hikaricp"]
+
+[plugins]
+spring-boot = { id = "org.springframework.boot", version.ref = "springBoot" }
+# Reads every dependency's declared license and fails the build on anything
+# outside the allow-list (N4). Apache-2.0 itself.
+license-report = { id = "com.github.jk1.dependency-license-report", version = "2.9" }

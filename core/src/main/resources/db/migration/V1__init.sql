@@ -1,0 +1,4 @@
+-- Baseline migration. Establishes Flyway's schema-history table for this
+-- project; no domain tables here. Domain tables (flow, entity_pair, D12,
+-- and friends — see requirements §8.3) are introduced by the capability
+-- changes that define them.

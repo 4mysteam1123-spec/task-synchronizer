@@ -1,0 +1,1871 @@
+{
+  "sides": {
+    "A": {
+      "connector": "sferaTasks",
+      "own": true,
+      "polled": false
+    },
+    "B": {
+      "connector": "msTfs"
+    }
+  },
+  "master": {
+    "side": "B"
+  },
+  "deferredWork": {
+    "ttl": "P7D",
+    "sweepInterval": "PT15M"
+  },
+  "selections": {
+    "monorepo": {
+      "scope": {
+        "A": {
+          "query": "type in (\"userStory\",\"epic\",\"monoFeature\",\"serviceDeskRequest\",\"monoTask\",\"monoBug\",\"monoIssue\")"
+        },
+        "B": {
+          "teamProject": "Monorepo",
+          "workItemTypes": [
+            "User Story",
+            "Epic",
+            "Feature",
+            "Service Desk Request",
+            "Task",
+            "Bug",
+            "Issue"
+          ]
+        }
+      },
+      "skipRules": [
+        {
+          "condition": "`System.WorkItemType` in ['User Story', 'Epic', 'Feature'] and `System.State` = 'Removed'",
+          "appliesTo": "toOwn"
+        }
+      ],
+      "mappings": {
+        "A": {
+          "canonFields": {
+            "acceptanceCriteria": {
+              "kind": "scalar"
+            },
+            "activity": {
+              "kind": "scalar"
+            },
+            "actualSprint": {
+              "kind": "scalar"
+            },
+            "affectedUsers": {
+              "kind": "scalar"
+            },
+            "applicabilityRequirement": {
+              "kind": "scalar"
+            },
+            "area": {
+              "kind": "scalar"
+            },
+            "assignToChild": {
+              "kind": "scalar"
+            },
+            "assignedFromParent": {
+              "kind": "scalar"
+            },
+            "assignedToChildPDK": {
+              "kind": "scalar"
+            },
+            "assignedToPDK": {
+              "kind": "scalar"
+            },
+            "assignee": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "attachments": {
+              "kind": "attachmentRef"
+            },
+            "autoTestFailAnalysis": {
+              "kind": "scalar"
+            },
+            "backlogPriority": {
+              "kind": "scalar"
+            },
+            "businessValue": {
+              "kind": "scalar"
+            },
+            "calculatedReadyDate": {
+              "kind": "scalar"
+            },
+            "childBugState": {
+              "kind": "scalar"
+            },
+            "childPDK": {
+              "kind": "scalar"
+            },
+            "childPDKBugState": {
+              "kind": "scalar"
+            },
+            "childProject": {
+              "kind": "scalar"
+            },
+            "commentsMarking": {
+              "kind": "scalar"
+            },
+            "contractTemplate": {
+              "kind": "scalar"
+            },
+            "conversationId": {
+              "kind": "scalar"
+            },
+            "currentEffort": {
+              "kind": "scalar"
+            },
+            "currentUser": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "customerCountry": {
+              "kind": "scalar"
+            },
+            "customerName": {
+              "kind": "scalar"
+            },
+            "description": {
+              "kind": "scalar"
+            },
+            "discipline": {
+              "kind": "scalar"
+            },
+            "doR": {
+              "kind": "scalar"
+            },
+            "dueDate": {
+              "kind": "scalar"
+            },
+            "duplicateTasks": {
+              "kind": "link",
+              "cardinality": "many"
+            },
+            "effortDate": {
+              "kind": "scalar"
+            },
+            "escalationLevel": {
+              "kind": "scalar"
+            },
+            "estimation": {
+              "kind": "scalar"
+            },
+            "expectedDevResolveDate": {
+              "kind": "scalar"
+            },
+            "externalAutomation": {
+              "kind": "scalar"
+            },
+            "foundIn": {
+              "kind": "scalar"
+            },
+            "fteProfit": {
+              "kind": "scalar"
+            },
+            "gitLinesAdd": {
+              "kind": "scalar"
+            },
+            "gitLinesRemove": {
+              "kind": "scalar"
+            },
+            "globalPrio": {
+              "kind": "scalar"
+            },
+            "hleDays": {
+              "kind": "scalar"
+            },
+            "howFound": {
+              "kind": "scalar"
+            },
+            "incidentCategory": {
+              "kind": "scalar"
+            },
+            "infoSecurityAcceptance": {
+              "kind": "scalar"
+            },
+            "integrationBuild": {
+              "kind": "scalar"
+            },
+            "isComponentWf": {
+              "kind": "scalar"
+            },
+            "issueType": {
+              "kind": "scalar"
+            },
+            "klResolution": {
+              "kind": "scalar"
+            },
+            "label": {
+              "kind": "scalar"
+            },
+            "name": {
+              "kind": "scalar"
+            },
+            "originalEstimate": {
+              "kind": "scalar"
+            },
+            "originalProduct": {
+              "kind": "scalar"
+            },
+            "originator": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "originatorForIT": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "osVersion": {
+              "kind": "scalar"
+            },
+            "owner": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "parent": {
+              "kind": "link",
+              "cardinality": "one"
+            },
+            "parentBugChain": {
+              "kind": "scalar"
+            },
+            "parentFoundIn": {
+              "kind": "scalar"
+            },
+            "parentInfoProvider": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "parentProject": {
+              "kind": "scalar"
+            },
+            "pdk": {
+              "kind": "scalar"
+            },
+            "prioIndex": {
+              "kind": "scalar"
+            },
+            "priority": {
+              "kind": "scalar"
+            },
+            "prodExpectedDate": {
+              "kind": "scalar"
+            },
+            "prodReadyDate": {
+              "kind": "scalar"
+            },
+            "product": {
+              "kind": "scalar"
+            },
+            "productFoundIn": {
+              "kind": "scalar"
+            },
+            "productGUId": {
+              "kind": "scalar"
+            },
+            "productInformationProvider": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "productLine": {
+              "kind": "scalar"
+            },
+            "productWorkItemId": {
+              "kind": "scalar"
+            },
+            "rank": {
+              "kind": "scalar"
+            },
+            "reason": {
+              "kind": "scalar"
+            },
+            "relatedRiskId": {
+              "kind": "scalar"
+            },
+            "relatedTasks": {
+              "kind": "link",
+              "cardinality": "many"
+            },
+            "reproSteps": {
+              "kind": "scalar"
+            },
+            "requestType": {
+              "kind": "scalar"
+            },
+            "requirementType": {
+              "kind": "scalar"
+            },
+            "resolvedReason": {
+              "kind": "scalar"
+            },
+            "risk": {
+              "kind": "scalar"
+            },
+            "severity": {
+              "kind": "scalar"
+            },
+            "size": {
+              "kind": "scalar"
+            },
+            "sourceWorkItem": {
+              "kind": "scalar"
+            },
+            "srfId": {
+              "kind": "scalar"
+            },
+            "stakeholders": {
+              "kind": "scalar"
+            },
+            "startDate": {
+              "kind": "scalar"
+            },
+            "status": {
+              "kind": "scalar"
+            },
+            "storyPoints": {
+              "kind": "scalar"
+            },
+            "subReason": {
+              "kind": "scalar"
+            },
+            "subState": {
+              "kind": "scalar"
+            },
+            "supportWorkingDays": {
+              "kind": "scalar"
+            },
+            "supporter": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "syncerLock": {
+              "kind": "scalar"
+            },
+            "systemInfo": {
+              "kind": "scalar"
+            },
+            "team": {
+              "kind": "scalar"
+            },
+            "timeCriticality": {
+              "kind": "scalar"
+            },
+            "totalCompletedWork": {
+              "kind": "scalar"
+            },
+            "totalRemainingWork": {
+              "kind": "scalar"
+            },
+            "type": {
+              "kind": "scalar"
+            },
+            "uatExpectedDate": {
+              "kind": "scalar"
+            },
+            "uatReadyDate": {
+              "kind": "scalar"
+            },
+            "valueArea": {
+              "kind": "scalar"
+            },
+            "workItemId": {
+              "kind": "scalar"
+            },
+            "workItemKind": {
+              "kind": "scalar"
+            },
+            "workItemMetaData": {
+              "kind": "scalar"
+            },
+            "workLogRemain": {
+              "kind": "scalar"
+            },
+            "workingDays": {
+              "kind": "scalar"
+            },
+            "workingDaysPrio": {
+              "kind": "scalar"
+            }
+          },
+          "read": {
+            "acceptanceCriteria": "acceptanceCriteria",
+            "activity": "activity",
+            "actualSprint": [
+              {
+                "nativeField": "actualSprint",
+                "expression": "$string(actualSprint.id)"
+              }
+            ],
+            "affectedUsers": "affectedUsers",
+            "applicabilityRequirement": "applicabilityRequirement",
+            "area": "area",
+            "assignToChild": "assignToChild",
+            "assignedFromParent": "assignedFromParent",
+            "assignedToChildPDK": "assignedToChildPDK",
+            "assignedToPDK": "assignedToPDK",
+            "assignee": [
+              {
+                "nativeField": "assignee",
+                "expression": "$resolveUser(assignee, 'login')"
+              }
+            ],
+            "attachments": [
+              {
+                "nativeField": "attachments",
+                "expression": "[attachments.{'id': $string(storageId), 'fileName': name}]"
+              }
+            ],
+            "autoTestFailAnalysis": "autoTestFailAnalysis",
+            "backlogPriority": "backlogPriority",
+            "businessValue": "businessValue",
+            "calculatedReadyDate": "calculatedReadyDate",
+            "childBugState": "childBugState",
+            "childPDK": "childPDK",
+            "childPDKBugState": "childPDKBugState",
+            "childProject": "childProject",
+            "commentsMarking": "commentsMarking",
+            "contractTemplate": "contractTemplate",
+            "conversationId": "conversationId",
+            "currentEffort": "currentEffort",
+            "currentUser": [
+              {
+                "nativeField": "currentUser",
+                "expression": "$resolveUser(currentUser, 'login')"
+              }
+            ],
+            "customerCountry": "customerCountry",
+            "customerName": "customerName",
+            "description": "description",
+            "discipline": "discipline",
+            "doR": "doR",
+            "dueDate": "dueDate",
+            "duplicateTasks": [
+              {
+                "nativeField": "relations",
+                "expression": "[relations[type = 'duplicates'].entity]"
+              }
+            ],
+            "effortDate": "effortDate",
+            "escalationLevel": "escalationLevel",
+            "estimation": "estimation",
+            "expectedDevResolveDate": "expectedDevResolveDate",
+            "externalAutomation": "externalAutomation",
+            "foundIn": "foundIn",
+            "fteProfit": "fteProfit",
+            "gitLinesAdd": "gitLinesAdd",
+            "gitLinesRemove": "gitLinesRemove",
+            "globalPrio": "globalPrio",
+            "hleDays": "hleDays",
+            "howFound": "howFound",
+            "incidentCategory": "incidentCategory",
+            "infoSecurityAcceptance": "infoSecurityAcceptance",
+            "integrationBuild": "integrationBuild",
+            "isComponentWf": "isComponentWf",
+            "issueType": "issueType",
+            "klResolution": "klResolution",
+            "label": [
+              {
+                "nativeField": "label",
+                "expression": "label ? [label.$string(id)]"
+              }
+            ],
+            "name": "name",
+            "originalEstimate": "originalEstimate",
+            "originalProduct": "originalProduct",
+            "originator": [
+              {
+                "nativeField": "originator",
+                "expression": "$resolveUser(originator, 'login')"
+              }
+            ],
+            "originatorForIT": [
+              {
+                "nativeField": "originatorForIT",
+                "expression": "$resolveUser(originatorForIT, 'login')"
+              }
+            ],
+            "osVersion": "osVersion",
+            "owner": [
+              {
+                "nativeField": "owner",
+                "expression": "$resolveUser(owner, 'login')"
+              }
+            ],
+            "parent": "parent",
+            "parentBugChain": "parentBugChain",
+            "parentFoundIn": "parentFoundIn",
+            "parentInfoProvider": [
+              {
+                "nativeField": "parentInfoProvider",
+                "expression": "$resolveUser(parentInfoProvider, 'login')"
+              }
+            ],
+            "parentProject": "parentProject",
+            "pdk": "pdk",
+            "prioIndex": "prioIndex",
+            "priority": "priority",
+            "prodExpectedDate": "prodExpectedDate",
+            "prodReadyDate": "prodReadyDate",
+            "product": "product",
+            "productFoundIn": "productFoundIn",
+            "productGUId": "productGUId",
+            "productInformationProvider": [
+              {
+                "nativeField": "productInformationProvider",
+                "expression": "$resolveUser(productInformationProvider, 'login')"
+              }
+            ],
+            "productLine": "productLine",
+            "productWorkItemId": "productWorkItemId",
+            "rank": "rank",
+            "reason": "reason",
+            "relatedRiskId": "relatedRiskId",
+            "relatedTasks": [
+              {
+                "nativeField": "relations",
+                "expression": "[relations[type = 'relatedTo'].entity]"
+              }
+            ],
+            "reproSteps": "reproSteps",
+            "requestType": "requestType",
+            "requirementType": "requirementType",
+            "resolvedReason": "resolvedReason",
+            "risk": "risk",
+            "severity": "severity",
+            "size": "size",
+            "sourceWorkItem": "sourceWorkItem",
+            "srfId": "srfId",
+            "stakeholders": "stakeholders",
+            "startDate": "startDate",
+            "status": "status",
+            "storyPoints": "storyPoints",
+            "subReason": "subReason",
+            "subState": "subState",
+            "supportWorkingDays": "supportWorkingDays",
+            "supporter": [
+              {
+                "nativeField": "supporter",
+                "expression": "$resolveUser(supporter, 'login')"
+              }
+            ],
+            "syncerLock": "syncerLock",
+            "systemInfo": "systemInfo",
+            "team": "team",
+            "timeCriticality": "timeCriticality",
+            "totalCompletedWork": "totalCompletedWork",
+            "totalRemainingWork": "totalRemainingWork",
+            "type": "type",
+            "uatExpectedDate": "uatExpectedDate",
+            "uatReadyDate": "uatReadyDate",
+            "valueArea": "valueArea",
+            "workItemId": "workItemId",
+            "workItemKind": "workItemKind",
+            "workItemMetaData": "workItemMetaData",
+            "workLogRemain": "workLogRemain",
+            "workingDays": "workingDays",
+            "workingDaysPrio": "workingDaysPrio"
+          },
+          "write": {
+            "acceptanceCriteria": "acceptanceCriteria",
+            "activity": "activity",
+            "actualSprint": [
+              {
+                "nativeField": "actualSprint",
+                "expression": "{'id': $}"
+              }
+            ],
+            "affectedUsers": "affectedUsers",
+            "applicabilityRequirement": "applicabilityRequirement",
+            "area": "area",
+            "assignToChild": "assignToChild",
+            "assignedFromParent": "assignedFromParent",
+            "assignedToChildPDK": "assignedToChildPDK",
+            "assignedToPDK": "assignedToPDK",
+            "assignee": [
+              {
+                "nativeField": "assignee",
+                "expression": "$resolveUser($, 'login')"
+              }
+            ],
+            "autoTestFailAnalysis": "autoTestFailAnalysis",
+            "backlogPriority": "backlogPriority",
+            "businessValue": "businessValue",
+            "calculatedReadyDate": "calculatedReadyDate",
+            "childBugState": "childBugState",
+            "childPDK": "childPDK",
+            "childPDKBugState": "childPDKBugState",
+            "childProject": "childProject",
+            "commentsMarking": "commentsMarking",
+            "contractTemplate": "contractTemplate",
+            "conversationId": "conversationId",
+            "currentEffort": "currentEffort",
+            "currentUser": [
+              {
+                "nativeField": "currentUser",
+                "expression": "$resolveUser($, 'login')"
+              }
+            ],
+            "customerCountry": "customerCountry",
+            "customerName": "customerName",
+            "description": "description",
+            "discipline": "discipline",
+            "doR": "doR",
+            "dueDate": "dueDate",
+            "duplicateTasks": [
+              {
+                "nativeField": "relations",
+                "expression": "{'type': 'duplicates', 'entity': $}"
+              }
+            ],
+            "effortDate": "effortDate",
+            "escalationLevel": "escalationLevel",
+            "estimation": "estimation",
+            "expectedDevResolveDate": "expectedDevResolveDate",
+            "externalAutomation": "externalAutomation",
+            "foundIn": "foundIn",
+            "fteProfit": "fteProfit",
+            "gitLinesAdd": "gitLinesAdd",
+            "gitLinesRemove": "gitLinesRemove",
+            "globalPrio": "globalPrio",
+            "hleDays": "hleDays",
+            "howFound": "howFound",
+            "incidentCategory": "incidentCategory",
+            "infoSecurityAcceptance": "infoSecurityAcceptance",
+            "integrationBuild": "integrationBuild",
+            "isComponentWf": "isComponentWf",
+            "issueType": "issueType",
+            "klResolution": "klResolution",
+            "label": [
+              {
+                "nativeField": "label",
+                "expression": "[$map($, function($v) { {'id': $v} })]"
+              }
+            ],
+            "name": "name",
+            "originalEstimate": "originalEstimate",
+            "originalProduct": "originalProduct",
+            "originator": [
+              {
+                "nativeField": "originator",
+                "expression": "$resolveUser($, 'login')"
+              }
+            ],
+            "originatorForIT": [
+              {
+                "nativeField": "originatorForIT",
+                "expression": "$resolveUser($, 'login')"
+              }
+            ],
+            "osVersion": "osVersion",
+            "owner": [
+              {
+                "nativeField": "owner",
+                "expression": "$resolveUser($, 'login')"
+              }
+            ],
+            "parent": "parent",
+            "parentBugChain": "parentBugChain",
+            "parentFoundIn": "parentFoundIn",
+            "parentInfoProvider": [
+              {
+                "nativeField": "parentInfoProvider",
+                "expression": "$resolveUser($, 'login')"
+              }
+            ],
+            "parentProject": "parentProject",
+            "pdk": "pdk",
+            "prioIndex": "prioIndex",
+            "priority": "priority",
+            "prodExpectedDate": "prodExpectedDate",
+            "prodReadyDate": "prodReadyDate",
+            "product": "product",
+            "productFoundIn": "productFoundIn",
+            "productGUId": "productGUId",
+            "productInformationProvider": [
+              {
+                "nativeField": "productInformationProvider",
+                "expression": "$resolveUser($, 'login')"
+              }
+            ],
+            "productLine": "productLine",
+            "productWorkItemId": "productWorkItemId",
+            "rank": "rank",
+            "reason": "reason",
+            "relatedRiskId": "relatedRiskId",
+            "relatedTasks": [
+              {
+                "nativeField": "relations",
+                "expression": "{'type': 'relatedTo', 'entity': $}"
+              }
+            ],
+            "reproSteps": "reproSteps",
+            "requestType": "requestType",
+            "requirementType": "requirementType",
+            "resolvedReason": "resolvedReason",
+            "risk": "risk",
+            "severity": "severity",
+            "size": "size",
+            "sourceWorkItem": "sourceWorkItem",
+            "srfId": "srfId",
+            "stakeholders": "stakeholders",
+            "startDate": "startDate",
+            "status": "status",
+            "storyPoints": "storyPoints",
+            "subReason": "subReason",
+            "subState": "subState",
+            "supportWorkingDays": "supportWorkingDays",
+            "supporter": [
+              {
+                "nativeField": "supporter",
+                "expression": "$resolveUser($, 'login')"
+              }
+            ],
+            "syncerLock": "syncerLock",
+            "systemInfo": "systemInfo",
+            "team": "team",
+            "timeCriticality": "timeCriticality",
+            "totalCompletedWork": "totalCompletedWork",
+            "totalRemainingWork": "totalRemainingWork",
+            "type": "type",
+            "uatExpectedDate": "uatExpectedDate",
+            "uatReadyDate": "uatReadyDate",
+            "valueArea": "valueArea",
+            "workItemId": "workItemId",
+            "workItemKind": "workItemKind",
+            "workItemMetaData": "workItemMetaData",
+            "workingDays": "workingDays",
+            "workingDaysPrio": "workingDaysPrio"
+          }
+        },
+        "B": {
+          "enumMap": {
+            "type": {
+              "User Story": "userStory",
+              "Epic": "epic",
+              "Service Desk Request": "serviceDeskRequest",
+              "Task": "monoTask",
+              "Bug": "monoBug",
+              "Issue": "monoIssue",
+              "Feature": "monoFeature"
+            }
+          },
+          "canonFields": {
+            "acceptanceCriteria": {
+              "kind": "scalar"
+            },
+            "activatedBy": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "activatedDate": {
+              "kind": "scalar"
+            },
+            "activity": {
+              "kind": "scalar"
+            },
+            "actualSprint": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "affectedUsers": {
+              "kind": "scalar"
+            },
+            "applicabilityRequirement": {
+              "kind": "scalar"
+            },
+            "area": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "assignToChild": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "assignedFromParent": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "assignedToChildPDK": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "assignedToPDK": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "assignee": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "attachments": {
+              "kind": "attachmentRef"
+            },
+            "authorizedAs": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "authorizedDate": {
+              "kind": "scalar"
+            },
+            "autoTestFailAnalysis": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "backlogPriority": {
+              "kind": "scalar"
+            },
+            "boardColumn": {
+              "kind": "scalar"
+            },
+            "boardColumnDone": {
+              "kind": "scalar"
+            },
+            "boardLane": {
+              "kind": "scalar"
+            },
+            "businessValue": {
+              "kind": "scalar"
+            },
+            "calculatedReadyDate": {
+              "kind": "scalar"
+            },
+            "childBugState": {
+              "kind": "scalar"
+            },
+            "childPDK": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "childPDKBugState": {
+              "kind": "scalar"
+            },
+            "childProject": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "closedBy": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "closedDate": {
+              "kind": "scalar"
+            },
+            "commentsMarking": {
+              "kind": "scalar"
+            },
+            "contractTemplate": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "conversationId": {
+              "kind": "scalar"
+            },
+            "createDate": {
+              "kind": "scalar"
+            },
+            "createdBy": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "currentEffort": {
+              "kind": "scalar"
+            },
+            "currentUser": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "customerCountry": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "customerName": {
+              "kind": "scalar"
+            },
+            "description": {
+              "kind": "scalar"
+            },
+            "discipline": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "doR": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "dueDate": {
+              "kind": "scalar"
+            },
+            "duplicateTasks": {
+              "kind": "link",
+              "cardinality": "many"
+            },
+            "effortDate": {
+              "kind": "scalar"
+            },
+            "escalationLevel": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "estimation": {
+              "kind": "scalar"
+            },
+            "expectedDevResolveDate": {
+              "kind": "scalar"
+            },
+            "externalAutomation": {
+              "kind": "scalar"
+            },
+            "foundIn": {
+              "kind": "scalar"
+            },
+            "fteProfit": {
+              "kind": "scalar"
+            },
+            "gitLinesAdd": {
+              "kind": "scalar"
+            },
+            "gitLinesRemove": {
+              "kind": "scalar"
+            },
+            "globalPrio": {
+              "kind": "scalar"
+            },
+            "hleDays": {
+              "kind": "scalar"
+            },
+            "howFound": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "incidentCategory": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "infoSecurityAcceptance": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "integrationBuild": {
+              "kind": "scalar"
+            },
+            "isComponentWf": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "issueType": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "klResolution": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "label": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "name": {
+              "kind": "scalar"
+            },
+            "originalEstimate": {
+              "kind": "scalar"
+            },
+            "originalProduct": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "originator": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "originatorForIT": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "osVersion": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "owner": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "parent": {
+              "kind": "link",
+              "cardinality": "one"
+            },
+            "parentBugChain": {
+              "kind": "scalar"
+            },
+            "parentFoundIn": {
+              "kind": "scalar"
+            },
+            "parentInfoProvider": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "parentProject": {
+              "kind": "scalar"
+            },
+            "pdk": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "prioIndex": {
+              "kind": "scalar"
+            },
+            "priority": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "prodExpectedDate": {
+              "kind": "scalar"
+            },
+            "prodReadyDate": {
+              "kind": "scalar"
+            },
+            "product": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "productFoundIn": {
+              "kind": "scalar"
+            },
+            "productGUId": {
+              "kind": "scalar"
+            },
+            "productInformationProvider": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "productLine": {
+              "kind": "scalar"
+            },
+            "productWorkItemId": {
+              "kind": "scalar"
+            },
+            "rank": {
+              "kind": "scalar"
+            },
+            "reason": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "relatedRiskId": {
+              "kind": "scalar"
+            },
+            "relatedTasks": {
+              "kind": "link",
+              "cardinality": "many"
+            },
+            "reproSteps": {
+              "kind": "scalar"
+            },
+            "requestType": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "requirementType": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "resolvedBy": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "resolvedDate": {
+              "kind": "scalar"
+            },
+            "resolvedReason": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "risk": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "severity": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "size": {
+              "kind": "scalar"
+            },
+            "sourceWorkItem": {
+              "kind": "scalar"
+            },
+            "srfId": {
+              "kind": "scalar"
+            },
+            "stakeholders": {
+              "kind": "scalar"
+            },
+            "startDate": {
+              "kind": "scalar"
+            },
+            "stateChangeDate": {
+              "kind": "scalar"
+            },
+            "status": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "storyPoints": {
+              "kind": "scalar"
+            },
+            "subReason": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "subState": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "supportWorkingDays": {
+              "kind": "scalar"
+            },
+            "supporter": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "syncerLock": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "systemInfo": {
+              "kind": "scalar"
+            },
+            "team": {
+              "kind": "scalar"
+            },
+            "teamProject": {
+              "kind": "scalar"
+            },
+            "timeCriticality": {
+              "kind": "scalar"
+            },
+            "totalCompletedWork": {
+              "kind": "scalar"
+            },
+            "totalRemainingWork": {
+              "kind": "scalar"
+            },
+            "type": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "uatExpectedDate": {
+              "kind": "scalar"
+            },
+            "uatReadyDate": {
+              "kind": "scalar"
+            },
+            "updateDate": {
+              "kind": "scalar"
+            },
+            "updatedBy": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "valueArea": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "workItemChangedBy": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "workItemChangedDate": {
+              "kind": "scalar"
+            },
+            "workItemId": {
+              "kind": "scalar"
+            },
+            "workItemKind": {
+              "kind": "scalar"
+            },
+            "workItemMetaData": {
+              "kind": "scalar"
+            },
+            "workLogRemain": {
+              "kind": "scalar"
+            },
+            "workingDays": {
+              "kind": "scalar"
+            },
+            "workingDaysPrio": {
+              "kind": "scalar"
+            }
+          },
+          "read": {
+            "acceptanceCriteria": "Microsoft.VSTS.Common.AcceptanceCriteria",
+            "activatedBy": [
+              {
+                "nativeField": "Microsoft.VSTS.Common.ActivatedBy",
+                "expression": "$resolveUser(`Microsoft.VSTS.Common.ActivatedBy`.uniqueName, 'login')"
+              }
+            ],
+            "activatedDate": "Microsoft.VSTS.Common.ActivatedDate",
+            "activity": "Microsoft.VSTS.Common.Activity",
+            "actualSprint": [
+              {
+                "nativeField": "System.IterationPath",
+                "expression": "$mapEnum(`System.IterationPath`)"
+              }
+            ],
+            "affectedUsers": "KL.AffectedUsers",
+            "applicabilityRequirement": "KL.Applicability_requirement",
+            "area": [
+              {
+                "nativeField": "System.AreaPath",
+                "expression": "$mapEnum(`System.AreaPath`)"
+              }
+            ],
+            "assignToChild": [
+              {
+                "nativeField": "KL.BC.AssignToChild",
+                "expression": "$mapEnum(`KL.BC.AssignToChild`)"
+              }
+            ],
+            "assignedFromParent": [
+              {
+                "nativeField": "KL.BC.AssignedFromParent",
+                "expression": "$mapEnum(`KL.BC.AssignedFromParent`)"
+              }
+            ],
+            "assignedToChildPDK": [
+              {
+                "nativeField": "KL.BC.AssignedToChildPDK",
+                "expression": "$mapEnum(`KL.BC.AssignedToChildPDK`)"
+              }
+            ],
+            "assignedToPDK": [
+              {
+                "nativeField": "KL.AssignedToPDK",
+                "expression": "$mapEnum(`KL.AssignedToPDK`)"
+              }
+            ],
+            "assignee": [
+              {
+                "nativeField": "System.AssignedTo",
+                "expression": "$resolveUser(`System.AssignedTo`.uniqueName, 'login')"
+              }
+            ],
+            "attachments": [
+              {
+                "nativeField": "AttachedFile",
+                "expression": "[AttachedFile.{'id': $substringAfter(url, '/attachments/'), 'fileName': attributes.name, 'sizeBytes': attributes.resourceSize}]"
+              }
+            ],
+            "authorizedAs": [
+              {
+                "nativeField": "System.AuthorizedAs",
+                "expression": "$resolveUser(`System.AuthorizedAs`.uniqueName, 'login')"
+              }
+            ],
+            "authorizedDate": "System.AuthorizedDate",
+            "autoTestFailAnalysis": [
+              {
+                "nativeField": "KL.Autotest_Fail_Analysis",
+                "expression": "$mapEnum(`KL.Autotest_Fail_Analysis`)"
+              }
+            ],
+            "backlogPriority": "Microsoft.VSTS.Common.BacklogPriority",
+            "boardColumn": "System.BoardColumn",
+            "boardColumnDone": "System.BoardColumnDone",
+            "boardLane": "System.BoardLane",
+            "businessValue": "Microsoft.VSTS.Common.BusinessValue",
+            "calculatedReadyDate": "KL.CalculatedReadyDate",
+            "childBugState": "KL.BC.ChildBugState",
+            "childPDK": [
+              {
+                "nativeField": "KL.BC.ChildPDK",
+                "expression": "$mapEnum(`KL.BC.ChildPDK`)"
+              }
+            ],
+            "childPDKBugState": "KL.BC.ChildPDKBugState",
+            "childProject": [
+              {
+                "nativeField": "KL.BC.ChildProject",
+                "expression": "$mapEnum(`KL.BC.ChildProject`)"
+              }
+            ],
+            "closedBy": [
+              {
+                "nativeField": "Microsoft.VSTS.Common.ClosedBy",
+                "expression": "$resolveUser(`Microsoft.VSTS.Common.ClosedBy`.uniqueName, 'login')"
+              }
+            ],
+            "closedDate": "Microsoft.VSTS.Common.ClosedDate",
+            "commentsMarking": "KL.CommentsMarking",
+            "contractTemplate": [
+              {
+                "nativeField": "KL.ContractTemplate",
+                "expression": "$mapEnum(`KL.ContractTemplate`)"
+              }
+            ],
+            "conversationId": "KL.ConversationID",
+            "createDate": "System.CreatedDate",
+            "createdBy": [
+              {
+                "nativeField": "System.CreatedBy",
+                "expression": "$resolveUser(`System.CreatedBy`.uniqueName, 'login')"
+              }
+            ],
+            "currentEffort": "KL.CurrentEffort",
+            "currentUser": [
+              {
+                "nativeField": "KL.CurrentUser",
+                "expression": "$resolveUser(`KL.CurrentUser`.uniqueName, 'login')"
+              }
+            ],
+            "customerCountry": [
+              {
+                "nativeField": "KL.CustomerCountry",
+                "expression": "$mapEnum(`KL.CustomerCountry`)"
+              }
+            ],
+            "customerName": "KL.CustomerName",
+            "description": "System.Description",
+            "discipline": [
+              {
+                "nativeField": "Microsoft.VSTS.Common.Discipline",
+                "expression": "$mapEnum(`Microsoft.VSTS.Common.Discipline`)"
+              }
+            ],
+            "doR": [
+              {
+                "nativeField": "KL.DoR",
+                "expression": "$mapEnum(`KL.DoR`)"
+              }
+            ],
+            "dueDate": [
+              {
+                "when": "`System.WorkItemType` = 'Bug'",
+                "nativeField": "KL.RND.ExpectedResolveDate"
+              },
+              {
+                "when": "`System.WorkItemType` in ['Issue', 'Service Desk Request']",
+                "nativeField": "Microsoft.VSTS.Scheduling.DueDate"
+              },
+              {
+                "when": "`System.WorkItemType` in ['Task', 'User Story']",
+                "nativeField": "Microsoft.VSTS.Scheduling.FinishDate"
+              },
+              {
+                "when": "`System.WorkItemType` in ['Epic', 'Feature']",
+                "nativeField": "Microsoft.VSTS.Scheduling.TargetDate"
+              }
+            ],
+            "duplicateTasks": [
+              {
+                "nativeField": "System.LinkTypes.Duplicate-Forward"
+              }
+            ],
+            "effortDate": "KL.EffortDate",
+            "escalationLevel": [
+              {
+                "nativeField": "KL.EscalationLevel",
+                "expression": "$mapEnum(`KL.EscalationLevel`)"
+              }
+            ],
+            "estimation": [
+              {
+                "when": "`System.WorkItemType` in ['Epic', 'Feature']",
+                "nativeField": "Microsoft.VSTS.Scheduling.Effort"
+              },
+              {
+                "when": "`System.WorkItemType` in ['Task', 'Bug']",
+                "nativeField": "Microsoft.VSTS.Scheduling.StoryPoints"
+              },
+              {
+                "when": "`System.WorkItemType` = 'User Story'",
+                "nativeField": "Microsoft.VSTS.Scheduling.Size"
+              },
+              {
+                "when": "`System.WorkItemType` = 'Service Desk Request'",
+                "nativeField": "Microsoft.VSTS.Scheduling.OriginalEstimate"
+              }
+            ],
+            "expectedDevResolveDate": "KL.RND.ExpectedDevResolveDate",
+            "externalAutomation": "KL.External_Automation",
+            "foundIn": "Microsoft.VSTS.Build.FoundIn",
+            "fteProfit": "KL.FTE_profit",
+            "gitLinesAdd": "KL.GIT_Lines_Add",
+            "gitLinesRemove": "KL.GIT_Lines_Remove",
+            "globalPrio": "KL.GlobalPrio",
+            "hleDays": "KL.HLE_days",
+            "howFound": [
+              {
+                "nativeField": "Microsoft.VSTS.CMMI.HowFound",
+                "expression": "$mapEnum(`Microsoft.VSTS.CMMI.HowFound`)"
+              }
+            ],
+            "incidentCategory": [
+              {
+                "nativeField": "KL.IncidentCategory",
+                "expression": "$mapEnum(`KL.IncidentCategory`)"
+              }
+            ],
+            "infoSecurityAcceptance": [
+              {
+                "nativeField": "KL.Infosecurity_acceptance",
+                "expression": "$mapEnum(`KL.Infosecurity_acceptance`)"
+              }
+            ],
+            "integrationBuild": "Microsoft.VSTS.Build.IntegrationBuild",
+            "isComponentWf": [
+              {
+                "nativeField": "KL.IsComponentWf",
+                "expression": "$mapEnum(`KL.IsComponentWf`)"
+              }
+            ],
+            "issueType": [
+              {
+                "when": "$exists(`KL.IssueType`)",
+                "nativeFields": [
+                  "System.WorkItemType",
+                  "KL.IssueType"
+                ],
+                "expression": "$mapEnum(`System.WorkItemType` & '/' & `KL.IssueType`)"
+              }
+            ],
+            "klResolution": [
+              {
+                "nativeField": "KL.KL_Resolution",
+                "expression": "$mapEnum(`KL.KL_Resolution`)"
+              }
+            ],
+            "label": [
+              {
+                "nativeField": "System.Tags",
+                "expression": "`System.Tags` ? [$map($filter($split(`System.Tags`, ';'), function($tag) { $trim($tag) != '' }), function($tag) { $mapEnum($trim($tag)) })]"
+              }
+            ],
+            "name": "System.Title",
+            "originalEstimate": "Microsoft.VSTS.Scheduling.OriginalEstimate",
+            "originalProduct": [
+              {
+                "nativeField": "KL.Original_product",
+                "expression": "$mapEnum(`KL.Original_product`)"
+              }
+            ],
+            "originator": [
+              {
+                "nativeField": "KL.Originator",
+                "expression": "$resolveUser(`KL.Originator`.uniqueName, 'login')"
+              }
+            ],
+            "originatorForIT": [
+              {
+                "nativeField": "KL.OriginatorForIT",
+                "expression": "$resolveUser(`KL.OriginatorForIT`.uniqueName, 'login')"
+              }
+            ],
+            "osVersion": [
+              {
+                "nativeField": "KL.RND.OSVersion",
+                "expression": "$mapEnum(`KL.RND.OSVersion`)"
+              }
+            ],
+            "owner": [
+              {
+                "nativeField": "KL.Owner",
+                "expression": "$resolveUser(`KL.Owner`.uniqueName, 'login')"
+              }
+            ],
+            "parent": [
+              {
+                "nativeField": "System.LinkTypes.Hierarchy-Reverse"
+              }
+            ],
+            "parentBugChain": "KL.ParentBugChain",
+            "parentFoundIn": "KL.BC.ParentFoundIn",
+            "parentInfoProvider": [
+              {
+                "nativeField": "KL.BC.ParentInfoProvider",
+                "expression": "$resolveUser(`KL.BC.ParentInfoProvider`.uniqueName, 'login')"
+              }
+            ],
+            "parentProject": "KL.BC.ParentProject",
+            "pdk": [
+              {
+                "nativeField": "KL.PDK",
+                "expression": "$mapEnum(`KL.PDK`)"
+              }
+            ],
+            "prioIndex": "KL.PrioIndexDouble",
+            "priority": [
+              {
+                "when": "$exists(`Microsoft.VSTS.Common.Priority`)",
+                "nativeField": "Microsoft.VSTS.Common.Priority",
+                "expression": "$mapEnum(`Microsoft.VSTS.Common.Priority`)"
+              },
+              {
+                "nativeField": "System.Id",
+                "expression": "'average'"
+              }
+            ],
+            "prodExpectedDate": "KL.PRODExpectedDate",
+            "prodReadyDate": "KL.PRODReadyDate",
+            "product": [
+              {
+                "when": "$exists(`KL.Product`)",
+                "nativeFields": [
+                  "System.WorkItemType",
+                  "KL.Product"
+                ],
+                "expression": "$mapEnum(`System.WorkItemType` & '/' & `KL.Product`)"
+              }
+            ],
+            "productFoundIn": "KL.ProductFoundIn",
+            "productGUId": "KL.ProductGUID",
+            "productInformationProvider": [
+              {
+                "nativeField": "KL.ProductInformationProvider",
+                "expression": "$resolveUser(`KL.ProductInformationProvider`.uniqueName, 'login')"
+              }
+            ],
+            "productLine": "KL.ProductLine",
+            "productWorkItemId": "KL.ProductWorkItemId",
+            "rank": "Microsoft.VSTS.Common.StackRank",
+            "reason": [
+              {
+                "when": "$exists(`System.Reason`)",
+                "nativeFields": [
+                  "System.WorkItemType",
+                  "System.Reason"
+                ],
+                "expression": "$mapEnum(`System.WorkItemType` & '/' & `System.Reason`)"
+              }
+            ],
+            "relatedRiskId": "KL.RelatedRiskId",
+            "relatedTasks": [
+              {
+                "nativeField": "System.LinkTypes.Related"
+              }
+            ],
+            "reproSteps": "Microsoft.VSTS.TCM.ReproSteps",
+            "requestType": [
+              {
+                "nativeField": "KL.RequestType",
+                "expression": "$mapEnum(`KL.RequestType`)"
+              }
+            ],
+            "requirementType": [
+              {
+                "when": "`System.WorkItemType` = 'User Story'",
+                "nativeField": "Microsoft.VSTS.CMMI.RequirementType",
+                "expression": "$mapEnum(`Microsoft.VSTS.CMMI.RequirementType`)"
+              },
+              {
+                "when": "`System.WorkItemType` = 'Feature'",
+                "nativeField": "KL.RequestType",
+                "expression": "$mapEnum(`KL.RequestType`)"
+              }
+            ],
+            "resolvedBy": [
+              {
+                "nativeField": "Microsoft.VSTS.Common.ResolvedBy",
+                "expression": "$resolveUser(`Microsoft.VSTS.Common.ResolvedBy`.uniqueName, 'login')"
+              }
+            ],
+            "resolvedDate": "Microsoft.VSTS.Common.ResolvedDate",
+            "resolvedReason": [
+              {
+                "nativeField": "Microsoft.VSTS.Common.ResolvedReason",
+                "expression": "$mapEnum(`Microsoft.VSTS.Common.ResolvedReason`)"
+              }
+            ],
+            "risk": [
+              {
+                "nativeField": "Microsoft.VSTS.Common.Risk",
+                "expression": "$mapEnum(`Microsoft.VSTS.Common.Risk`)"
+              }
+            ],
+            "severity": [
+              {
+                "nativeField": "Microsoft.VSTS.Common.Severity",
+                "expression": "$mapEnum(`Microsoft.VSTS.Common.Severity`)"
+              }
+            ],
+            "size": "Microsoft.VSTS.Scheduling.Size",
+            "sourceWorkItem": "KL.SourceWorkItem",
+            "srfId": "KL.SRFID",
+            "stakeholders": "KL.Stakeholders",
+            "startDate": "Microsoft.VSTS.Scheduling.StartDate",
+            "stateChangeDate": "Microsoft.VSTS.Common.StateChangeDate",
+            "status": [
+              {
+                "when": "$exists(`System.State`)",
+                "nativeFields": [
+                  "System.WorkItemType",
+                  "System.State"
+                ],
+                "expression": "$mapEnum(`System.WorkItemType` & '/' & `System.State`)"
+              }
+            ],
+            "storyPoints": "Microsoft.VSTS.Scheduling.StoryPoints",
+            "subReason": [
+              {
+                "nativeField": "KL.SubReason",
+                "expression": "$mapEnum(`KL.SubReason`)"
+              }
+            ],
+            "subState": [
+              {
+                "nativeField": "KL.SubState",
+                "expression": "$mapEnum(`KL.SubState`)"
+              }
+            ],
+            "supportWorkingDays": "KL.SupportWorkingDays",
+            "supporter": [
+              {
+                "nativeField": "KL.Supporter",
+                "expression": "$resolveUser(`KL.Supporter`.uniqueName, 'login')"
+              }
+            ],
+            "syncerLock": [
+              {
+                "nativeField": "KL.BC.SyncerLock",
+                "expression": "$mapEnum(`KL.BC.SyncerLock`)"
+              }
+            ],
+            "systemInfo": "Microsoft.VSTS.TCM.SystemInfo",
+            "team": "KL.Team",
+            "teamProject": "System.TeamProject",
+            "timeCriticality": "Microsoft.VSTS.Common.TimeCriticality",
+            "totalCompletedWork": "KL.TotalCompletedWork",
+            "totalRemainingWork": "KL.TotalRemainingWork",
+            "type": [
+              {
+                "nativeField": "System.WorkItemType",
+                "expression": "$mapEnum(`System.WorkItemType`)"
+              }
+            ],
+            "uatExpectedDate": "KL.UATExpectedDate",
+            "uatReadyDate": "KL.UATReadyDate",
+            "updateDate": "System.ChangedDate",
+            "updatedBy": [
+              {
+                "nativeField": "System.ChangedBy",
+                "expression": "$resolveUser(`System.ChangedBy`.uniqueName, 'login')"
+              }
+            ],
+            "valueArea": [
+              {
+                "nativeField": "Microsoft.VSTS.Common.ValueArea",
+                "expression": "$mapEnum(`Microsoft.VSTS.Common.ValueArea`)"
+              }
+            ],
+            "workItemChangedBy": [
+              {
+                "nativeField": "System.ChangedBy",
+                "expression": "$resolveUser(`System.ChangedBy`.uniqueName, 'login')"
+              }
+            ],
+            "workItemChangedDate": "System.ChangedDate",
+            "workItemId": "System.Id",
+            "workItemKind": "KL.BC.WorkItemKind",
+            "workItemMetaData": "KL.WorkItemMetadata",
+            "workLogRemain": "Microsoft.VSTS.Scheduling.RemainingWork",
+            "workingDays": "KL.WorkingDays",
+            "workingDaysPrio": "KL.WorkingDaysPrio"
+          }
+        }
+      }
+    }
+  },
+  "comments": {
+    "transferComments": true,
+    "attribution": "header"
+  },
+  "attachments": {
+    "transferAttachments": true
+  }
+}

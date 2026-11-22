@@ -1,0 +1,25 @@
+plugins {
+    id 'java'
+}
+
+// The first connectors:* module. It knows the platform only through `Connector`
+// and the shapes in core/.../connector/ — no Spring, no jOOQ, no scheduler —
+// and reaches sferaTasks over its REST API alone (N2, checked by
+// `checkNoExternalDatabaseDriver` in the root build).
+dependencies {
+    implementation project(':core')
+    implementation libs.slf4j.api
+
+    testImplementation libs.bundles.test.unit
+    // The compliance suite every connector runs against its own implementation
+    // (D8): extending it turns the contract's prohibitions into a build failure.
+    testImplementation testFixtures(project(':core'))
+    // sferaTasks stands in as WireMock: the D99 prohibition, the pagination
+    // guarantee of D119 and "no credential on the wire" (D90) are only
+    // observable at the HTTP boundary.
+    testImplementation libs.wiremock
+    // SFERA-16: every body the fixture serves is validated against the schema
+    // sferaTasks publishes for that operation, so a fixture drifting from the
+    // contract is a failing test rather than a production discovery.
+    testImplementation libs.json.schema.validator
+}

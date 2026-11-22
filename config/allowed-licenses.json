@@ -1,0 +1,40 @@
+{
+  "_comment": [
+    "N4: every dependency must be under an OSI-approved open source license.",
+    "Names are the normalized spellings produced by the license-report plugin's",
+    "LicenseBundleNormalizer, not the raw strings from each POM.",
+    "",
+    "Deliberately absent: LGPL and GPL-without-classpath-exception. Both are",
+    "OSI-approved, but the platform avoids copyleft for embedded libraries (the",
+    "orchestration design rejects JobRunr on exactly that ground). The",
+    "dual-licensed dependencies that offer LGPL as one option — logback",
+    "(EPL-1.0 or LGPL-2.1) and JNA (Apache-2.0 or LGPL-2.1) — are used under",
+    "their permissive option, which is why they still pass this check.",
+    "",
+    "Also deliberately absent: any non-OSI source-available license (Elastic",
+    "License, Fair Code, BUSL). Those are what this file exists to reject.",
+    "",
+    "The Universal Permissive License and the Unicode/ICU License are here for",
+    "GraalJS and its bundled ICU, which the `ui` module runs the browser",
+    "shell's own JavaScript under, in test scope. Both are permissive with no",
+    "copyleft of any degree, so they are allowed on the same ground as MIT",
+    "rather than as an exception. GraalJS is also the only JavaScript engine",
+    "on the JVM that fits this policy as written: Rhino is MPL-2.0 and",
+    "Nashorn is GPL-with-classpath-exception, and admitting either would mean",
+    "loosening the copyleft rule above for the sake of a test dependency."
+  ],
+  "allowedLicenses": [
+    { "moduleLicense": "Apache License, Version 2.0" },
+    { "moduleLicense": "MIT License" },
+    { "moduleLicense": "Universal Permissive License, Version 1.0" },
+    { "moduleLicense": "Unicode/ICU License" },
+    { "moduleLicense": "The 2-Clause BSD License" },
+    { "moduleLicense": "The 3-Clause BSD License" },
+    { "moduleLicense": "Eclipse Public License - v 1.0" },
+    { "moduleLicense": "Eclipse Public License - v 2.0" },
+    { "moduleLicense": "Eclipse Distribution License - v 1.0" },
+    { "moduleLicense": "Bouncy Castle Licence" },
+    { "moduleLicense": "Creative Commons Legal Code" },
+    { "moduleLicense": "PUBLIC DOMAIN" }
+  ]
+}

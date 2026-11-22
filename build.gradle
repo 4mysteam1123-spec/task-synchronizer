@@ -1,0 +1,187 @@
+import com.github.jk1.license.filter.LicenseBundleNormalizer
+
+plugins {
+    alias(libs.plugins.license.report)
+}
+
+// N4: every dependency must be under an OSI-approved license. Checked over
+// what actually ships (runtimeClasspath) and over what the build needs to
+// verify it (testRuntimeClasspath), across all modules. `./gradlew checkLicense`
+// fails on anything not in config/allowed-licenses.json; CI runs it.
+licenseReport {
+    configurations = ['runtimeClasspath', 'testRuntimeClasspath']
+    // Dependencies spell the same license many ways ("Apache 2", "The Apache
+    // Software License, Version 2.0", ...); the normalizer maps those onto one
+    // name so the allow-list stays a list of licenses rather than of spellings.
+    filters = [new LicenseBundleNormalizer()]
+    allowedLicensesFile = file('config/allowed-licenses.json')
+}
+
+subprojects {
+    apply plugin: 'java'
+
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(libs.versions.javaToolchain.get())
+        }
+    }
+
+    repositories {
+        mavenCentral()
+    }
+
+    dependencies {
+        testImplementation platform(libs.junit.bom)
+        testRuntimeOnly libs.junit.platform.launcher
+    }
+
+    tasks.withType(Test).configureEach {
+        useJUnitPlatform()
+    }
+
+    // Method parameter names are kept in the class file rather than discarded.
+    // Load-bearing for the D90 guardrail (CoreCarriesNoCredentialsTest): it
+    // reflects over the connector contract looking for a parameter that could
+    // carry a credential, and without this flag Parameter.isNamePresent() is
+    // false everywhere, so that half of the check silently passes on every
+    // input — the worst outcome for a test whose whole job is to fail.
+    // CoreCarriesNoCredentialsTest asserts the flag is in effect, so removing
+    // it here breaks the build rather than the guarantee.
+    tasks.withType(JavaCompile).configureEach {
+        options.compilerArgs << '-parameters'
+    }
+
+    // N5: the runtime targets the JVM and is written in Java — the
+    // requirements doc's 2.8 changelog corrects an earlier Kotlin choice, and
+    // a module that quietly reintroduced Kotlin (or drifted off JDK 21) would
+    // otherwise only be caught by review. buildSrc is not covered: it is build
+    // logic, not the deployed runtime.
+    def expectedJavaVersion = libs.versions.javaToolchain.get()
+    def declaredToolchain = java.toolchain.languageVersion.map { it.asInt() }
+    def nonJavaJvmSources = fileTree(projectDir) {
+        include '**/*.kt'
+        include '**/*.kts'
+        include '**/*.groovy'
+        include '**/*.scala'
+        exclude 'build/**'
+        // Gradle's own DSL files are out of scope: the constraint is on the
+        // module's source code, not on how it is built. Groovy build scripts
+        // (`*.gradle`) are already outside the includes above; the Kotlin-DSL
+        // ones are not, since `**/*.kts` matches `build.gradle.kts` and
+        // `settings.gradle.kts`.
+        exclude '**/*.gradle.kts'
+    }
+    def moduleName = path
+
+    tasks.register('checkJavaOnlyModule') {
+        doLast {
+            if (declaredToolchain.get() != expectedJavaVersion.toInteger()) {
+                throw new GradleException(
+                    "${moduleName} targets JDK ${declaredToolchain.get()}, expected ${expectedJavaVersion} (N5)")
+            }
+            def offenders = nonJavaJvmSources.files.collect { it.path }
+            if (!offenders.isEmpty()) {
+                throw new GradleException(
+                    "${moduleName} must be implemented in Java (N5). Non-Java JVM sources: ${offenders}")
+            }
+        }
+    }
+
+    // N2: a connector reaches its external product over that product's REST
+    // API and nothing else. A JDBC connection into someone else's database
+    // bypasses their API's permissions, validation and audit trail, and couples
+    // this platform to a schema no one promised to keep stable — the kind of
+    // integration that works until the vendor ships a migration.
+    //
+    // Applied only to connectors:* modules: core's own PostgreSQL driver is the
+    // platform's state store (8.1), which is not an "external product".
+    def isConnectorModule = path.startsWith(':connectors:')
+    def externalDriverGroups = [
+        'org.postgresql', 'mysql', 'com.mysql', 'org.mariadb.jdbc',
+        'com.oracle.database.jdbc', 'com.microsoft.sqlserver', 'com.ibm.db2',
+        'net.sourceforge.jtds', 'org.mongodb', 'redis.clients', 'com.datastax.oss'
+    ]
+    def jdbcSources = fileTree(projectDir) {
+        include '**/*.java'
+        exclude 'build/**'
+    }
+
+    tasks.register('checkNoExternalDatabaseDriver') {
+        doLast {
+            if (!isConnectorModule) {
+                return
+            }
+            def declaredDrivers = configurations
+                .matching { it.name in ['api', 'implementation', 'runtimeOnly', 'compileOnly'] }
+                .collectMany { config ->
+                    config.dependencies
+                        .findAll { it.group != null && externalDriverGroups.contains(it.group) }
+                        .collect { "${config.name} -> ${it.group}:${it.name}" }
+                }
+            if (!declaredDrivers.isEmpty()) {
+                throw new GradleException(
+                    "${moduleName} must reach its external system over REST only (N2), but declares a " +
+                    "database driver: ${declaredDrivers}")
+            }
+
+            def jdbcUsages = jdbcSources.files.findAll { file ->
+                def text = file.text
+                text.contains('java.sql.DriverManager') || text.contains('jdbc:')
+            }.collect { it.path }
+            if (!jdbcUsages.isEmpty()) {
+                throw new GradleException(
+                    "${moduleName} must reach its external system over REST only (N2), but opens a JDBC " +
+                    "connection in: ${jdbcUsages}")
+            }
+        }
+    }
+
+    // The surfaces sit ABOVE the engine: `core` must declare no dependency on
+    // `api` or `ui`. Not a cycle guard — Gradle would already refuse a cycle,
+    // and the move this forbids makes none: dragging a surface's own type down
+    // INTO core compiles perfectly and quietly puts it on the engine's
+    // classpath.
+    //
+    // Why that matters concretely: the field catalog (`field-catalog`, D131) is
+    // a list of one external system's field names, declared by an operator and
+    // checked against nothing. It must be impossible for the validation path to
+    // consult it — not "guarded against consulting it" — and what makes that
+    // true is that the type does not exist where the engine runs. A source
+    // search would have caught only what the compiler already refuses, and
+    // stayed silent about the one way to lose the property: moving the catalog
+    // back into core.
+    def surfaceModules = [':api', ':ui']
+    // Captured here, not read inside doLast: there `path` is the TASK's path
+    // (`:core:checkEngineDependsOnNoSurface`), never the project's — which is
+    // why the two checks above capture `moduleName` and `isConnectorModule` the
+    // same way. Read from inside, this guard silently checks nothing.
+    def isEngineModule = path == ':core'
+
+    tasks.register('checkEngineDependsOnNoSurface') {
+        doLast {
+            if (!isEngineModule) {
+                return
+            }
+            def declared = configurations
+                .matching { it.name in ['api', 'implementation', 'runtimeOnly', 'compileOnly'] }
+                .collectMany { config ->
+                    config.dependencies
+                        .findAll { it instanceof ProjectDependency && it.path in surfaceModules }
+                        .collect { "${config.name} -> ${it.path}" }
+                }
+            if (!declared.isEmpty()) {
+                throw new GradleException(
+                    "core must not depend on a surface module (${surfaceModules.join(', ')}), but " +
+                    "declares: ${declared}. The engine sits below the surfaces; a type pulled down " +
+                    "here lands on the classpath of every flow job — which is exactly what keeps " +
+                    "the field catalog out of reach of the validation path (D130, D131)")
+            }
+        }
+    }
+
+    tasks.named('check') {
+        dependsOn 'checkJavaOnlyModule'
+        dependsOn 'checkNoExternalDatabaseDriver'
+        dependsOn 'checkEngineDependsOnNoSurface'
+    }
+}

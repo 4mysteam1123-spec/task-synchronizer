@@ -1,0 +1,192 @@
+import org.gradle.api.artifacts.ProjectDependency
+
+plugins {
+    id 'java-library'
+    // Task 9.1: the connector contract-test suite ships as a test fixture so
+    // every future connectors:* module can run it against its own
+    // implementation (`testImplementation testFixtures(project(':core'))`)
+    // instead of each author re-deriving what compliance means.
+    id 'java-test-fixtures'
+}
+
+// D6 (star topology): core must never declare a dependency on any
+// connectors:* module. Domain code only ever sees the canonical model;
+// connectors are the only code that knows about a specific external
+// system. See connectors/README.md. Enforced at build time by
+// `./gradlew :core:dependencies` never showing a connectors:* project
+// dependency (checked in CI, task 4.1).
+dependencies {
+    api libs.jooq
+    api libs.jackson.databind
+
+    implementation libs.slf4j.api
+    implementation libs.db.scheduler
+    implementation libs.jackson.datatype.jsr310
+    implementation libs.flyway.core
+    implementation libs.flyway.database.postgresql
+    implementation libs.postgresql
+    implementation libs.jsonata
+    implementation libs.jsoup
+    implementation libs.json.canonicalization
+    implementation libs.zjsonpatch
+    implementation libs.json.schema.validator
+    implementation libs.resilience4j.core
+    implementation libs.resilience4j.retry
+    implementation libs.resilience4j.ratelimiter
+    implementation libs.resilience4j.circuitbreaker
+    implementation libs.micrometer.core
+
+    testImplementation libs.bundles.test.unit
+    testImplementation libs.bundles.test.integration
+    // A real slf4j provider, for the tests alone. `core` binds no backend in
+    // its published form and must not: choosing one is the deployable
+    // artifact's to do, and it does (logback, through Spring Boot's starter).
+    // But with no provider on the classpath slf4j installs a NOP MDC adapter —
+    // `MDC.put` stores nothing and `MDC.get` answers null — so
+    // FlowJobLoggingTest would assert the correlation contract against an
+    // implementation that cannot hold it, and pass.
+    //
+    // Logback and not slf4j-simple, which was tried and does not answer this:
+    // SimpleLogger renders no MDC and its provider installs `NOPMDCAdapter`
+    // too. Logback is also what the deployment runs, so the test exercises the
+    // same adapter production does. `logback-test.xml` keeps the output at WARN.
+    //
+    // "The same adapter production does" is a claim about *another* module's
+    // resolution, and this module applies no Spring dependency-management
+    // plugin — so the number in the catalogue is equal to the deployment's only
+    // until Spring Boot is bumped, and it had already stopped being: these
+    // tests ran on logback 1.5.16 against an `app` running 1.5.34, which is
+    // exactly the drift the pin's own comment promised to prevent. Pulling the
+    // version out of Spring Boot's BOM is not the answer either — the BOM
+    // constrains the *whole* test runtime, and its Jetty 12 upgrades the
+    // Jetty 11 WireMock brings, so sixty-three connector tests stop starting a
+    // server at all. So the claim is checked instead of assumed:
+    // `:core:checkLogbackMatchesTheDeployment` compares the two resolutions and
+    // fails the build when they part.
+    //
+    // On the test *compile* classpath as well, because a test that pins a log
+    // line's level has to read the line back: the levels are the deployment's
+    // only observability contract (AGENTS.md, "Logging"), and `ListAppender`
+    // is the one way to hold a test to them.
+    testImplementation libs.logback.classic
+    // WireMock stands in for an external REST API: rate-limit responses (D19),
+    // schema changes between discoveries (D9), and the requests a connector
+    // actually issues for an update (D99) are all only observable at the HTTP
+    // boundary.
+    testImplementation libs.wiremock
+
+    // The contract-test suite is a JUnit 5 test class connectors extend, so
+    // the fixtures source set needs the test libraries on its own compile path.
+    testFixturesApi libs.junit.jupiter
+    testFixturesApi libs.assertj.core
+    // AbstractFlowConfigPostgresTest ships as a fixture: a module testing
+    // anything over the platform's own schema gets the migrated container from
+    // here rather than standing up a second copy of it.
+    testFixturesApi libs.bundles.test.integration
+    testFixturesApi libs.flyway.core
+    testFixturesRuntimeOnly libs.flyway.database.postgresql
+    testFixturesRuntimeOnly libs.postgresql
+}
+
+def jooqOutputDir = layout.buildDirectory.dir('generated-sources/jooq')
+
+tasks.register('generateJooq', org.tasksyncronizer.buildlogic.GenerateJooqTask) {
+    migrationsDir = layout.projectDirectory.dir('src/main/resources/db/migration')
+    outputDir = jooqOutputDir
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir(jooqOutputDir)
+        }
+    }
+}
+
+tasks.named('compileJava') {
+    dependsOn('generateJooq')
+}
+
+// Structural enforcement of D6 (star topology): fail the build if core ever
+// gains a connectors:* project dependency, in any declarable configuration.
+// This is the automated check backing the comment above — if it's ever
+// removed, the comment above is what's left to stop the drift.
+//
+// This only walks directly declared dependencies, not the resolved
+// transitive graph, so a connectors:* dependency pulled in indirectly
+// through an intermediate module would slip past it; closing that gap is
+// left to the ArchUnit-style check design.md already earmarks as the
+// long-term mechanism for this rule.
+def declarableConfigNames = ['api', 'implementation', 'testImplementation']
+
+tasks.register('checkNoConnectorDependencies') {
+    doLast {
+        def violations = configurations
+            .matching { it.name in declarableConfigNames }
+            .collectMany { config ->
+                config.dependencies
+                    .withType(ProjectDependency)
+                    .findAll { it.path.startsWith(':connectors:') }
+                    .collect { "${config.name} -> ${it.path}" }
+            }
+        if (!violations.isEmpty()) {
+            throw new GradleException(
+                "core must not depend on any connectors:* module (D6 star topology). Violations: ${violations}"
+            )
+        }
+    }
+}
+
+tasks.named('check') {
+    dependsOn 'checkNoConnectorDependencies'
+}
+
+/**
+ * The logback these tests run on is the logback the deployment runs on.
+ *
+ * FlowJobLoggingTest asserts a contract — MDC set, restored, and the outcome
+ * passed through — that only a real slf4j provider can hold: with none on the
+ * classpath slf4j installs `NOPMDCAdapter`, `MDC.put` stores nothing, and the
+ * test passes against an implementation that does nothing at all. Logback is
+ * chosen so the adapter under test is the one production uses, and that
+ * sentence is true only while the two versions agree.
+ *
+ * Checked rather than remembered. This module resolves no Spring BOM, so the
+ * number in the version catalogue is equal to what Spring Boot manages for
+ * `app` until the next Spring Boot bump moves one and not the other — which is
+ * what happened: these tests ran on 1.5.16 against a deployment on 1.5.34, and
+ * the comment that promised it could not happen was the only thing guarding it.
+ * A failure here is not a defect but an instruction: bring the catalogue's
+ * `logback` to the version this names.
+ */
+tasks.register('checkLogbackMatchesTheDeployment') {
+    def underTest = configurations.named('testRuntimeClasspath')
+    def deployed = project(':app').configurations.named('runtimeClasspath')
+    doLast {
+        def version = { provider ->
+            provider.get().resolvedConfiguration.resolvedArtifacts
+                .find { it.moduleVersion.id.group == 'ch.qos.logback'
+                        && it.moduleVersion.id.name == 'logback-classic' }
+                ?.moduleVersion?.id?.version
+        }
+        def tested = version(underTest)
+        def running = version(deployed)
+        if (tested == null || running == null) {
+            throw new GradleException(
+                "logback-classic was expected on both classpaths but was found as " +
+                "core test: ${tested}, app runtime: ${running}. FlowJobLoggingTest needs a real " +
+                "MDC adapter, and `app` needs a logging backend at all")
+        }
+        if (tested != running) {
+            throw new GradleException(
+                "core's tests run logback ${tested} and the deployment runs ${running}, so the " +
+                "LogbackMDCAdapter FlowJobLoggingTest exercises is not the one production uses. " +
+                "Set `logback` in gradle/libs.versions.toml to ${running} — the version Spring " +
+                "Boot manages — or say in both comments that the two are allowed to differ")
+        }
+    }
+}
+
+tasks.named('check') {
+    dependsOn 'checkLogbackMatchesTheDeployment'
+}

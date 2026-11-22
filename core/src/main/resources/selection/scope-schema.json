@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "scope",
+  "description": "Which records of each side this selection covers (F16, D78, D98). One subtree per side label the flow declares (A, B — D79), each written in that side's own query language and never read by the core. A side that declares no subtree means that side in full. The keys are checked by the section's own SectionCheck, not here: JSON Schema would have to name the sides, and the sides are the envelope's to declare.",
+  "type": "object",
+  "additionalProperties": {
+    "description": "One side's selection expression, opaque to the core and handed to that side's connector as the ScopeDescriptor of listChanged/listIds (D98). An object rather than a scalar, so a connector has named settings to validate.",
+    "type": "object"
+  }
+}

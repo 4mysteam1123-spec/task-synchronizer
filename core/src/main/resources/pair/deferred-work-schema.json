@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "deferredWork",
+  "description": "How long this flow lets a deferred pair wait, and how often expiry is swept for (D30, D12). One TTL, at the flow level, governing both the pair's stay in DEFERRED and the pending_operation rows behind it: with two independent values, one and the same wait would be judged abandoned by one of them and still live by the other, and an operator would have to reconcile the two answers. Closed on purpose — a second TTL for the same wait is exactly what this section exists to prevent.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ttl"],
+  "properties": {
+    "ttl": {
+      "description": "ISO-8601 duration a pair may wait on a dependency before the wait is abandoned and the pair moves to ERROR. Reckoned from the pair's oldest unresolved deferred operation, not from when it entered DEFERRED. Example: PT36H.",
+      "type": "string",
+      "minLength": 1
+    },
+    "sweepInterval": {
+      "description": "ISO-8601 duration between runs of the expiry job. A schedule, not a second TTL: it bounds how late an expiry is noticed, never how long a wait is allowed to last. Example: PT15M.",
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

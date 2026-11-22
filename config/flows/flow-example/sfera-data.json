@@ -1,0 +1,106 @@
+{
+  "fileInfo": {
+    "userLogin": "system_tasks_user",
+    "dateTime": "2026-09-17T12:00:00Z",
+    "configVersion": "1",
+    "domain": "default"
+  },
+  "labels": [
+    {
+      "name": "example",
+      "color": "Special/Static Cyan"
+    }
+  ],
+  "dictionaryValues": [
+    {
+      "dictionaryCode": "exampleReason",
+      "value": "Новая"
+    },
+    {
+      "dictionaryCode": "exampleReason",
+      "value": "Начата работа"
+    },
+    {
+      "dictionaryCode": "exampleReason",
+      "value": "Работа завершена"
+    },
+    {
+      "dictionaryCode": "exampleReason",
+      "value": "Закрыта"
+    },
+    {
+      "dictionaryCode": "exampleReason",
+      "value": "Возвращена в работу"
+    },
+    {
+      "dictionaryCode": "exampleSimpleDictionary",
+      "value": "Значение 1"
+    },
+    {
+      "dictionaryCode": "exampleSimpleDictionary",
+      "value": "Значение 2"
+    },
+    {
+      "dictionaryCode": "exampleSimpleDictionary",
+      "value": "Значение 3"
+    },
+    {
+      "dictionaryCode": "exampleMultipleDictionary",
+      "value": "Значение A"
+    },
+    {
+      "dictionaryCode": "exampleMultipleDictionary",
+      "value": "Значение B"
+    },
+    {
+      "dictionaryCode": "exampleMultipleDictionary",
+      "value": "Значение C"
+    }
+  ],
+  "areas": [
+    {
+      "code": "EXAMPLE",
+      "color": "Special/Static Neutral 20",
+      "areaTemplateCode": "example",
+      "isSystem": false,
+      "state": "Normal",
+      "translations": {
+        "name": {
+          "ru": "Пример"
+        }
+      }
+    }
+  ],
+  "components": [
+    {
+      "name": "example",
+      "area": "EXAMPLE"
+    }
+  ],
+  "sprints": [
+    {
+      "name": "Пример: спринт 1",
+      "status": "C",
+      "startDate": "2026-08-17T00:00:00Z",
+      "endDate": "2026-08-31T00:00:00Z",
+      "type": "sprint",
+      "areaCode": "EXAMPLE"
+    },
+    {
+      "name": "Пример: спринт 2",
+      "status": "A",
+      "startDate": "2026-09-01T00:00:00Z",
+      "endDate": "2026-09-16T00:00:00Z",
+      "type": "sprint",
+      "areaCode": "EXAMPLE"
+    },
+    {
+      "name": "Пример: спринт 3",
+      "status": "P",
+      "startDate": "2026-10-01T00:00:00Z",
+      "endDate": "2026-10-14T00:00:00Z",
+      "type": "sprint",
+      "areaCode": "EXAMPLE"
+    }
+  ]
+}

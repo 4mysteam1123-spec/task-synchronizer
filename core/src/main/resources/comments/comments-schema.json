@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "comments",
+  "description": "Whether this flow carries comments between its two systems, and what becomes of their authorship (CMT-4, D147). Flow level, and off unless declared: a flow that says nothing gets no comment job at all, so it pays neither the advisory lock nor a read. A section rather than a seventh kind of mapped field (D100), because the argument that justifies kind: attachmentRef — the references arrive as a field in the ordinary paged read (LINK-27) — holds for neither system here: TFS serves comments as no field at all, and sferaTasks' paged projection carries no comments key. The job's interval, its budget and the time zone an attribution header renders in are properties of the nodes rather than of the document, the same border CD-13 draws for the poll interval.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "transferComments"
+  ],
+  "properties": {
+    "transferComments": {
+      "description": "Default: absent, which is off. True makes the comment job carry a comment written on one side of a pair to the other — once, without a duplicate on a repeated tick, and never back again. Required inside the section rather than optional, so that a present section and a flow that carries comments are the same thing. Turning it on over pairs that already exist transfers their history: the first pass is one external call per pair-side of the flow, and over systems whose comments were already copied by some other means it doubles them, because there is no identity by content to recognize them with (CMT-1.2, CMT-7).",
+      "type": "boolean"
+    },
+    "attribution": {
+      "description": "What becomes of a comment's author and time, and it has NO DEFAULT: a document that turns the transfer on without it is refused. Both outcomes lose something and the platform is not entitled to choose between them for a flow (CMT-5). \"header\" writes a line before the copy's text naming the author as the source system labels them, the time in the deployment's declared zone, and the source connector — the text is no longer only the author's. \"none\" writes the text alone, and the copy then stands in the receiving system written by the integration account and dated by the transfer, because both systems here discard the author and the creation date a request carries (measured). The author in a header is the source system's own label, verbatim, and is never resolved through the identity registry: a signature is written for a person to read, and an unmapped commenter may not stop a comment's text from travelling.",
+      "enum": [
+        "header",
+        "none"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "transferComments": {
+            "const": true
+          }
+        },
+        "required": [
+          "transferComments"
+        ]
+      },
+      "then": {
+        "required": [
+          "attribution"
+        ]
+      }
+    }
+  ]
+}

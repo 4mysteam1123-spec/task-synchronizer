@@ -1,0 +1,2843 @@
+{
+  "connector": "msTfs",
+  "origin": "docs/tfs-workitem-field-registry.md: 706 полей из 21 XML-шаблона рабочих элементов одной инсталляции TFS. Против живой коллекции не проверено.",
+  "capturedOn": "2026-09-03",
+  "fields": [
+    {
+      "nativeField": "KIS.ProductManager",
+      "title": "Product Manager"
+    },
+    {
+      "nativeField": "KIS.ResponsibleManager",
+      "title": "Responsible Manager"
+    },
+    {
+      "nativeField": "KIS.SystemAnalyst",
+      "title": "System Analyst"
+    },
+    {
+      "nativeField": "KL.3RdCountryAccess",
+      "title": "3RdCountryAccess"
+    },
+    {
+      "nativeField": "KL.3rd_party",
+      "title": "3rd party"
+    },
+    {
+      "nativeField": "KL.ABNotificationsState",
+      "title": "Notifications state"
+    },
+    {
+      "nativeField": "KL.AMRRobotTag",
+      "title": "AMRRobotTag"
+    },
+    {
+      "nativeField": "KL.AcceptanceTestPlan",
+      "title": "Acceptance Test Plan"
+    },
+    {
+      "nativeField": "KL.ActiveBugsQuery",
+      "title": "Active Bugs Query"
+    },
+    {
+      "nativeField": "KL.ActiveCertificatesTill",
+      "title": "Active Certificates till"
+    },
+    {
+      "nativeField": "KL.ActiveVulnerabilityQuery",
+      "title": "Active Vulnerability Query"
+    },
+    {
+      "nativeField": "KL.Add_locs_test_plans",
+      "title": "Add locs test plans"
+    },
+    {
+      "nativeField": "KL.Additional_files",
+      "title": "Additional files"
+    },
+    {
+      "nativeField": "KL.AffectedUser",
+      "title": "Affected User"
+    },
+    {
+      "nativeField": "KL.AffectedUsers",
+      "title": "Affected Users"
+    },
+    {
+      "nativeField": "KL.Alibaba_Reqs_Expected_Date",
+      "title": "Alibaba Reqs Expected Date"
+    },
+    {
+      "nativeField": "KL.AnalysisDone",
+      "title": "Analysis Done"
+    },
+    {
+      "nativeField": "KL.AnalysisDoneDate",
+      "title": "Analysis Done Date"
+    },
+    {
+      "nativeField": "KL.AnalysisExpectedDate",
+      "title": "Analysis Expected Date"
+    },
+    {
+      "nativeField": "KL.AnalysisFinishDate",
+      "title": "Analysis Finish Date"
+    },
+    {
+      "nativeField": "KL.AnalysisReadyDate",
+      "title": "Analysis Ready Date"
+    },
+    {
+      "nativeField": "KL.AnalysisStartDate",
+      "title": "Analysis Start Date"
+    },
+    {
+      "nativeField": "KL.Analysis_HLE",
+      "title": "Analysis HLE"
+    },
+    {
+      "nativeField": "KL.Analyst",
+      "title": "Analyst"
+    },
+    {
+      "nativeField": "KL.AnyProjectRisks",
+      "title": "Any project risks"
+    },
+    {
+      "nativeField": "KL.App",
+      "title": "App"
+    },
+    {
+      "nativeField": "KL.Applicability",
+      "title": "Applicability"
+    },
+    {
+      "nativeField": "KL.Applicability_requirement",
+      "title": "Applicability requirement"
+    },
+    {
+      "nativeField": "KL.ApplicationBacklog",
+      "title": "Application Backlog"
+    },
+    {
+      "nativeField": "KL.ApplicationLifecycle",
+      "title": "Application lifecycle"
+    },
+    {
+      "nativeField": "KL.Application_Code",
+      "title": "Application Code"
+    },
+    {
+      "nativeField": "KL.Application_platform",
+      "title": "Application platform"
+    },
+    {
+      "nativeField": "KL.Approval_initiator",
+      "title": "Approval initiator"
+    },
+    {
+      "nativeField": "KL.AppsFlyerProjects",
+      "title": "AppsFlyer projects"
+    },
+    {
+      "nativeField": "KL.Architect",
+      "title": "Architect"
+    },
+    {
+      "nativeField": "KL.AreaPathForISYRisks",
+      "title": "Area Path for ISY Risks"
+    },
+    {
+      "nativeField": "KL.AssignedToForISYRisks",
+      "title": "Assigned To for ISY Risks"
+    },
+    {
+      "nativeField": "KL.AssignedToPDK",
+      "title": "Assigned To PDK"
+    },
+    {
+      "nativeField": "KL.Auto_tests_scripts",
+      "title": "Auto_tests scripts"
+    },
+    {
+      "nativeField": "KL.Autotest_Fail_Analysis",
+      "title": "Autotest Fail Analysis"
+    },
+    {
+      "nativeField": "KL.B2BCommonBRQType",
+      "title": "B2BCommon Work Item Type"
+    },
+    {
+      "nativeField": "KL.B2BCommonComment",
+      "title": "B2BCommon comment"
+    },
+    {
+      "nativeField": "KL.B2BCommonReqs",
+      "title": "B2BCommon reqs"
+    },
+    {
+      "nativeField": "KL.BC.AssignToChild",
+      "title": "Assign To Child"
+    },
+    {
+      "nativeField": "KL.BC.AssignedFromParent",
+      "title": "Assigned from Parent"
+    },
+    {
+      "nativeField": "KL.BC.AssignedToChildPDK",
+      "title": "Assigned To Child PDK"
+    },
+    {
+      "nativeField": "KL.BC.ChildBugState",
+      "title": "Child Bug State"
+    },
+    {
+      "nativeField": "KL.BC.ChildPDK",
+      "title": "Child PDK"
+    },
+    {
+      "nativeField": "KL.BC.ChildPDKBugState",
+      "title": "Child PDK Bug State"
+    },
+    {
+      "nativeField": "KL.BC.ChildProject",
+      "title": "Child Project"
+    },
+    {
+      "nativeField": "KL.BC.ParentFoundIn",
+      "title": "Parent Found In"
+    },
+    {
+      "nativeField": "KL.BC.ParentInfoProvider",
+      "title": "Parent Info Provider"
+    },
+    {
+      "nativeField": "KL.BC.ParentProject",
+      "title": "Parent Project"
+    },
+    {
+      "nativeField": "KL.BC.ParentWorkItemId",
+      "title": "ParentWorkItemId"
+    },
+    {
+      "nativeField": "KL.BC.SyncerLock",
+      "title": "Syncer Lock"
+    },
+    {
+      "nativeField": "KL.BC.WorkItemKind",
+      "title": "Work Item Kind"
+    },
+    {
+      "nativeField": "KL.BRQAutoCreationMode",
+      "title": "BRQ Auto Creation Mode"
+    },
+    {
+      "nativeField": "KL.BRQScopeQuery",
+      "title": "BRQ Scope Query"
+    },
+    {
+      "nativeField": "KL.BRQSenttoPatentReview",
+      "title": "BRQ Sent to Patent Review"
+    },
+    {
+      "nativeField": "KL.BRQ_AssingedTo",
+      "title": "BRQ Assinged To"
+    },
+    {
+      "nativeField": "KL.BRQ_PriorityField",
+      "title": "BRQ Priority Field"
+    },
+    {
+      "nativeField": "KL.BRQ_WorkItemType",
+      "title": "BRQ Work Item Type"
+    },
+    {
+      "nativeField": "KL.BacklogAreaPath",
+      "title": "Backlog Area Path"
+    },
+    {
+      "nativeField": "KL.BacklogIteration",
+      "title": "Backlog Iteration"
+    },
+    {
+      "nativeField": "KL.BacklogQuery",
+      "title": "Backlog query"
+    },
+    {
+      "nativeField": "KL.BasicPlannedDate",
+      "title": "Basic Planned Date"
+    },
+    {
+      "nativeField": "KL.BasicReadyDate",
+      "title": "Basic Ready Date"
+    },
+    {
+      "nativeField": "KL.BasicSecurityComplianceStatus",
+      "title": "Basic Security Compliance Status"
+    },
+    {
+      "nativeField": "KL.BasicSecurityComplianceStatusDate",
+      "title": "Basic Security Compliance Status Date"
+    },
+    {
+      "nativeField": "KL.Basic_Reqs_Expected_Date",
+      "title": "Basic Reqs Expected Date"
+    },
+    {
+      "nativeField": "KL.BetaWasReleased",
+      "title": "Beta Was Released"
+    },
+    {
+      "nativeField": "KL.Bugs_Iteration",
+      "title": "Bugs Iteration"
+    },
+    {
+      "nativeField": "KL.BuildEnvironments",
+      "title": "Build environments"
+    },
+    {
+      "nativeField": "KL.Build_installed_URS",
+      "title": "Build installed URS"
+    },
+    {
+      "nativeField": "KL.Build_number_installed_to_URS",
+      "title": "Build number installed to URS"
+    },
+    {
+      "nativeField": "KL.Build_scripts",
+      "title": "Build scripts"
+    },
+    {
+      "nativeField": "KL.BuildsNumber",
+      "title": "Builds Number"
+    },
+    {
+      "nativeField": "KL.CRDate",
+      "title": "CR Date"
+    },
+    {
+      "nativeField": "KL.CalculatedReadyDate",
+      "title": "Calculated Ready Date"
+    },
+    {
+      "nativeField": "KL.Category",
+      "title": "Category"
+    },
+    {
+      "nativeField": "KL.CcDate",
+      "title": "CC Date"
+    },
+    {
+      "nativeField": "KL.CertificateStartDate",
+      "title": "Certificate Start Date"
+    },
+    {
+      "nativeField": "KL.Certificates",
+      "title": "Certificates"
+    },
+    {
+      "nativeField": "KL.CertificationManager",
+      "title": "Certification Manager"
+    },
+    {
+      "nativeField": "KL.Certification_Requirements_Status",
+      "title": "Certification Requirements Status"
+    },
+    {
+      "nativeField": "KL.Certification_Support_till",
+      "title": "Certification Support till"
+    },
+    {
+      "nativeField": "KL.Certification_regulators",
+      "title": "Certification regulators"
+    },
+    {
+      "nativeField": "KL.CertifiedApplication",
+      "title": "Certified Application"
+    },
+    {
+      "nativeField": "KL.CertifiedRelease",
+      "title": "Certified Release"
+    },
+    {
+      "nativeField": "KL.Changesetnumbers",
+      "title": "Changeset numbers"
+    },
+    {
+      "nativeField": "KL.ChinaDate",
+      "title": "China Date"
+    },
+    {
+      "nativeField": "KL.Cloud",
+      "title": "Cloud"
+    },
+    {
+      "nativeField": "KL.CloudDeploy",
+      "title": "CloudDeploy"
+    },
+    {
+      "nativeField": "KL.Cloud_Reqs_Expected_Date",
+      "title": "Cloud Reqs Expected Date"
+    },
+    {
+      "nativeField": "KL.CodeSign_Regs_Expected_Date",
+      "title": "CodeSign Regs Expected Date"
+    },
+    {
+      "nativeField": "KL.Code_Signing_Certificates",
+      "title": "Code Signing Certificates"
+    },
+    {
+      "nativeField": "KL.CodebaseReleaseName",
+      "title": "Codebase release name"
+    },
+    {
+      "nativeField": "KL.Comment",
+      "title": "Comment"
+    },
+    {
+      "nativeField": "KL.CommentForPatents",
+      "title": "Comment For Patents"
+    },
+    {
+      "nativeField": "KL.CommentforRollback",
+      "title": "Comment for Rollback"
+    },
+    {
+      "nativeField": "KL.Commentforrequest",
+      "title": "Comment for request"
+    },
+    {
+      "nativeField": "KL.CommentsMarking",
+      "title": "Comments Marking"
+    },
+    {
+      "nativeField": "KL.CommentsforApprovers",
+      "title": "Comments for Approvers"
+    },
+    {
+      "nativeField": "KL.CommentsforCustomSupportChannel",
+      "title": "Comments for Custom Support Channel"
+    },
+    {
+      "nativeField": "KL.CompBugLink",
+      "title": "CompBugLink"
+    },
+    {
+      "nativeField": "KL.CompliedWithInfoSecReqs",
+      "title": "Complied with InfoSec reqs"
+    },
+    {
+      "nativeField": "KL.ComponentIds",
+      "title": "Component_Ids"
+    },
+    {
+      "nativeField": "KL.Configuration_Test_Results",
+      "title": "Configuration Test Results"
+    },
+    {
+      "nativeField": "KL.ContactForURS",
+      "title": "Contact for URS"
+    },
+    {
+      "nativeField": "KL.ContainerDeploy",
+      "title": "ContainerDeploy"
+    },
+    {
+      "nativeField": "KL.ContainerOrchestration",
+      "title": "Container Orchestration"
+    },
+    {
+      "nativeField": "KL.Container_Reqs_Expected_Date",
+      "title": "Container Reqs Expected Date"
+    },
+    {
+      "nativeField": "KL.Containers",
+      "title": "Containers"
+    },
+    {
+      "nativeField": "KL.ContainsExperimentalFeatures",
+      "title": "Contains experimental features"
+    },
+    {
+      "nativeField": "KL.Contains_the_features_for_marketing",
+      "title": "Contains the features for marketing"
+    },
+    {
+      "nativeField": "KL.ContractTemplate",
+      "title": "Contract Template"
+    },
+    {
+      "nativeField": "KL.ConversationID",
+      "title": "Conversation ID"
+    },
+    {
+      "nativeField": "KL.Coordinator",
+      "title": "Coordinator"
+    },
+    {
+      "nativeField": "KL.Copy_DatesToBRQitems",
+      "title": "Copy Dates to BRQ items"
+    },
+    {
+      "nativeField": "KL.Cosmetics_and_linguistics_test_results",
+      "title": "Cosmetics and linguistics test results"
+    },
+    {
+      "nativeField": "KL.CountOfFixedBug",
+      "title": "Count of fixed bug"
+    },
+    {
+      "nativeField": "KL.Count_active_bugs",
+      "title": "Count active bugs"
+    },
+    {
+      "nativeField": "KL.Count_of_deferred_bugs",
+      "title": "Count of deferred bugs"
+    },
+    {
+      "nativeField": "KL.CoveredWithTests",
+      "title": "Covered With Tests"
+    },
+    {
+      "nativeField": "KL.CreateISYRisksInTFS",
+      "title": "Create ISY Risks in TFS"
+    },
+    {
+      "nativeField": "KL.CreateItemsForUpdates",
+      "title": "Create items for updates"
+    },
+    {
+      "nativeField": "KL.Create_WI_if_use_API",
+      "title": "Create WI if use API"
+    },
+    {
+      "nativeField": "KL.CreatedBy",
+      "title": "CreatedBy"
+    },
+    {
+      "nativeField": "KL.CreationContext",
+      "title": "Creation Context"
+    },
+    {
+      "nativeField": "KL.CriticalForBusinessInIntellectualProperty",
+      "title": "Critical for business in intellectual property"
+    },
+    {
+      "nativeField": "KL.CriticalForConsumerBusiness",
+      "title": "Critical for Consumer business"
+    },
+    {
+      "nativeField": "KL.CriticalForCorporateBusiness",
+      "title": "Critical for Corporate business"
+    },
+    {
+      "nativeField": "KL.CriticalFunctionalAreasOfBusiness",
+      "title": "Critical Functional Areas of Business"
+    },
+    {
+      "nativeField": "KL.Criticality_rating",
+      "title": "Criticality rating"
+    },
+    {
+      "nativeField": "KL.CurrentEffort",
+      "title": "Current Effort"
+    },
+    {
+      "nativeField": "KL.CurrentUser",
+      "title": "Current User"
+    },
+    {
+      "nativeField": "KL.Customer",
+      "title": "Customer"
+    },
+    {
+      "nativeField": "KL.CustomerCountry",
+      "title": "Customer Country"
+    },
+    {
+      "nativeField": "KL.CustomerName",
+      "title": "Customer Name"
+    },
+    {
+      "nativeField": "KL.DLAssignedTo",
+      "title": "DL Assigned To"
+    },
+    {
+      "nativeField": "KL.DLDetails",
+      "title": "DL Details"
+    },
+    {
+      "nativeField": "KL.DLEstimation",
+      "title": "DL Estimation"
+    },
+    {
+      "nativeField": "KL.DLStatus",
+      "title": "DL Status"
+    },
+    {
+      "nativeField": "KL.DatabaseUpdateOnlyTill",
+      "title": "Database Update only till"
+    },
+    {
+      "nativeField": "KL.DateDeviation",
+      "title": "Date Deviation"
+    },
+    {
+      "nativeField": "KL.DateState",
+      "title": "Date State"
+    },
+    {
+      "nativeField": "KL.DaysForReleaseDecision",
+      "title": "Days for release decision"
+    },
+    {
+      "nativeField": "KL.DaysForReleaseNotification",
+      "title": "Days for release notification"
+    },
+    {
+      "nativeField": "KL.DaysForTestsProgramRelease",
+      "title": "Days for tests program release"
+    },
+    {
+      "nativeField": "KL.Debug_Symbol_files",
+      "title": "Debug Symbol files"
+    },
+    {
+      "nativeField": "KL.DecompositionDone",
+      "title": "Decomposition Done"
+    },
+    {
+      "nativeField": "KL.DecompositionExpectedDate",
+      "title": "Decomposition Expected Date"
+    },
+    {
+      "nativeField": "KL.DecompositionReadyDate",
+      "title": "Decomposition Ready Date"
+    },
+    {
+      "nativeField": "KL.DeferBugGroup",
+      "title": "Defer Bug Group"
+    },
+    {
+      "nativeField": "KL.DeferTo",
+      "title": "Defer to"
+    },
+    {
+      "nativeField": "KL.DeferUntilRelease",
+      "title": "Defer until Release"
+    },
+    {
+      "nativeField": "KL.DeferredUntilDate",
+      "title": "Deferred until date"
+    },
+    {
+      "nativeField": "KL.Deferred_Bugs",
+      "title": "Deferred Bugs"
+    },
+    {
+      "nativeField": "KL.Deferred_Bugs_with_justification",
+      "title": "Deferred Bugs with justification"
+    },
+    {
+      "nativeField": "KL.DelayCategory",
+      "title": "Delay category"
+    },
+    {
+      "nativeField": "KL.DeliveryType",
+      "title": "Delivery Type"
+    },
+    {
+      "nativeField": "KL.Demo_script",
+      "title": "Demo script"
+    },
+    {
+      "nativeField": "KL.Department",
+      "title": "Department"
+    },
+    {
+      "nativeField": "KL.DeploySharedResources",
+      "title": "DeploySharedResources"
+    },
+    {
+      "nativeField": "KL.Design",
+      "title": "Design"
+    },
+    {
+      "nativeField": "KL.DevMajorVersion",
+      "title": "Dev Major Version"
+    },
+    {
+      "nativeField": "KL.Dev_HLE",
+      "title": "Dev HLE"
+    },
+    {
+      "nativeField": "KL.DirectCommunicationClientsUsers",
+      "title": "Direct communication with clients and users"
+    },
+    {
+      "nativeField": "KL.DoR",
+      "title": "DoR"
+    },
+    {
+      "nativeField": "KL.DocLocManager",
+      "title": "DocLoc Manager"
+    },
+    {
+      "nativeField": "KL.Documentations",
+      "title": "Documentations"
+    },
+    {
+      "nativeField": "KL.EA_Alias",
+      "title": "EA_Alias"
+    },
+    {
+      "nativeField": "KL.EA_DescriptionHtml",
+      "title": "EA_DescriptionHtml"
+    },
+    {
+      "nativeField": "KL.EA_GUID",
+      "title": "EA_GUID"
+    },
+    {
+      "nativeField": "KL.EA_TaggedValues",
+      "title": "EA_TaggedValues"
+    },
+    {
+      "nativeField": "KL.EffortDate",
+      "title": "Effort Date"
+    },
+    {
+      "nativeField": "KL.EndOfSupportDate",
+      "title": "End of support date"
+    },
+    {
+      "nativeField": "KL.EndOfSupportReason",
+      "title": "End Of Support Reason"
+    },
+    {
+      "nativeField": "KL.End_Of_Support_Approval_State",
+      "title": "End Of Support Approval State"
+    },
+    {
+      "nativeField": "KL.EscalationLevel",
+      "title": "Escalation Level"
+    },
+    {
+      "nativeField": "KL.EstimationExpectedDate",
+      "title": "Estimation Expected Date"
+    },
+    {
+      "nativeField": "KL.EstimationReadyDate",
+      "title": "Estimation Ready Date"
+    },
+    {
+      "nativeField": "KL.Eula",
+      "title": "Eula"
+    },
+    {
+      "nativeField": "KL.Extended_Support_till",
+      "title": "Extended Support till"
+    },
+    {
+      "nativeField": "KL.Extended_Support_till_date",
+      "title": "Extended Support till date"
+    },
+    {
+      "nativeField": "KL.ExternalRequestID",
+      "title": "External Request ID"
+    },
+    {
+      "nativeField": "KL.ExternalTextId",
+      "title": "ExternalTextId"
+    },
+    {
+      "nativeField": "KL.ExternalTrackerURL",
+      "title": "External Tracker URL"
+    },
+    {
+      "nativeField": "KL.External_Automation",
+      "title": "External Automation"
+    },
+    {
+      "nativeField": "KL.External_QA_Status",
+      "title": "External QA Status"
+    },
+    {
+      "nativeField": "KL.External_Test_Results",
+      "title": "External Test Results"
+    },
+    {
+      "nativeField": "KL.FTE_profit",
+      "title": "FTE profit"
+    },
+    {
+      "nativeField": "KL.FailureTag",
+      "title": "Failure Tag"
+    },
+    {
+      "nativeField": "KL.FamilyName",
+      "title": "Family Name"
+    },
+    {
+      "nativeField": "KL.FinalBuildTestDuration",
+      "title": "Final Build Test Duration"
+    },
+    {
+      "nativeField": "KL.Final_test_report",
+      "title": "Final test report"
+    },
+    {
+      "nativeField": "KL.FinallyTriaged",
+      "title": "Finally Triaged"
+    },
+    {
+      "nativeField": "KL.FirebaseProjects",
+      "title": "Firebase projects"
+    },
+    {
+      "nativeField": "KL.FixPublished",
+      "title": "Fix published"
+    },
+    {
+      "nativeField": "KL.FixedBugsQuery",
+      "title": "Fixed Bugs Query"
+    },
+    {
+      "nativeField": "KL.FolderWithBuilds",
+      "title": "Folder With Builds"
+    },
+    {
+      "nativeField": "KL.ForProductNameAndVersionNumber",
+      "title": "For Product Name and Version Number"
+    },
+    {
+      "nativeField": "KL.ForbiddentContentProfile",
+      "title": "Forbiddent Content Profile"
+    },
+    {
+      "nativeField": "KL.FsbDate",
+      "title": "FSB Date"
+    },
+    {
+      "nativeField": "KL.FstecDate",
+      "title": "FSTEC Date"
+    },
+    {
+      "nativeField": "KL.Full_Support_till",
+      "title": "Full Support till"
+    },
+    {
+      "nativeField": "KL.FunctionalTestPlan",
+      "title": "Functional Test Plan"
+    },
+    {
+      "nativeField": "KL.FuzzingTesting",
+      "title": "Fuzzing Testing"
+    },
+    {
+      "nativeField": "KL.GDPR_Reqs_Expected_Date",
+      "title": "GDPR Reqs Expected Date"
+    },
+    {
+      "nativeField": "KL.GIT_Lines_Add",
+      "title": "GIT_Lines_Add"
+    },
+    {
+      "nativeField": "KL.GIT_Lines_Remove",
+      "title": "GIT_Lines_Remove"
+    },
+    {
+      "nativeField": "KL.GlobalPrio",
+      "title": "GlobalPrio"
+    },
+    {
+      "nativeField": "KL.Gold_Reqs_Expected_Date",
+      "title": "Gold Reqs Expected Date"
+    },
+    {
+      "nativeField": "KL.HLALink",
+      "title": "HLALink"
+    },
+    {
+      "nativeField": "KL.HLE_Expected_Date",
+      "title": "HLE Expected Date"
+    },
+    {
+      "nativeField": "KL.HLE_Ready_Date",
+      "title": "HLE Ready Date"
+    },
+    {
+      "nativeField": "KL.HLE_State",
+      "title": "HLE State"
+    },
+    {
+      "nativeField": "KL.HLE_days",
+      "title": "HLE days"
+    },
+    {
+      "nativeField": "KL.HVANote",
+      "title": "HVA Note"
+    },
+    {
+      "nativeField": "KL.HighPAreaPath",
+      "title": "High priority Area Path"
+    },
+    {
+      "nativeField": "KL.HighPIterationPath",
+      "title": "High priority Iteration Path"
+    },
+    {
+      "nativeField": "KL.HighP_AssingedTo",
+      "title": "High priority Assinged To"
+    },
+    {
+      "nativeField": "KL.HighP_WorkItemType",
+      "title": "High priority Workitem type"
+    },
+    {
+      "nativeField": "KL.High_Level_Estimation_Status",
+      "title": "High_Level_Estimation_Status"
+    },
+    {
+      "nativeField": "KL.IPMSLegalID",
+      "title": "IPMS Legal ID"
+    },
+    {
+      "nativeField": "KL.IPMSPatentID",
+      "title": "IPMS Patent ID"
+    },
+    {
+      "nativeField": "KL.IPMS_Legal_BRS_SRS",
+      "title": "IPMS Legal BRS_SRS"
+    },
+    {
+      "nativeField": "KL.IPMS_Patent_Clearance",
+      "title": "IPMS Patent Clearance"
+    },
+    {
+      "nativeField": "KL.IRODone",
+      "title": "IRO Done"
+    },
+    {
+      "nativeField": "KL.IS.Compliance",
+      "title": "Compliance"
+    },
+    {
+      "nativeField": "KL.IS.Compliance_Date",
+      "title": "Compliance Date"
+    },
+    {
+      "nativeField": "KL.IS.Current_Compliance",
+      "title": "Current Compliance"
+    },
+    {
+      "nativeField": "KL.IS.InReview",
+      "title": "In Review"
+    },
+    {
+      "nativeField": "KL.IS.In_Review_Date",
+      "title": "In Review Date"
+    },
+    {
+      "nativeField": "KL.IS.Waiting_Review_Date",
+      "title": "Waiting Review Date"
+    },
+    {
+      "nativeField": "KL.ISReqsLink",
+      "title": "ISReqsLink"
+    },
+    {
+      "nativeField": "KL.Ignore_Exp_Date_Config",
+      "title": "Ignore configuration rules for Expected Date"
+    },
+    {
+      "nativeField": "KL.ImpactOnAMDR",
+      "title": "Impact on AntiMalware DR"
+    },
+    {
+      "nativeField": "KL.ImpactOnCFDR",
+      "title": "Impact on Content Filtering DR"
+    },
+    {
+      "nativeField": "KL.ImpactOnLegal",
+      "title": "Impact on Legal"
+    },
+    {
+      "nativeField": "KL.ImpactOnPerformance",
+      "title": "Impact on Performance"
+    },
+    {
+      "nativeField": "KL.Implementation",
+      "title": "Implementation"
+    },
+    {
+      "nativeField": "KL.InScopeOf",
+      "title": "In scope of"
+    },
+    {
+      "nativeField": "KL.Incident",
+      "title": "Incident"
+    },
+    {
+      "nativeField": "KL.IncidentCategory",
+      "title": "Incident Category"
+    },
+    {
+      "nativeField": "KL.IncidentDuration",
+      "title": "Incident Duration"
+    },
+    {
+      "nativeField": "KL.IncidentSource",
+      "title": "Incident Source"
+    },
+    {
+      "nativeField": "KL.IncludedToPF",
+      "title": "Included to private fix"
+    },
+    {
+      "nativeField": "KL.InfoSec_Requirements_Query",
+      "title": "InfoSec Requirements Query"
+    },
+    {
+      "nativeField": "KL.InformationOnProgress",
+      "title": "Information On Progress"
+    },
+    {
+      "nativeField": "KL.Infosecurity_Reqs",
+      "title": "Infosecurity_Reqs"
+    },
+    {
+      "nativeField": "KL.Infosecurity_acceptance",
+      "title": "Infosecurity acceptance"
+    },
+    {
+      "nativeField": "KL.Infrastructure",
+      "title": "Infrastructure"
+    },
+    {
+      "nativeField": "KL.IntegratedInBranch",
+      "title": "Integrated In Branch"
+    },
+    {
+      "nativeField": "KL.Integrated_In_Driver_Required",
+      "title": "Integrated In Driver Required"
+    },
+    {
+      "nativeField": "KL.Integration",
+      "title": "Integration"
+    },
+    {
+      "nativeField": "KL.IntegrationBuildPDK",
+      "title": "Integration Build PDK"
+    },
+    {
+      "nativeField": "KL.Integration_Test_Results",
+      "title": "Integration Test Results"
+    },
+    {
+      "nativeField": "KL.InternetAccess",
+      "title": "InternetAccess"
+    },
+    {
+      "nativeField": "KL.InternetAdminAccess",
+      "title": "InternetAdminAccess"
+    },
+    {
+      "nativeField": "KL.IntranetReleaseId",
+      "title": "Intranet Release ID"
+    },
+    {
+      "nativeField": "KL.IsABTestRequired",
+      "title": "Is A/B Test Required"
+    },
+    {
+      "nativeField": "KL.IsApprovalStarted",
+      "title": "Is Approval Started"
+    },
+    {
+      "nativeField": "KL.IsComponentWf",
+      "title": "IsComponentWf"
+    },
+    {
+      "nativeField": "KL.IsDeferred",
+      "title": "Is Deferred"
+    },
+    {
+      "nativeField": "KL.IsHVA",
+      "title": "Is HVA"
+    },
+    {
+      "nativeField": "KL.IsHvaFilled",
+      "title": "Is Hva Filled"
+    },
+    {
+      "nativeField": "KL.IsIT",
+      "title": "Is IT"
+    },
+    {
+      "nativeField": "KL.IsKesBug",
+      "title": "IsKesBug"
+    },
+    {
+      "nativeField": "KL.IsSensitiveCriticalPII",
+      "title": "Is sensitive critical PII"
+    },
+    {
+      "nativeField": "KL.IsSupported",
+      "title": "Is Supported"
+    },
+    {
+      "nativeField": "KL.IsTRDateAutoConfirmed",
+      "title": "IsTRDateAutoConfirmed"
+    },
+    {
+      "nativeField": "KL.IsTransport",
+      "title": "Is transport"
+    },
+    {
+      "nativeField": "KL.IsUrgentRelease",
+      "title": "Urgent release limited scope"
+    },
+    {
+      "nativeField": "KL.Is_Demo_Required",
+      "title": "Is Demo Required"
+    },
+    {
+      "nativeField": "KL.Is_KBR",
+      "title": "Is KBR"
+    },
+    {
+      "nativeField": "KL.IssueType",
+      "title": "Issue Type"
+    },
+    {
+      "nativeField": "KL.IterationPathForISYRisks",
+      "title": "Iteration Path for ISY Risks"
+    },
+    {
+      "nativeField": "KL.ItsIncident",
+      "title": "Is Incident"
+    },
+    {
+      "nativeField": "KL.ItsRFC",
+      "title": "Is RFC"
+    },
+    {
+      "nativeField": "KL.JiraID",
+      "title": "JiraID"
+    },
+    {
+      "nativeField": "KL.K8s_Reqs_Expected_Date",
+      "title": "K8s Reqs Expected Date"
+    },
+    {
+      "nativeField": "KL.KAVKIS.RobotTag_Long",
+      "title": "RobotTag_Long"
+    },
+    {
+      "nativeField": "KL.KBR_KPI_check_date",
+      "title": "KBR KPI check date"
+    },
+    {
+      "nativeField": "KL.KLSAccess",
+      "title": "KLSAccess"
+    },
+    {
+      "nativeField": "KL.KL_Resolution",
+      "title": "KL_Resolution"
+    },
+    {
+      "nativeField": "KL.KPCReady",
+      "title": "KPC Ready"
+    },
+    {
+      "nativeField": "KL.KSN_Usage",
+      "title": "KSN Usage"
+    },
+    {
+      "nativeField": "KL.KgzDate",
+      "title": "Kyrgyzstan Date"
+    },
+    {
+      "nativeField": "KL.KnowledgeBaseNeed",
+      "title": "Knowledge Base Need"
+    },
+    {
+      "nativeField": "KL.KzDate",
+      "title": "KZ Date"
+    },
+    {
+      "nativeField": "KL.LastDeferDate",
+      "title": "Last defer date"
+    },
+    {
+      "nativeField": "KL.LastSupportReminder",
+      "title": "Last Support Reminder"
+    },
+    {
+      "nativeField": "KL.Last_defer_iteration",
+      "title": "Last defer iteration"
+    },
+    {
+      "nativeField": "KL.LaunchManager",
+      "title": "Launch Manager"
+    },
+    {
+      "nativeField": "KL.LegalExpertiseDone",
+      "title": "Legal Expertise Done"
+    },
+    {
+      "nativeField": "KL.LegalQuestionnaireComplete",
+      "title": "Legal Questionnaire Complete"
+    },
+    {
+      "nativeField": "KL.LegalStatus",
+      "title": "Legal Status"
+    },
+    {
+      "nativeField": "KL.LifecycleSupportPassport",
+      "title": "Lifecycle Support Passport"
+    },
+    {
+      "nativeField": "KL.Limited_Support_till",
+      "title": "Limited Support till"
+    },
+    {
+      "nativeField": "KL.LinkToIPMSProject",
+      "title": "Link to IPMS Project"
+    },
+    {
+      "nativeField": "KL.LinkToInstructionForInstalling",
+      "title": "Link to instruction for installing"
+    },
+    {
+      "nativeField": "KL.LinkToTheForum",
+      "title": "Link To The Forum"
+    },
+    {
+      "nativeField": "KL.LinkedSizingCalculator",
+      "title": "Linked Sizing Calculator"
+    },
+    {
+      "nativeField": "KL.LinktoIPMSTopLevelproject",
+      "title": "Link to IPMS Top-level project"
+    },
+    {
+      "nativeField": "KL.LocalizationnameandRegion",
+      "title": "Localization name and Region"
+    },
+    {
+      "nativeField": "KL.LongComment",
+      "title": "Long Comment"
+    },
+    {
+      "nativeField": "KL.LowPAreaPath",
+      "title": "Low priority Area Path"
+    },
+    {
+      "nativeField": "KL.LowPIterationPath",
+      "title": "Low priority Iteration Path"
+    },
+    {
+      "nativeField": "KL.LowP_AssingedTo",
+      "title": "Low priority Assinged To"
+    },
+    {
+      "nativeField": "KL.LowP_WorkItemType",
+      "title": "Low priority Workitem type"
+    },
+    {
+      "nativeField": "KL.MarketingDescription",
+      "title": "Marketing Description"
+    },
+    {
+      "nativeField": "KL.MarketingFeature",
+      "title": "Marketing feature"
+    },
+    {
+      "nativeField": "KL.MarketingRequirementPriority",
+      "title": "Marketing Requirement Priority"
+    },
+    {
+      "nativeField": "KL.MarketingVersion",
+      "title": "Marketing Version"
+    },
+    {
+      "nativeField": "KL.Marketing_Title",
+      "title": "Marketing Title"
+    },
+    {
+      "nativeField": "KL.Marketing_Title_ENG",
+      "title": "Marketing Title(ENG)"
+    },
+    {
+      "nativeField": "KL.MetaIteration",
+      "title": "MetaIteration"
+    },
+    {
+      "nativeField": "KL.MilestonesDate",
+      "title": "Date"
+    },
+    {
+      "nativeField": "KL.MilestonesType",
+      "title": "Type"
+    },
+    {
+      "nativeField": "KL.MoDate",
+      "title": "MO Date"
+    },
+    {
+      "nativeField": "KL.Mockups",
+      "title": "Mockups"
+    },
+    {
+      "nativeField": "KL.MockupsLinks",
+      "title": "Mockups Links"
+    },
+    {
+      "nativeField": "KL.Mockups_HLE",
+      "title": "Mockups HLE"
+    },
+    {
+      "nativeField": "KL.MultiplePlatform",
+      "title": "Multiple Platform"
+    },
+    {
+      "nativeField": "KL.NcirccDate",
+      "title": "NCIRCC Date"
+    },
+    {
+      "nativeField": "KL.NeedFixInBranch",
+      "title": "Need Fix In Branch"
+    },
+    {
+      "nativeField": "KL.NetDataBase",
+      "title": "NetDataBase"
+    },
+    {
+      "nativeField": "KL.NetworkInterConnection",
+      "title": "NetworkInterConnection"
+    },
+    {
+      "nativeField": "KL.NetworkIsolated",
+      "title": "NetworkIsolated"
+    },
+    {
+      "nativeField": "KL.NetworkTest",
+      "title": "NetworkTest"
+    },
+    {
+      "nativeField": "KL.NoDDOS_Reqs_Expected_Date",
+      "title": "No_DDoS Reqs Expected Date"
+    },
+    {
+      "nativeField": "KL.Non_documented_features",
+      "title": "Non-documented features"
+    },
+    {
+      "nativeField": "KL.Number_of_Hosts_Affected",
+      "title": "Number of Hosts Affected"
+    },
+    {
+      "nativeField": "KL.OLA_Compliant",
+      "title": "OLA Compliant"
+    },
+    {
+      "nativeField": "KL.OnMaintenance",
+      "title": "On maintenance"
+    },
+    {
+      "nativeField": "KL.OnSupportFrom",
+      "title": "On Support From"
+    },
+    {
+      "nativeField": "KL.OnlineHelp",
+      "title": "Product uses online help"
+    },
+    {
+      "nativeField": "KL.Orchestration_Reqs_Expected_Date",
+      "title": "Orchestration Reqs Expected Date"
+    },
+    {
+      "nativeField": "KL.OriginalProductReleaseVerdict",
+      "title": "Original product release verdict"
+    },
+    {
+      "nativeField": "KL.Original_product",
+      "title": "Original product"
+    },
+    {
+      "nativeField": "KL.Originator",
+      "title": "Originator"
+    },
+    {
+      "nativeField": "KL.OriginatorForIT",
+      "title": "Originator for IT"
+    },
+    {
+      "nativeField": "KL.Owner",
+      "title": "Owner"
+    },
+    {
+      "nativeField": "KL.PDK",
+      "title": "PDK"
+    },
+    {
+      "nativeField": "KL.PDK1",
+      "title": "PDK1"
+    },
+    {
+      "nativeField": "KL.PDKBugState",
+      "title": "PDK Bug State"
+    },
+    {
+      "nativeField": "KL.PD_AreaPath",
+      "title": "PD Service Area Path"
+    },
+    {
+      "nativeField": "KL.PD_AssingedTo",
+      "title": "PD Assinged To"
+    },
+    {
+      "nativeField": "KL.PD_InstanceId",
+      "title": "PD Instance id"
+    },
+    {
+      "nativeField": "KL.PD_IterationPath",
+      "title": "PD Service Iteration Path"
+    },
+    {
+      "nativeField": "KL.PD_Name",
+      "title": "PD Name"
+    },
+    {
+      "nativeField": "KL.PD_WorkItemType",
+      "title": "PD Work Item Type"
+    },
+    {
+      "nativeField": "KL.PII",
+      "title": "PII"
+    },
+    {
+      "nativeField": "KL.PIICategories",
+      "title": "PIICategories"
+    },
+    {
+      "nativeField": "KL.PIIDataExport",
+      "title": "PIIDataExport"
+    },
+    {
+      "nativeField": "KL.PIIDataRemoval",
+      "title": "PIIDataRemoval"
+    },
+    {
+      "nativeField": "KL.PIIDataUSers",
+      "title": "PIIDataUSers"
+    },
+    {
+      "nativeField": "KL.PIIDataUsersNumber",
+      "title": "PIIDataUsersNumber"
+    },
+    {
+      "nativeField": "KL.PIIExtCompanies",
+      "title": "PIIExtCompanies"
+    },
+    {
+      "nativeField": "KL.PIINumber",
+      "title": "PIINumber"
+    },
+    {
+      "nativeField": "KL.PIIProcGoals",
+      "title": "PIIProcGoals"
+    },
+    {
+      "nativeField": "KL.PIIRetentionPeriod",
+      "title": "PIIRetentionPeriod"
+    },
+    {
+      "nativeField": "KL.PIISendingCountries",
+      "title": "PIISendingCountries"
+    },
+    {
+      "nativeField": "KL.PIISources",
+      "title": "PIISources"
+    },
+    {
+      "nativeField": "KL.PIIStorageCountries",
+      "title": "PIIStorageCountries"
+    },
+    {
+      "nativeField": "KL.PIISubjects",
+      "title": "PIISubjects"
+    },
+    {
+      "nativeField": "KL.PMOLine",
+      "title": "PMO Line"
+    },
+    {
+      "nativeField": "KL.PRODExpectedDate",
+      "title": "PROD Expected Date"
+    },
+    {
+      "nativeField": "KL.PRODReadyDate",
+      "title": "PROD Ready Date"
+    },
+    {
+      "nativeField": "KL.PSI.Exclude",
+      "title": "Exclude from public security issue"
+    },
+    {
+      "nativeField": "KL.PSI.ExcludeReason",
+      "title": "Exclude from public security issue reason"
+    },
+    {
+      "nativeField": "KL.PSI.ProjectAreaPath",
+      "title": "Project Area Path"
+    },
+    {
+      "nativeField": "KL.PSI.ProjectAssignedTo",
+      "title": "Project Assigned To"
+    },
+    {
+      "nativeField": "KL.PSI.ProjectIterationPath",
+      "title": "Project Iteration Path"
+    },
+    {
+      "nativeField": "KL.PSI.ProjectWIType",
+      "title": "Project WI Type"
+    },
+    {
+      "nativeField": "KL.ParentBugChain",
+      "title": "Parent BugChain"
+    },
+    {
+      "nativeField": "KL.ParentProductRelease",
+      "title": "Link to the parent Product Release"
+    },
+    {
+      "nativeField": "KL.Partner",
+      "title": "Partner"
+    },
+    {
+      "nativeField": "KL.PatentsCheckStatus",
+      "title": "Patents Check Status"
+    },
+    {
+      "nativeField": "KL.Path_to_3PC_file",
+      "title": "Path to 3PC file"
+    },
+    {
+      "nativeField": "KL.PdRequestsAccount",
+      "title": "Pd Request Account"
+    },
+    {
+      "nativeField": "KL.PenTestingResults",
+      "title": "Pen Testing Results"
+    },
+    {
+      "nativeField": "KL.PerfIndex",
+      "title": "PerfIndex"
+    },
+    {
+      "nativeField": "KL.PerformanceTestResult",
+      "title": "Performance Test Result"
+    },
+    {
+      "nativeField": "KL.PlannedIn",
+      "title": "Planned In"
+    },
+    {
+      "nativeField": "KL.Platform",
+      "title": "Platform"
+    },
+    {
+      "nativeField": "KL.Platinum_Reqs_Expected_Date",
+      "title": "Platinum Reqs Expected Date"
+    },
+    {
+      "nativeField": "KL.Pluginsincludedinthebuild",
+      "title": "Plugins included in the build"
+    },
+    {
+      "nativeField": "KL.PostponedReason",
+      "title": "Postponed Reason"
+    },
+    {
+      "nativeField": "KL.PrefixForISYRisks",
+      "title": "Prefix for ISY Risks"
+    },
+    {
+      "nativeField": "KL.PrioIndexDouble",
+      "title": "PrioIndex"
+    },
+    {
+      "nativeField": "KL.Privacy_Reqs_Expected_Date",
+      "title": "Privacy Reqs Expected Date"
+    },
+    {
+      "nativeField": "KL.ProcessingOfficer",
+      "title": "ProcessingOfficer"
+    },
+    {
+      "nativeField": "KL.Product",
+      "title": "Product"
+    },
+    {
+      "nativeField": "KL.ProductArea",
+      "title": "Product Area"
+    },
+    {
+      "nativeField": "KL.ProductCheck",
+      "title": "Product Check"
+    },
+    {
+      "nativeField": "KL.ProductFather",
+      "title": "Product Father"
+    },
+    {
+      "nativeField": "KL.ProductFoundIn",
+      "title": "Product Found In"
+    },
+    {
+      "nativeField": "KL.ProductGUID",
+      "title": "Product GUID"
+    },
+    {
+      "nativeField": "KL.ProductInformationProvider",
+      "title": "Product Information Provider"
+    },
+    {
+      "nativeField": "KL.ProductLine",
+      "title": "Product Line"
+    },
+    {
+      "nativeField": "KL.ProductLines",
+      "title": "Product Lines"
+    },
+    {
+      "nativeField": "KL.ProductManager",
+      "title": "Product Manager (PM)"
+    },
+    {
+      "nativeField": "KL.ProductMarketing",
+      "title": "ProductMarketing"
+    },
+    {
+      "nativeField": "KL.ProductPriority",
+      "title": "Product Priority"
+    },
+    {
+      "nativeField": "KL.ProductRelated",
+      "title": "Product Related"
+    },
+    {
+      "nativeField": "KL.ProductRelease",
+      "title": "Product Release"
+    },
+    {
+      "nativeField": "KL.ProductType",
+      "title": "Product Type"
+    },
+    {
+      "nativeField": "KL.ProductWorkItemId",
+      "title": "ProductWorkItemId"
+    },
+    {
+      "nativeField": "KL.Products.1_Education",
+      "title": "1 – Education"
+    },
+    {
+      "nativeField": "KL.Products.2_Requirements",
+      "title": "2 – Requirements"
+    },
+    {
+      "nativeField": "KL.Products.3_DesignDevelopment",
+      "title": "3 - Design/Development"
+    },
+    {
+      "nativeField": "KL.Products.4_Testing",
+      "title": "4 – Testing"
+    },
+    {
+      "nativeField": "KL.Products.5_Release",
+      "title": "5 – Release"
+    },
+    {
+      "nativeField": "KL.Products.6_SupportAndMaintenance",
+      "title": "6 - Support and Maintenance"
+    },
+    {
+      "nativeField": "KL.ProjectDashboard",
+      "title": "Project Dashboard"
+    },
+    {
+      "nativeField": "KL.ProjectManager",
+      "title": "Project Manager"
+    },
+    {
+      "nativeField": "KL.Proposed_defer_date",
+      "title": "Proposed defer date"
+    },
+    {
+      "nativeField": "KL.Proposed_defer_release",
+      "title": "Proposed defer release"
+    },
+    {
+      "nativeField": "KL.QARAAcceptanceTestPlan",
+      "title": "QARA Acceptance Test Plan"
+    },
+    {
+      "nativeField": "KL.QARA_Acceptance_decision_Approval_State",
+      "title": "QARA Acceptance decision Approval State"
+    },
+    {
+      "nativeField": "KL.QARA_Release_Acceptance_Approval_State",
+      "title": "QARA Release Acceptance Approval State"
+    },
+    {
+      "nativeField": "KL.QA_Executive_Summary",
+      "title": "QA Executive Summary"
+    },
+    {
+      "nativeField": "KL.QualityProfile",
+      "title": "Quality Profile"
+    },
+    {
+      "nativeField": "KL.QualityProfileLink",
+      "title": "Quality Profile Link"
+    },
+    {
+      "nativeField": "KL.QualityProfileTemplate",
+      "title": "Quality Profile Template"
+    },
+    {
+      "nativeField": "KL.RDK_S",
+      "title": "RDK_S"
+    },
+    {
+      "nativeField": "KL.RND.ExpectedDevResolveDate",
+      "title": "Expected Dev Resolve Date"
+    },
+    {
+      "nativeField": "KL.RND.ExpectedResolveDate",
+      "title": "Expected Resolve Date"
+    },
+    {
+      "nativeField": "KL.RND.IterationPathValidation",
+      "title": "Iteration Path Validation"
+    },
+    {
+      "nativeField": "KL.RND.LocalizationLanguage",
+      "title": "Localization language"
+    },
+    {
+      "nativeField": "KL.RND.OSVersion",
+      "title": "OS version"
+    },
+    {
+      "nativeField": "KL.RND.ReceiveDate",
+      "title": "Receive Date"
+    },
+    {
+      "nativeField": "KL.RND.ReleaseType",
+      "title": "Release Type"
+    },
+    {
+      "nativeField": "KL.RND.TransferDate",
+      "title": "Transfer Date"
+    },
+    {
+      "nativeField": "KL.RND.VerifiedIn",
+      "title": "Verified In"
+    },
+    {
+      "nativeField": "KL.RbDate",
+      "title": "RB Date"
+    },
+    {
+      "nativeField": "KL.Re_BasicPlannedDate",
+      "title": "Re_Basic Planned Date"
+    },
+    {
+      "nativeField": "KL.Re_BasicReadyDate",
+      "title": "Re_Basic Ready Date"
+    },
+    {
+      "nativeField": "KL.Re_BasicSecurityComplianceStatus",
+      "title": "Re_Basic Security Compliance Status"
+    },
+    {
+      "nativeField": "KL.Re_BasicSecurityComplianceStatusDate",
+      "title": "Re_Basic Security Compliance Status Date"
+    },
+    {
+      "nativeField": "KL.Re_SilverPlannedDate",
+      "title": "Re_Silver Planned Date"
+    },
+    {
+      "nativeField": "KL.Re_SilverReadyDate",
+      "title": "Re_Silver Ready Date"
+    },
+    {
+      "nativeField": "KL.Re_SilverSecurityComplianceStatus",
+      "title": "Re_Silver Security Compliance Status"
+    },
+    {
+      "nativeField": "KL.Re_SilverSecurityComplianceStatusDate",
+      "title": "Re_Silver Security Compliance Status Date"
+    },
+    {
+      "nativeField": "KL.ReasonValidation",
+      "title": "Reason Validation"
+    },
+    {
+      "nativeField": "KL.Reason_Of_Delay",
+      "title": "Reason_of_Delay"
+    },
+    {
+      "nativeField": "KL.Reasontodefer",
+      "title": "Reason to defer"
+    },
+    {
+      "nativeField": "KL.ReassignCount",
+      "title": "Reassign Count"
+    },
+    {
+      "nativeField": "KL.Recovery_Point_Objective",
+      "title": "Recovery Point Objective"
+    },
+    {
+      "nativeField": "KL.Recovery_Time_Objective",
+      "title": "Recovery Time Objective"
+    },
+    {
+      "nativeField": "KL.RegressionTestPlan",
+      "title": "Regression Test Plan"
+    },
+    {
+      "nativeField": "KL.RelatedRiskId",
+      "title": "Related Risk Id"
+    },
+    {
+      "nativeField": "KL.ReleaseContainsKBRRequirements",
+      "title": "Release contains KBR Requirements"
+    },
+    {
+      "nativeField": "KL.ReleaseContainsTechInnovation",
+      "title": "Release contains Tech Innovation"
+    },
+    {
+      "nativeField": "KL.ReleaseEngineer",
+      "title": "Release Engineer"
+    },
+    {
+      "nativeField": "KL.ReleaseIteration",
+      "title": "Release Iteration"
+    },
+    {
+      "nativeField": "KL.ReleaseManager",
+      "title": "Release Manager"
+    },
+    {
+      "nativeField": "KL.ReleaseState",
+      "title": "Release State"
+    },
+    {
+      "nativeField": "KL.Release_Completeness_State",
+      "title": "Release Completeness State"
+    },
+    {
+      "nativeField": "KL.Release_Completeness_State_Comments",
+      "title": "Release Completeness State Comments"
+    },
+    {
+      "nativeField": "KL.Release_Notes",
+      "title": "Release Notes"
+    },
+    {
+      "nativeField": "KL.Releases_JSON",
+      "title": "Releases JSON"
+    },
+    {
+      "nativeField": "KL.ReportedInPreviousVersions",
+      "title": "Reported in previous versions"
+    },
+    {
+      "nativeField": "KL.ReqSetRequestComment",
+      "title": "ReqSet request comment"
+    },
+    {
+      "nativeField": "KL.RequestToFixInPatch",
+      "title": "Request to fix in patch"
+    },
+    {
+      "nativeField": "KL.RequestType",
+      "title": "Request Type"
+    },
+    {
+      "nativeField": "KL.RequestedCertificationComment",
+      "title": "Requested Certification Comment"
+    },
+    {
+      "nativeField": "KL.RequestedProducts",
+      "title": "Requested Products"
+    },
+    {
+      "nativeField": "KL.Requested_Certifications",
+      "title": "Requested Certifications"
+    },
+    {
+      "nativeField": "KL.Research",
+      "title": "Research"
+    },
+    {
+      "nativeField": "KL.ResolutionDaysRemaining",
+      "title": "Resolution Days Remaining"
+    },
+    {
+      "nativeField": "KL.ResolutionHoursRemaining",
+      "title": "Resolution Hours Remaining"
+    },
+    {
+      "nativeField": "KL.ResolveCount",
+      "title": "Resolve Count"
+    },
+    {
+      "nativeField": "KL.ResponseDaysRemaining",
+      "title": "Response Days Remaining"
+    },
+    {
+      "nativeField": "KL.ResponseHoursRemaining",
+      "title": "Response Hours Remaining"
+    },
+    {
+      "nativeField": "KL.ResponseOLACompliant",
+      "title": "Response OLA Compliant"
+    },
+    {
+      "nativeField": "KL.RestInternetAccess",
+      "title": "RestInternetAccess"
+    },
+    {
+      "nativeField": "KL.Returntoproduct",
+      "title": "Return to product"
+    },
+    {
+      "nativeField": "KL.RiskComments",
+      "title": "RiskComments"
+    },
+    {
+      "nativeField": "KL.Risk_Analyst",
+      "title": "Risk Analyst"
+    },
+    {
+      "nativeField": "KL.RnDManagement",
+      "title": "RnDManagement"
+    },
+    {
+      "nativeField": "KL.RoadMapBundle",
+      "title": "RoadMap Bundle"
+    },
+    {
+      "nativeField": "KL.RoadMappptxorderENG",
+      "title": "RoadMap pptx order ENG"
+    },
+    {
+      "nativeField": "KL.RoadMappptxorderRU",
+      "title": "RoadMap pptx order RU"
+    },
+    {
+      "nativeField": "KL.SDLCertificationLevel",
+      "title": "SDL Certification Level"
+    },
+    {
+      "nativeField": "KL.SDL_Artefacts",
+      "title": "SDL Artefacts"
+    },
+    {
+      "nativeField": "KL.SDL_Audit_Status",
+      "title": "SDL Audit Status"
+    },
+    {
+      "nativeField": "KL.SDL_Auditor",
+      "title": "SDL Auditor"
+    },
+    {
+      "nativeField": "KL.SDL_Maturity",
+      "title": "SDL Maturity"
+    },
+    {
+      "nativeField": "KL.SRFID",
+      "title": "SRF ID"
+    },
+    {
+      "nativeField": "KL.SRFIDEmpty",
+      "title": "SRF ID Emtpy"
+    },
+    {
+      "nativeField": "KL.SRF_IDFilledDate",
+      "title": "SRF_ID Filled Date"
+    },
+    {
+      "nativeField": "KL.SRSLink",
+      "title": "SRS Link"
+    },
+    {
+      "nativeField": "KL.SRSLinks",
+      "title": "SRS Links"
+    },
+    {
+      "nativeField": "KL.SRSStatus",
+      "title": "SRS Status"
+    },
+    {
+      "nativeField": "KL.SRS_Link",
+      "title": "SRSLink"
+    },
+    {
+      "nativeField": "KL.SaasIntegration",
+      "title": "SaasIntegration"
+    },
+    {
+      "nativeField": "KL.SandMStakeholders",
+      "title": "SandM Stakeholders"
+    },
+    {
+      "nativeField": "KL.Sca_Reqs_Expected_Date",
+      "title": "SCA Reqs Expected Date"
+    },
+    {
+      "nativeField": "KL.ScopeApproved",
+      "title": "Scope Approved"
+    },
+    {
+      "nativeField": "KL.ScrilPilot_Reqs_Expected_Date",
+      "title": "ScrilPilot Reqs Expected Date"
+    },
+    {
+      "nativeField": "KL.SecurityChampion",
+      "title": "Security Champion"
+    },
+    {
+      "nativeField": "KL.SecurityTestCases",
+      "title": "Security Test Cases"
+    },
+    {
+      "nativeField": "KL.SecurityTestRunResults",
+      "title": "Results of security tests runs"
+    },
+    {
+      "nativeField": "KL.Security_Analysis_Status",
+      "title": "Security analysis status"
+    },
+    {
+      "nativeField": "KL.Security_Test_Results",
+      "title": "Security Test Results"
+    },
+    {
+      "nativeField": "KL.SendRequestDate",
+      "title": "Send Request Date"
+    },
+    {
+      "nativeField": "KL.ServiceAreaPath",
+      "title": "Service Area Path"
+    },
+    {
+      "nativeField": "KL.ServiceInSSP",
+      "title": "Service name in SSP"
+    },
+    {
+      "nativeField": "KL.ServiceTFSproject",
+      "title": "Service TFS project"
+    },
+    {
+      "nativeField": "KL.ServiceTech_Team",
+      "title": "ServiceTech Team"
+    },
+    {
+      "nativeField": "KL.ServiceTech_Team2",
+      "title": "ServiceTech Team2"
+    },
+    {
+      "nativeField": "KL.ServiceType",
+      "title": "Service Type"
+    },
+    {
+      "nativeField": "KL.Service_Category",
+      "title": "Service Category"
+    },
+    {
+      "nativeField": "KL.Service_severity_level",
+      "title": "Service severity level"
+    },
+    {
+      "nativeField": "KL.SharedReqsDeliveryType",
+      "title": "Shared Reqs delivery type"
+    },
+    {
+      "nativeField": "KL.SharedReqsDueDate",
+      "title": "Shared Reqs Due Date"
+    },
+    {
+      "nativeField": "KL.SharedReqsStatus",
+      "title": "Shared Reqs Status"
+    },
+    {
+      "nativeField": "KL.ShortComment",
+      "title": "Short Comment"
+    },
+    {
+      "nativeField": "KL.ShortName",
+      "title": "Short Name"
+    },
+    {
+      "nativeField": "KL.SilverPlannedDate",
+      "title": "Silver Planned Date"
+    },
+    {
+      "nativeField": "KL.SilverReadyDate",
+      "title": "Silver Ready Date"
+    },
+    {
+      "nativeField": "KL.SilverSecurityComplianceStatus",
+      "title": "Silver Security Compliance Status"
+    },
+    {
+      "nativeField": "KL.SilverSecurityComplianceStatusDate",
+      "title": "Silver Security Compliance Status Date"
+    },
+    {
+      "nativeField": "KL.Silver_Reqs_Expected_Date",
+      "title": "Silver Reqs Expected Date"
+    },
+    {
+      "nativeField": "KL.SourceWorkItem",
+      "title": "Source Work Item"
+    },
+    {
+      "nativeField": "KL.Source_code",
+      "title": "Source code"
+    },
+    {
+      "nativeField": "KL.SpecialSupportSkills",
+      "title": "Special Support Skills"
+    },
+    {
+      "nativeField": "KL.Stability_Test_Results",
+      "title": "Stability Test Results"
+    },
+    {
+      "nativeField": "KL.Stage",
+      "title": "Stage"
+    },
+    {
+      "nativeField": "KL.Stage_Number",
+      "title": "Stage Number"
+    },
+    {
+      "nativeField": "KL.Stakeholders",
+      "title": "Stakeholders"
+    },
+    {
+      "nativeField": "KL.StaticAnalysis",
+      "title": "Static Analysis"
+    },
+    {
+      "nativeField": "KL.Stress_Test_Results",
+      "title": "Stress Test Results"
+    },
+    {
+      "nativeField": "KL.SubCategory",
+      "title": "SubCategory"
+    },
+    {
+      "nativeField": "KL.SubReason",
+      "title": "SubReason"
+    },
+    {
+      "nativeField": "KL.SubState",
+      "title": "SubState"
+    },
+    {
+      "nativeField": "KL.SupportAfter2031Allowed",
+      "title": "Support After 2031 Allowed"
+    },
+    {
+      "nativeField": "KL.SupportChannelType",
+      "title": "Support Channel Type"
+    },
+    {
+      "nativeField": "KL.SupportWorkingDays",
+      "title": "Support Working Days"
+    },
+    {
+      "nativeField": "KL.Support_Dates_Approval_State",
+      "title": "Support Dates Approval State"
+    },
+    {
+      "nativeField": "KL.Supported_OSVersions",
+      "title": "Supported OS Versions"
+    },
+    {
+      "nativeField": "KL.Supporter",
+      "title": "Supporter"
+    },
+    {
+      "nativeField": "KL.SyncedWorkItem",
+      "title": "Synced WorkItem"
+    },
+    {
+      "nativeField": "KL.TFSIterationPath",
+      "title": "TFS Iteration Path"
+    },
+    {
+      "nativeField": "KL.TFSProjectForISYRisks",
+      "title": "TFS Project for ISY Risks"
+    },
+    {
+      "nativeField": "KL.TFS_Project",
+      "title": "TFS Project"
+    },
+    {
+      "nativeField": "KL.TLSLegacy_Reqs_Expected_Date",
+      "title": "TLSLegacy Reqs Expected Date"
+    },
+    {
+      "nativeField": "KL.TRDate",
+      "title": "TR Date"
+    },
+    {
+      "nativeField": "KL.TRDateDeviation",
+      "title": "TR Date Deviation"
+    },
+    {
+      "nativeField": "KL.TRDateIsConfirmedByProductManager",
+      "title": "TR Date is confirmed by Product Manager"
+    },
+    {
+      "nativeField": "KL.TRDateIsConfirmedByProjectManager",
+      "title": "TR Date is confirmed by Project Manager"
+    },
+    {
+      "nativeField": "KL.TRDateState",
+      "title": "TR Date State"
+    },
+    {
+      "nativeField": "KL.Tag",
+      "title": "Tag"
+    },
+    {
+      "nativeField": "KL.Target",
+      "title": "Target"
+    },
+    {
+      "nativeField": "KL.Team",
+      "title": "Team"
+    },
+    {
+      "nativeField": "KL.TechInnovation",
+      "title": "Tech innovation"
+    },
+    {
+      "nativeField": "KL.TechInnovationDescription",
+      "title": "TechInnovation description"
+    },
+    {
+      "nativeField": "KL.TechSupportNeed",
+      "title": "Tech Support Need"
+    },
+    {
+      "nativeField": "KL.TechSupportType",
+      "title": "Tech Support Type"
+    },
+    {
+      "nativeField": "KL.TechnicalPartners",
+      "title": "Technical Partners"
+    },
+    {
+      "nativeField": "KL.TechnologicalCriticality",
+      "title": "Technological criticality"
+    },
+    {
+      "nativeField": "KL.TempChangedBy",
+      "title": "Temp changed by"
+    },
+    {
+      "nativeField": "KL.TestCases",
+      "title": "Test Cases"
+    },
+    {
+      "nativeField": "KL.TestCompletionDate",
+      "title": "Test completion date"
+    },
+    {
+      "nativeField": "KL.TestDuration",
+      "title": "Test Duration"
+    },
+    {
+      "nativeField": "KL.TestEnvironments",
+      "title": "Test environments"
+    },
+    {
+      "nativeField": "KL.TestManager",
+      "title": "Test Manager"
+    },
+    {
+      "nativeField": "KL.TestPlantoRun",
+      "title": "Test Plan to Run"
+    },
+    {
+      "nativeField": "KL.TestRunResults",
+      "title": "Test Run Results"
+    },
+    {
+      "nativeField": "KL.TestStrategy",
+      "title": "Test Strategy"
+    },
+    {
+      "nativeField": "KL.Test_HLE",
+      "title": "Test HLE"
+    },
+    {
+      "nativeField": "KL.Test_coverage",
+      "title": "Test coverage"
+    },
+    {
+      "nativeField": "KL.Test_plans",
+      "title": "Test plans"
+    },
+    {
+      "nativeField": "KL.Tester",
+      "title": "Tester"
+    },
+    {
+      "nativeField": "KL.TestingUtils",
+      "title": "Testing utils"
+    },
+    {
+      "nativeField": "KL.Testingdata",
+      "title": "Testing data"
+    },
+    {
+      "nativeField": "KL.ThreatModel",
+      "title": "Threat Model"
+    },
+    {
+      "nativeField": "KL.TopDepartments",
+      "title": "Top Departments"
+    },
+    {
+      "nativeField": "KL.TotalCompletedWork",
+      "title": "Total Completed Work"
+    },
+    {
+      "nativeField": "KL.TotalRemainingWork",
+      "title": "Total Remaining Work"
+    },
+    {
+      "nativeField": "KL.Total_HLE",
+      "title": "Total HLE"
+    },
+    {
+      "nativeField": "KL.TrChecklistItemsCollection",
+      "title": "TR Checklist Items Collection"
+    },
+    {
+      "nativeField": "KL.Typeofpreliminary_build",
+      "title": "Typeofpreliminary build"
+    },
+    {
+      "nativeField": "KL.UATDateConfirmation",
+      "title": "UAT Date Confirmation"
+    },
+    {
+      "nativeField": "KL.UATExpectedDate",
+      "title": "UAT Expected Date"
+    },
+    {
+      "nativeField": "KL.UATReadyDate",
+      "title": "UAT Ready Date"
+    },
+    {
+      "nativeField": "KL.UAT_Planning_Date",
+      "title": "UAT Planning Date"
+    },
+    {
+      "nativeField": "KL.UX",
+      "title": "UX"
+    },
+    {
+      "nativeField": "KL.UndocumentedFeaturesReport",
+      "title": "Undocumented Features Report"
+    },
+    {
+      "nativeField": "KL.UniRepoPilot_Reqs_Expected_Date",
+      "title": "UniRepoPilot Reqs Expected Date"
+    },
+    {
+      "nativeField": "KL.Unlinked_for_working_days",
+      "title": "Unlinked for(working days)"
+    },
+    {
+      "nativeField": "KL.Upgrade_Consistency_Test_Results",
+      "title": "Upgrade Consistency Test Results"
+    },
+    {
+      "nativeField": "KL.UseDataForTFSItemsFrom",
+      "title": "Use Data for TFS items from"
+    },
+    {
+      "nativeField": "KL.UsePDK",
+      "title": "Use PDK"
+    },
+    {
+      "nativeField": "KL.Used_RnD_and_IT_Services",
+      "title": "Used RnD and IT Services"
+    },
+    {
+      "nativeField": "KL.UserBase",
+      "title": "User base"
+    },
+    {
+      "nativeField": "KL.UserSecretStorage",
+      "title": "UserSecretStorage"
+    },
+    {
+      "nativeField": "KL.UserVoiceFeatureDescription",
+      "title": "UserVoice Description"
+    },
+    {
+      "nativeField": "KL.UserVoiceFeatureId",
+      "title": "User Voice Id"
+    },
+    {
+      "nativeField": "KL.UserVoiceFeatureTitle",
+      "title": "UserVoice Title"
+    },
+    {
+      "nativeField": "KL.UsersCount",
+      "title": "Users count"
+    },
+    {
+      "nativeField": "KL.UzDate",
+      "title": "Uzbekistan Date"
+    },
+    {
+      "nativeField": "KL.Version",
+      "title": "Version"
+    },
+    {
+      "nativeField": "KL.VersionNumber",
+      "title": "Version Number"
+    },
+    {
+      "nativeField": "KL.Versionoftheproducttowhichthepatch",
+      "title": "Version of the product to which the patch"
+    },
+    {
+      "nativeField": "KL.Visibility_on_the_roadmap",
+      "title": "Visibility on the roadmap"
+    },
+    {
+      "nativeField": "KL.VulnDeferredBugsQuery",
+      "title": "VULN Deferred Bugs Query"
+    },
+    {
+      "nativeField": "KL.VulnerabilityQuery",
+      "title": "Vulnerability to be fixed"
+    },
+    {
+      "nativeField": "KL.WatcherItemsCollection",
+      "title": "Watcher Items Collection"
+    },
+    {
+      "nativeField": "KL.WayControlExecutionAcceptanceTests",
+      "title": "Way for control the execution of acceptance tests"
+    },
+    {
+      "nativeField": "KL.WebInternalAccess",
+      "title": "WebInternalAccess"
+    },
+    {
+      "nativeField": "KL.WebInternetAccess",
+      "title": "WebInternetAccess"
+    },
+    {
+      "nativeField": "KL.What_is_NOT_applicable",
+      "title": "What is NOT applicable"
+    },
+    {
+      "nativeField": "KL.What_was_NOT_implemented",
+      "title": "What was NOT implemented"
+    },
+    {
+      "nativeField": "KL.WorkItemMetadata",
+      "title": "WorkItem Metadata"
+    },
+    {
+      "nativeField": "KL.WorkItemTypeForISYRisks",
+      "title": "WorkItem type for ISY Risks"
+    },
+    {
+      "nativeField": "KL.WorkaroundPresent",
+      "title": "Workaround Present"
+    },
+    {
+      "nativeField": "KL.WorkingDays",
+      "title": "Working Days"
+    },
+    {
+      "nativeField": "KL.WorkingDaysPrio",
+      "title": "Working Days Prio"
+    },
+    {
+      "nativeField": "KL.ZUF.FirstComplainTime",
+      "title": "First Complain Time"
+    },
+    {
+      "nativeField": "KL.ZUF.IncidentCloseTime",
+      "title": "Incident Close Time"
+    },
+    {
+      "nativeField": "KL.itsKART",
+      "title": "Its KART"
+    },
+    {
+      "nativeField": "KL.prewarningtime",
+      "title": "Pre-warning time"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.Build.FoundIn",
+      "title": "Found In"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.Build.IntegrationBuild",
+      "title": "Integration Build"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.CMMI.Analysis",
+      "title": "Analysis"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.CMMI.Blocked",
+      "title": "Blocked"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.CMMI.Comments",
+      "title": "Comments"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.CMMI.Committed",
+      "title": "Committed"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.CMMI.CorrectiveActionActualResolution",
+      "title": "Corrective Action Actual Resolution"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.CMMI.CorrectiveActionPlan",
+      "title": "Corrective Action Plan"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.CMMI.Escalate",
+      "title": "Escalate"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.CMMI.FoundInEnvironment",
+      "title": "Found In Environment"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.CMMI.HowFound",
+      "title": "How Found"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.CMMI.ImpactAssessmentHtml",
+      "title": "Impact Assessment HTML"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.CMMI.ImpactOnArchitecture",
+      "title": "Impact on Architecture"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.CMMI.ImpactOnDevelopment",
+      "title": "Impact on Development"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.CMMI.ImpactOnTechnicalPublications",
+      "title": "Impact on Technical Publications"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.CMMI.ImpactOnTest",
+      "title": "Impact on Test"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.CMMI.ImpactOnUserExperience",
+      "title": "Impact on User Experience"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.CMMI.Justification",
+      "title": "Justification"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.CMMI.ProposedFix",
+      "title": "Proposed Fix"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.CMMI.RequirementType",
+      "title": "Requirement Type"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.CMMI.RequiresReview",
+      "title": "Requires Review"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.CMMI.RequiresTest",
+      "title": "Requires Test"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.CMMI.RootCause",
+      "title": "Root Cause"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.CMMI.SubjectMatterExpert1",
+      "title": "Subject Matter Expert 1"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.CMMI.SubjectMatterExpert2",
+      "title": "Subject Matter Expert 2"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.CMMI.SubjectMatterExpert3",
+      "title": "Subject Matter Expert 3"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.CMMI.Symptom",
+      "title": "Symptom"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.CMMI.TargetResolveDate",
+      "title": "Target Resolve Date"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.CMMI.TaskType",
+      "title": "Task Type"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.CMMI.UserAcceptanceTest",
+      "title": "User Acceptance Test"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.Common.AcceptanceCriteria",
+      "title": "Acceptance Criteria"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.Common.ActivatedBy",
+      "title": "Activated By"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.Common.ActivatedDate",
+      "title": "Activated Date"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.Common.Activity",
+      "title": "Activity"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.Common.BacklogPriority",
+      "title": "Backlog Priority"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.Common.BusinessValue",
+      "title": "Business Value"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.Common.ClosedBy",
+      "title": "Closed By"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.Common.ClosedDate",
+      "title": "Closed Date"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.Common.Discipline",
+      "title": "Discipline"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.Common.Priority",
+      "title": "Priority"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.Common.ResolvedBy",
+      "title": "Resolved By"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.Common.ResolvedDate",
+      "title": "Resolved Date"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.Common.ResolvedReason",
+      "title": "Resolved Reason"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.Common.Risk",
+      "title": "Risk"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.Common.Severity",
+      "title": "Severity"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.Common.StackRank",
+      "title": "Stack Rank"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.Common.StateChangeDate",
+      "title": "State Change Date"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.Common.TimeCriticality",
+      "title": "Time Criticality"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.Common.Triage",
+      "title": "Triage"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.Common.ValueArea",
+      "title": "Value Area"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.Scheduling.DueDate",
+      "title": "Due Date"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.Scheduling.Effort",
+      "title": "Effort"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.Scheduling.FinishDate",
+      "title": "Finish Date"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.Scheduling.OriginalEstimate",
+      "title": "Original Estimate"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.Scheduling.RemainingWork",
+      "title": "Remaining Work"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.Scheduling.Size",
+      "title": "Size"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.Scheduling.StartDate",
+      "title": "Start Date"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.Scheduling.StoryPoints",
+      "title": "Story Points"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.Scheduling.TargetDate",
+      "title": "Target Date"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.TCM.ReproSteps",
+      "title": "Repro Steps"
+    },
+    {
+      "nativeField": "Microsoft.VSTS.TCM.SystemInfo",
+      "title": "System Info"
+    },
+    {
+      "nativeField": "System.AreaPath",
+      "title": "Area Path"
+    },
+    {
+      "nativeField": "System.AssignedTo",
+      "title": "Assigned To"
+    },
+    {
+      "nativeField": "System.AuthorizedAs",
+      "title": "Authorized As"
+    },
+    {
+      "nativeField": "System.AuthorizedDate",
+      "title": "Authorized Date"
+    },
+    {
+      "nativeField": "System.ChangedBy",
+      "title": "Changed By"
+    },
+    {
+      "nativeField": "System.ChangedDate",
+      "title": "Changed Date"
+    },
+    {
+      "nativeField": "System.CreatedBy",
+      "title": "Created By"
+    },
+    {
+      "nativeField": "System.CreatedDate",
+      "title": "Created Date"
+    },
+    {
+      "nativeField": "System.Description",
+      "title": "Description"
+    },
+    {
+      "nativeField": "System.Id",
+      "title": "ID"
+    },
+    {
+      "nativeField": "System.IterationPath",
+      "title": "Iteration Path"
+    },
+    {
+      "nativeField": "System.Parent",
+      "title": "Parent"
+    },
+    {
+      "nativeField": "System.Reason",
+      "title": "Reason"
+    },
+    {
+      "nativeField": "System.State",
+      "title": "State"
+    },
+    {
+      "nativeField": "System.Tags",
+      "title": "Tags"
+    },
+    {
+      "nativeField": "System.TeamProject",
+      "title": "Team Project"
+    },
+    {
+      "nativeField": "System.Title",
+      "title": "Title"
+    },
+    {
+      "nativeField": "System.WorkItemType",
+      "title": "Work Item Type"
+    },
+    {
+      "nativeField": "UrbanTurtle.FastTrackState",
+      "title": "FastTrackState"
+    },
+    {
+      "nativeField": "System.BoardColumn",
+      "title": "Board Column"
+    },
+    {
+      "nativeField": "System.BoardColumnDone",
+      "title": "Board Column Done"
+    },
+    {
+      "nativeField": "System.BoardLane",
+      "title": "Board Lane"
+    }
+  ]
+}

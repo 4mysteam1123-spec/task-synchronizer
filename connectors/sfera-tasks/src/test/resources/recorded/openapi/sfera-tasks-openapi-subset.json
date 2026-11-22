@@ -1,0 +1,1526 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SFERA.Tasks",
+    "description": "Сфера.Задачи",
+    "contact": {
+      "name": "Поддержка Сфера.Задачи",
+      "email": "sfera-tasks@t1-consulting.ru"
+    },
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/v1/entities": {
+      "get": {
+        "tags": [
+          "Entities"
+        ],
+        "description": "Возвращает сущности, соответствующие запросу, порционно",
+        "operationId": "getEntities",
+        "parameters": [
+          {
+            "name": "domainContext",
+            "in": "query",
+            "description": "Домен в котором производится это действие",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 2147483647
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "description": "Запрос (согласно спецификации QL)",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 9999,
+              "minLength": 0
+            }
+          },
+          {
+            "name": "attributes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 999,
+              "minItems": 0
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Номер страницы",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "maximum": 999999999,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "Размер страницы",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "maximum": 999999999,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Описание сортировки в формате field,direction",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 999999999,
+              "minItems": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Сущность",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VmEntityPage"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VmApiError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Entities"
+        ],
+        "description": "Создает сущность",
+        "operationId": "createEntity",
+        "parameters": [
+          {
+            "name": "domainContext",
+            "in": "query",
+            "description": "Домен в котором производится это действие",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 2147483647
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VmCreateEntity"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Сущность",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VmEntity"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VmApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/entities/{entityNumber}": {
+      "get": {
+        "tags": [
+          "Entities"
+        ],
+        "description": "Возвращает найденную по номеру сущность",
+        "operationId": "getEntity",
+        "parameters": [
+          {
+            "name": "entityNumber",
+            "in": "path",
+            "description": "Номер сущности",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 255,
+              "minLength": 0
+            }
+          },
+          {
+            "name": "domainContext",
+            "in": "query",
+            "description": "Домен в котором производится это действие",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 2147483647
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Сущность",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VmEntity"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VmApiError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Entities"
+        ],
+        "description": "Обновляет атрибуты сущности",
+        "operationId": "updateEntity",
+        "parameters": [
+          {
+            "name": "entityNumber",
+            "in": "path",
+            "description": "Номер сущности",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 255,
+              "minLength": 0
+            }
+          },
+          {
+            "name": "domainContext",
+            "in": "query",
+            "description": "Домен в котором производится это действие",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 2147483647
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VmUpdateEntity"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Сущность",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VmEntity"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VmApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/system-fields": {
+      "get": {
+        "tags": [
+          "System Fields"
+        ],
+        "summary": "Получение списка системных атрибутов",
+        "description": "Returns a single page of system fields",
+        "operationId": "getSystemFields",
+        "parameters": [
+          {
+            "name": "domainContext",
+            "in": "query",
+            "description": "Домен в котором производится это действие",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 2147483647
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Номер страницы",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "maximum": 999999999,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "Размер страницы",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "maximum": 999999999,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Описание сортировки в формате field,direction",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 999999999,
+              "minItems": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Список системных атрибутов",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VmSystemFieldPage"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VmApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/custom-fields": {
+      "get": {
+        "tags": [
+          "Custom Fields"
+        ],
+        "description": "Возвращает список динамических полей порционно",
+        "operationId": "getCustomFields",
+        "parameters": [
+          {
+            "name": "domainContext",
+            "in": "query",
+            "description": "Домен в котором производится это действие",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 2147483647
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "description": "Запрос в формате QL (sfera-dsl) по атрибутам кастомного поля. Доступные атрибуты:  - type - Тип кастомного поля (STRING/BOOLEAN etc.) - entityType - Тип сущности для кастомного поля (task/epic etc.) - name - Имя кастомного поля - code - Код кастомного поля - typeRelated - Флаг статического поля ",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 2000,
+              "minLength": 0
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Номер страницы",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "maximum": 999999999,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "Размер страницы",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "maximum": 999999999,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "Описание сортировки в формате field,direction",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 999999999,
+              "minItems": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Список найденных динамических полей",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VmCustomFieldPage"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/entities/{entityNumber}/history-versions": {
+      "get": {
+        "tags": [
+          "versioning-controller-impl"
+        ],
+        "operationId": "getEntityVersions",
+        "parameters": [
+          {
+            "name": "entityNumber",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 2147483647
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VmEntityHistoryVersion"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/entities/{entityNumber}/history-versions/{versionNumber}": {
+      "get": {
+        "tags": [
+          "versioning-controller-impl"
+        ],
+        "operationId": "getEntityOfVersion",
+        "parameters": [
+          {
+            "name": "entityNumber",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 2147483647
+            }
+          },
+          {
+            "name": "versionNumber",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "maximum": 2147483647,
+              "minimum": -2147483648
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/VmEntity"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "JsonNode": {
+        "description": "jsonSchema для объектного типа"
+      },
+      "ProjectionSettings": {
+        "description": "Настройки для типа проекции и внешней проекции",
+        "properties": {
+          "typeCode": {
+            "type": "string",
+            "description": "Код типа сущности",
+            "example": "epic",
+            "maxLength": 999999999,
+            "minLength": 0
+          },
+          "fields": {
+            "type": "array",
+            "description": "Список полей для проецирования",
+            "items": {
+              "type": "string",
+              "description": "Список полей для проецирования",
+              "maxLength": 2147483647
+            }
+          },
+          "defaultSearchField": {
+            "type": "string",
+            "description": "Поле для поиска по умолчанию. Должно быть в списке fields.",
+            "maxLength": 999999999,
+            "minLength": 0
+          },
+          "systemCode": {
+            "type": "string",
+            "description": "Код внешней системы",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "domain": {
+            "type": "string",
+            "description": "Идентификатор домена",
+            "example": "default",
+            "maxLength": 999999999,
+            "minLength": 0
+          },
+          "viewSettings": {
+            "$ref": "#/components/schemas/ProjectionViewSettings"
+          }
+        },
+        "required": [
+          "fields",
+          "typeCode"
+        ]
+      },
+      "ProjectionViewSettings": {
+        "description": "Настройки для типа проекции и внешней проекции",
+        "properties": {
+          "viewMapping": {
+            "$ref": "#/components/schemas/VmProjectionViewMapping"
+          },
+          "qlTemplate": {
+            "type": "string",
+            "maxLength": 2147483647
+          }
+        },
+        "required": [
+          "viewMapping"
+        ]
+      },
+      "VmApiError": {
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Сообщение об ошибке",
+            "example": "Некорректный запрос",
+            "maxLength": 4000,
+            "minLength": 0
+          },
+          "traceId": {
+            "type": "string",
+            "description": "Идентификатор запроса",
+            "example": "a1aae639-6a25-4090",
+            "maxLength": 255,
+            "minLength": 0
+          }
+        }
+      },
+      "VmCreateEntity": {
+        "description": "Запрос на создание сущности",
+        "properties": {
+          "number": {
+            "type": "string",
+            "description": "Идентификатор сущности",
+            "example": "ENTITY-1",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "area": {
+            "type": "string",
+            "description": "Код пространства",
+            "example": "PPFW",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "parent": {
+            "type": "string",
+            "description": "Код родительской сущности",
+            "example": "ENTITY-2",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "type": {
+            "type": "string",
+            "description": "Код типа сущности",
+            "example": "epic",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "priority": {
+            "type": "string",
+            "description": "Код приоритета сущности",
+            "example": "high",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "name": {
+            "type": "string",
+            "description": "Имя сущности",
+            "example": "Новая сущность",
+            "maxLength": 1024,
+            "minLength": 0
+          },
+          "description": {
+            "type": "string",
+            "description": "Описание сущности",
+            "example": "Сущность для общих целей",
+            "maxLength": 2147483647,
+            "minLength": 0
+          },
+          "createDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Дата создания",
+            "example": "2023-06-01T09:30:00+03:00"
+          },
+          "createdBy": {
+            "type": "string",
+            "description": "Логин создателя сущности",
+            "example": "user123",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Дата создания",
+            "example": "2023-06-01T09:30:00+03:00"
+          },
+          "updatedBy": {
+            "type": "string",
+            "description": "Логин пользователя, обновившего сущность",
+            "example": "user123",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "assignee": {
+            "type": "string",
+            "description": "Логин назначенного пользователя",
+            "example": "user123",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "owner": {
+            "type": "string",
+            "description": "Логин пользователя - владельца",
+            "example": "user123",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date",
+            "description": "Дата завершения работ"
+          },
+          "estimation": {
+            "type": "integer",
+            "format": "int32",
+            "maximum": 2147483647,
+            "minimum": 1
+          },
+          "spent": {
+            "type": "integer",
+            "format": "int32",
+            "maximum": 2147483647,
+            "minimum": 1
+          },
+          "remainder": {
+            "type": "integer",
+            "format": "int32",
+            "maximum": 2147483647,
+            "minimum": 1
+          },
+          "rank": {
+            "type": "string",
+            "description": "Ранг для сортировки по умолчанию",
+            "example": "0|qzyhso:",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "children": {
+            "type": "array",
+            "description": "Номера дочерних сущностей",
+            "items": {
+              "type": "string",
+              "description": "Номера дочерних сущностей",
+              "maxLength": 20
+            },
+            "maxItems": 999999,
+            "minItems": 0
+          },
+          "relations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VmRelatedEntity"
+            },
+            "maxItems": 999999999,
+            "minItems": 0
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "type"
+        ]
+      },
+      "VmCustomField": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Код поля - уникальный человекочитаемый идентификатор",
+            "example": "systems",
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "name": {
+            "type": "string",
+            "description": "Наименование поля",
+            "example": "Системы",
+            "maxLength": 2147483647,
+            "minLength": 0
+          },
+          "description": {
+            "type": "string",
+            "description": "Описание поля",
+            "example": "Системы из реестра систем",
+            "maxLength": 2147483647,
+            "minLength": 0
+          },
+          "type": {
+            "type": "string",
+            "description": "Тип поля",
+            "example": "string",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "dictionaryId": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Идентификатор справочника значений",
+            "example": 1,
+            "maximum": 2147483647,
+            "minimum": 1
+          },
+          "min": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Минимальное значение для численных полей",
+            "example": 1,
+            "maximum": 2147483647,
+            "minimum": -2147483647
+          },
+          "max": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Максимальное значение для численных полей",
+            "example": 100,
+            "maximum": 2147483647,
+            "minimum": -2147483647
+          },
+          "typeRelated": {
+            "type": "boolean",
+            "description": "Флаг статического поля (относящегося к типу сущности)",
+            "example": false
+          },
+          "isArchived": {
+            "type": "boolean",
+            "description": "Признак архивированного атрибута",
+            "example": false
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Дата создания атрибута"
+          },
+          "createdBy": {
+            "type": "string",
+            "description": "Пользователь, создавший атрибут",
+            "example": "login123",
+            "maxLength": 2147483647
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Дата обновления атрибута"
+          },
+          "updatedBy": {
+            "type": "string",
+            "description": "Пользователь, обновивший атрибут",
+            "example": "login123",
+            "maxLength": 2147483647
+          },
+          "multipleValues": {
+            "type": "boolean",
+            "description": "множественное значение",
+            "example": false
+          },
+          "schema": {
+            "$ref": "#/components/schemas/JsonNode"
+          },
+          "projectionSettings": {
+            "$ref": "#/components/schemas/ProjectionSettings"
+          },
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "public",
+              "private"
+            ]
+          },
+          "domain": {
+            "type": "string",
+            "description": "Домен",
+            "example": "area",
+            "maxLength": 2147483647
+          },
+          "component": {
+            "type": "string",
+            "description": "Компонент UI для отображения",
+            "example": "date-picker",
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "isConnectedToAll": {
+            "type": "boolean",
+            "description": "Признак связанности атрибута со всеми типами сущностей",
+            "example": false
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "type"
+        ]
+      },
+      "VmCustomFieldPage": {
+        "properties": {
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VmCustomField"
+            },
+            "maxItems": 9999999,
+            "minItems": 0
+          },
+          "number": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Номер страницы в выдаче",
+            "maximum": 999999999,
+            "minimum": 0
+          },
+          "totalElements": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Общее количество элементов",
+            "maximum": 999999999,
+            "minimum": 0
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Общее количество страниц",
+            "maximum": 999999999,
+            "minimum": 0
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Число элементов на странице",
+            "maximum": 999999999,
+            "minimum": 0
+          }
+        }
+      },
+      "VmEntity": {
+        "properties": {
+          "number": {
+            "type": "string",
+            "description": "Номер сущности",
+            "example": "ENTITY-1",
+            "maxLength": 20,
+            "minLength": 0
+          },
+          "area": {
+            "type": "string",
+            "description": "Код пространства",
+            "example": "PPFW",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "parent": {
+            "type": "string",
+            "description": "Код родительской сущности",
+            "example": "ENTITY-2",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "type": {
+            "type": "string",
+            "description": "Код типа сущности",
+            "example": "epic",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "status": {
+            "type": "string",
+            "description": "Код статуса сущности",
+            "example": "created",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "Draft",
+              "Normal",
+              "Archived",
+              "Deleted"
+            ]
+          },
+          "priority": {
+            "type": "string",
+            "description": "Код приоритета сущности",
+            "example": "high",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "name": {
+            "type": "string",
+            "description": "Имя сущности",
+            "example": "Новая сущность",
+            "maxLength": 1024,
+            "minLength": 0
+          },
+          "description": {
+            "type": "string",
+            "description": "Описание сущности",
+            "example": "Сущность для общих целей",
+            "maxLength": 524288,
+            "minLength": 0
+          },
+          "createDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Дата создания",
+            "example": "2023-06-01T09:30:00+03:00"
+          },
+          "createdBy": {
+            "type": "string",
+            "description": "Логин создателя сущности",
+            "example": "user123",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Дата создания",
+            "example": "2023-06-01T09:30:00+03:00"
+          },
+          "updatedBy": {
+            "type": "string",
+            "description": "Логин пользователя, обновившего сущность",
+            "example": "user123",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "assignee": {
+            "type": "string",
+            "description": "Логин назначенного пользователя",
+            "example": "user123",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "owner": {
+            "type": "string",
+            "description": "Логин пользователя - владельца",
+            "example": "user123",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date",
+            "description": "Дата завершения работ"
+          },
+          "estimation": {
+            "type": "integer",
+            "format": "int32",
+            "maximum": 2147483647,
+            "minimum": 1
+          },
+          "spent": {
+            "type": "integer",
+            "format": "int32",
+            "maximum": 2147483647,
+            "minimum": 1
+          },
+          "remainder": {
+            "type": "integer",
+            "format": "int32",
+            "maximum": 2147483647,
+            "minimum": 1
+          },
+          "rank": {
+            "type": "string",
+            "description": "Ранг для сортировки по умолчанию",
+            "example": "0|qzyhso:",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "children": {
+            "type": "array",
+            "description": "Номера дочерних сущностей",
+            "items": {
+              "type": "string",
+              "description": "Номера дочерних сущностей",
+              "maxLength": 20
+            },
+            "maxItems": 999999,
+            "minItems": 0
+          },
+          "relations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VmRelatedEntity"
+            },
+            "maxItems": 999999999,
+            "minItems": 0
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "area",
+          "createDate",
+          "createdBy",
+          "name",
+          "number",
+          "priority",
+          "state",
+          "status",
+          "type",
+          "updateDate",
+          "updatedBy"
+        ]
+      },
+      "VmEntityChangeAuthor": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "example": 1,
+            "maximum": 9223372036854775807,
+            "minimum": 1
+          },
+          "firstName": {
+            "type": "string",
+            "example": "Ivan",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "patronymic": {
+            "type": "string",
+            "example": "Ivanovich",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "lastName": {
+            "type": "string",
+            "example": "Ivanov",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "iconId": {
+            "type": "integer",
+            "format": "int32",
+            "example": 25,
+            "maximum": 2147483647,
+            "minimum": 1
+          },
+          "color": {
+            "type": "string",
+            "example": "Special/Static Dark Magenta",
+            "maxLength": 255,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "firstName",
+          "id",
+          "lastName"
+        ]
+      },
+      "VmEntityHistoryVersion": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "example": 1,
+            "maximum": 2147483647,
+            "minimum": -2147483648
+          },
+          "versionNumber": {
+            "type": "integer",
+            "format": "int64",
+            "example": 2,
+            "maximum": 2147483647,
+            "minimum": -2147483648
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2023-06-01T08:11:09Z"
+          },
+          "author": {
+            "$ref": "#/components/schemas/VmEntityChangeAuthor"
+          }
+        },
+        "required": [
+          "author",
+          "date",
+          "versionNumber"
+        ]
+      },
+      "VmEntityPage": {
+        "properties": {
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VmEntity"
+            },
+            "maxItems": 9999999,
+            "minItems": 0
+          },
+          "number": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Номер страницы в выдаче",
+            "maximum": 999999999,
+            "minimum": 0
+          },
+          "totalElements": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Общее количество элементов",
+            "maximum": 999999999,
+            "minimum": 0
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Общее количество страниц",
+            "maximum": 999999999,
+            "minimum": 0
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Число элементов на странице",
+            "maximum": 999999999,
+            "minimum": 0
+          }
+        }
+      },
+      "VmProjectionViewMapping": {
+        "properties": {
+          "identifier": {
+            "type": "string",
+            "maxLength": 2147483647
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 2147483647
+          },
+          "iconUrl": {
+            "type": "string",
+            "maxLength": 2147483647
+          },
+          "iconColor": {
+            "type": "string",
+            "maxLength": 2147483647
+          },
+          "viewText": {
+            "type": "string",
+            "maxLength": 2147483647
+          },
+          "viewColor": {
+            "type": "string",
+            "maxLength": 2147483647
+          },
+          "viewVariant": {
+            "type": "string",
+            "maxLength": 2147483647
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "identifier",
+          "name"
+        ]
+      },
+      "VmRelatedEntity": {
+        "properties": {
+          "relationId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Идентификатор экземпляра процессной связи",
+            "example": 1,
+            "maximum": 9223372036854775807,
+            "minimum": 1
+          },
+          "type": {
+            "type": "string",
+            "description": "Код процессной связи",
+            "example": "blocks",
+            "maxLength": 255,
+            "minLength": 1
+          },
+          "entity": {
+            "type": "string",
+            "description": "Номер связанной сущности",
+            "example": "ENTITY-1",
+            "maxLength": 20,
+            "minLength": 1
+          },
+          "properties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "description": "Дополнительные свойства связи"
+            },
+            "description": "Дополнительные свойства связи"
+          }
+        }
+      },
+      "VmSystemField": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Код системного поля",
+            "example": "label",
+            "maxLength": 2147483647
+          },
+          "name": {
+            "type": "string",
+            "description": "Имя системного поля",
+            "example": "Метка",
+            "maxLength": 2147483647
+          },
+          "type": {
+            "type": "string",
+            "description": "Тип системного поля",
+            "example": "label",
+            "maxLength": 2147483647
+          },
+          "required": {
+            "type": "boolean",
+            "description": "Признак обязательности системного поля",
+            "example": true
+          },
+          "multipleValues": {
+            "type": "boolean",
+            "description": "Признак возможности принимать множественное значение системного поля",
+            "example": true
+          }
+        }
+      },
+      "VmSystemFieldPage": {
+        "properties": {
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VmSystemField"
+            },
+            "maxItems": 9999999,
+            "minItems": 0
+          },
+          "number": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Номер страницы в выдаче",
+            "maximum": 999999999,
+            "minimum": 0
+          },
+          "totalElements": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Общее количество элементов",
+            "maximum": 999999999,
+            "minimum": 0
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Общее количество страниц",
+            "maximum": 999999999,
+            "minimum": 0
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Число элементов на странице",
+            "maximum": 999999999,
+            "minimum": 0
+          }
+        }
+      },
+      "VmUpdateEntity": {
+        "description": "Запрос на обновление атрибутов сущности",
+        "properties": {
+          "area": {
+            "type": "string",
+            "description": "Код пространства",
+            "example": "PPTS",
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "parent": {
+            "type": "string",
+            "description": "Номер родительской сущности",
+            "example": "PPTS-1",
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "status": {
+            "type": "string",
+            "description": "Код статуса",
+            "example": "inProgress",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "priority": {
+            "type": "string",
+            "description": "Код приоритета",
+            "example": "high",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "name": {
+            "type": "string",
+            "description": "Имя сущности",
+            "example": "Новая сущность",
+            "maxLength": 100000,
+            "minLength": 0
+          },
+          "description": {
+            "type": "string",
+            "description": "Описание сущности",
+            "example": "Срочная разработка",
+            "maxLength": 999999999,
+            "minLength": 0
+          },
+          "assignee": {
+            "type": "string",
+            "description": "Идентификатор назначенного пользователя (логин)",
+            "example": "user123",
+            "maxLength": 10000,
+            "minLength": 0
+          },
+          "owner": {
+            "type": "string",
+            "description": "Идентификатор пользователя-владельца (логин)",
+            "example": "user456",
+            "maxLength": 10000,
+            "minLength": 0
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date",
+            "description": "Дата окончания"
+          },
+          "estimation": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Оценка",
+            "example": 28000,
+            "maximum": 2147483647,
+            "minimum": 1
+          },
+          "spent": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Затрачено",
+            "example": 14000,
+            "maximum": 2147483647,
+            "minimum": 1
+          },
+          "remainder": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Остаток",
+            "example": 14000,
+            "maximum": 2147483647,
+            "minimum": 1
+          },
+          "children": {
+            "type": "array",
+            "description": "Номера дочерних сущностей",
+            "items": {
+              "type": "string",
+              "description": "Номера дочерних сущностей",
+              "maxLength": 20
+            },
+            "maxItems": 999999,
+            "minItems": 0
+          },
+          "relations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VmRelatedEntity"
+            },
+            "maxItems": 999999999,
+            "minItems": 0
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "Draft",
+              "Normal",
+              "Archived",
+              "Deleted"
+            ]
+          },
+          "attributes": {
+            "type": "array",
+            "description": "Аттрибуты, возвращаемые при обновлении сущности",
+            "items": {
+              "type": "string",
+              "description": "Аттрибуты, возвращаемые при обновлении сущности",
+              "maxLength": 2147483647
+            },
+            "maxItems": 999999999,
+            "minItems": 0
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "name": "bearerAuth",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ]
+}

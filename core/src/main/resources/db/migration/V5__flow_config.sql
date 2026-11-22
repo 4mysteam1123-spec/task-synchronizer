@@ -1,0 +1,32 @@
+-- The per-flow configuration document (§8.3, F3): one JSON document that is
+-- the single source of truth for how a flow synchronizes, plus the version
+-- that identifies which document a decision was made under.
+--
+-- Extends the `flow` table orchestration created for `lock_key` (D120) rather
+-- than introducing a table of its own — the configuration belongs to the flow,
+-- and the lock key is deliberately left untouched: it is what makes multi-node
+-- exclusivity safe (D34, N11).
+--
+-- One JSONB column rather than a normalized configuration schema: the shape is
+-- open-ended and grows one capability at a time (D9/F5 make discovered fields
+-- dynamic), so a relational model would need a migration from every capability
+-- that gains an attribute — precisely the "no core change per integration"
+-- property F2 protects. The consequence is that the database cannot enforce a
+-- connector reference or an enum value; that enforcement lives in validation,
+-- which is where D11 already puts it.
+--
+-- Still unclaimed on this table, deliberately absent here:
+--   * `state` (§8.3) — belongs to whichever capability introduces flow state.
+--   * `master` (F14) — NOT a column. It is a section of this document,
+--     registered by conflict-resolution, which owns its meaning and its
+--     immutability after activation.
+alter table flow
+    -- Nullable: a flow row may exist before anyone has configured it. Such a
+    -- flow is not active — it is not invalid — and no work is scheduled for it.
+    add column config jsonb,
+    -- Counts accepted saves of this flow's document, starting at 0 for an
+    -- unconfigured flow so that the first save reads and compare-and-sets a
+    -- definite version. Not a timestamp: the save path's concurrency rule is a
+    -- compare-and-set on the version the editor read, and two saves within one
+    -- clock tick must still be ordered.
+    add column config_version bigint not null default 0;

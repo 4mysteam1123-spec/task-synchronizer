@@ -1,0 +1,787 @@
+{
+  "sides": {
+    "A": {
+      "connector": "sferaTasks",
+      "own": true,
+      "polled": false
+    },
+    "B": {
+      "connector": "msTfs"
+    }
+  },
+  "deferredWork": {
+    "ttl": "P7D",
+    "sweepInterval": "PT15M"
+  },
+  "selections": {
+    "workItems": {
+      "scope": {
+        "A": {
+          "query": "type in (\"exampleWorkItem\")"
+        },
+        "B": {
+          "teamProject": "EXAMPLE",
+          "workItemTypes": [
+            "ExampleWorkItem"
+          ]
+        }
+      },
+      "skipRules": [
+        {
+          "condition": "`System.WorkItemType` = 'ExampleWorkItem' and `System.State` = 'Removed'",
+          "appliesTo": "toOwn"
+        }
+      ],
+      "mappings": {
+        "A": {
+          "canonFields": {
+            "actualSprint": {
+              "kind": "scalar"
+            },
+            "affectedReleases": {
+              "kind": "scalar"
+            },
+            "area": {
+              "kind": "scalar"
+            },
+            "assignee": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "attachments": {
+              "kind": "scalar"
+            },
+            "checklists": {
+              "kind": "scalar"
+            },
+            "children": {
+              "kind": "link",
+              "cardinality": "many"
+            },
+            "closedSprints": {
+              "kind": "scalar"
+            },
+            "comments": {
+              "kind": "scalar"
+            },
+            "component": {
+              "kind": "scalar"
+            },
+            "conditionalField": {
+              "kind": "scalar"
+            },
+            "constantField": {
+              "kind": "scalar"
+            },
+            "description": {
+              "kind": "scalar"
+            },
+            "dueDate": {
+              "kind": "scalar"
+            },
+            "entityCreateDate": {
+              "kind": "scalar"
+            },
+            "entityCreatedBy": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "entityDirectLink": {
+              "kind": "scalar"
+            },
+            "entityHistory": {
+              "kind": "scalar"
+            },
+            "entityId": {
+              "kind": "scalar"
+            },
+            "entityNumber": {
+              "kind": "scalar"
+            },
+            "entityPath": {
+              "kind": "scalar"
+            },
+            "entityPosition": {
+              "kind": "scalar"
+            },
+            "entityRelationTypes": {
+              "kind": "scalar"
+            },
+            "entityRelations": {
+              "kind": "scalar"
+            },
+            "entitySlaCounter": {
+              "kind": "scalar"
+            },
+            "entityState": {
+              "kind": "scalar"
+            },
+            "entityUpdateDate": {
+              "kind": "scalar"
+            },
+            "entityUpdatedBy": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "externalLinks": {
+              "kind": "scalar"
+            },
+            "label": {
+              "kind": "scalar"
+            },
+            "multipleDateTimeField": {
+              "kind": "scalar"
+            },
+            "multipleDictionaryField": {
+              "kind": "scalar"
+            },
+            "multipleLinkField": {
+              "kind": "link",
+              "cardinality": "many"
+            },
+            "multipleNumberField": {
+              "kind": "scalar"
+            },
+            "multipleStringField": {
+              "kind": "scalar"
+            },
+            "multipleUserField": {
+              "kind": "scalar"
+            },
+            "name": {
+              "kind": "scalar"
+            },
+            "owner": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "parent": {
+              "kind": "link",
+              "cardinality": "one"
+            },
+            "priority": {
+              "kind": "scalar"
+            },
+            "rank": {
+              "kind": "scalar"
+            },
+            "readOnlyField": {
+              "kind": "scalar"
+            },
+            "reason": {
+              "kind": "scalar"
+            },
+            "release": {
+              "kind": "scalar"
+            },
+            "securityLevel": {
+              "kind": "scalar"
+            },
+            "simpleBooleanField": {
+              "kind": "scalar"
+            },
+            "simpleDateTimeField": {
+              "kind": "scalar"
+            },
+            "simpleDictionaryField": {
+              "kind": "scalar"
+            },
+            "simpleNumberField": {
+              "kind": "scalar"
+            },
+            "simpleStringField": {
+              "kind": "scalar"
+            },
+            "simpleTextField": {
+              "kind": "scalar"
+            },
+            "simpleUserField": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "sprint": {
+              "kind": "scalar"
+            },
+            "status": {
+              "kind": "scalar"
+            },
+            "type": {
+              "kind": "scalar"
+            },
+            "workItemId": {
+              "kind": "scalar"
+            },
+            "workLogRemain": {
+              "kind": "scalar"
+            },
+            "worklog": {
+              "kind": "scalar"
+            }
+          },
+          "read": {
+            "actualSprint": "actualSprint",
+            "affectedReleases": "affectedReleases",
+            "area": "area",
+            "assignee": [
+              {
+                "nativeField": "assignee",
+                "expression": "$resolveUser(assignee, 'login')"
+              }
+            ],
+            "attachments": "attachments",
+            "checklists": "checklists",
+            "children": "children",
+            "closedSprints": "closedSprints",
+            "comments": "comments",
+            "component": "component",
+            "conditionalField": "conditionalField",
+            "constantField": "constantField",
+            "description": "description",
+            "dueDate": "dueDate",
+            "entityCreateDate": "createDate",
+            "entityCreatedBy": [
+              {
+                "nativeField": "createdBy",
+                "expression": "$resolveUser(createdBy, 'login')"
+              }
+            ],
+            "entityDirectLink": "directLink",
+            "entityHistory": "history",
+            "entityId": "id",
+            "entityNumber": "number",
+            "entityPath": "path",
+            "entityPosition": "position",
+            "entityRelationTypes": "relationTypes",
+            "entityRelations": "relations",
+            "entitySlaCounter": "slaCounter",
+            "entityState": "state",
+            "entityUpdateDate": "updateDate",
+            "entityUpdatedBy": [
+              {
+                "nativeField": "updatedBy",
+                "expression": "$resolveUser(updatedBy, 'login')"
+              }
+            ],
+            "externalLinks": "externalLinks",
+            "label": "label",
+            "multipleDateTimeField": "multipleDateTimeField",
+            "multipleDictionaryField": "multipleDictionaryField",
+            "multipleLinkField": [
+              {
+                "nativeField": "relations",
+                "expression": "[relations[type = 'relatedTo'].entity]"
+              }
+            ],
+            "multipleNumberField": "multipleNumberField",
+            "multipleStringField": "multipleStringField",
+            "multipleUserField": "multipleUserField",
+            "name": "name",
+            "owner": [
+              {
+                "nativeField": "owner",
+                "expression": "$resolveUser(owner, 'login')"
+              }
+            ],
+            "parent": "parent",
+            "priority": "priority",
+            "rank": "rank",
+            "readOnlyField": "readOnlyField",
+            "reason": "reason",
+            "release": "release",
+            "securityLevel": "securityLevel",
+            "simpleBooleanField": "simpleBooleanField",
+            "simpleDateTimeField": "simpleDateTimeField",
+            "simpleDictionaryField": "simpleDictionaryField",
+            "simpleNumberField": "simpleNumberField",
+            "simpleStringField": "simpleStringField",
+            "simpleTextField": "simpleTextField",
+            "simpleUserField": [
+              {
+                "nativeField": "simpleUserField",
+                "expression": "$resolveUser(simpleUserField, 'login')"
+              }
+            ],
+            "sprint": "sprint",
+            "status": "status",
+            "type": "type",
+            "workItemId": "workItemId",
+            "workLogRemain": "workLogRemain",
+            "worklog": "worklog"
+          },
+          "write": {
+            "actualSprint": "actualSprint",
+            "affectedReleases": "affectedReleases",
+            "area": "area",
+            "assignee": [
+              {
+                "nativeField": "assignee",
+                "expression": "$resolveUser($, 'login')"
+              }
+            ],
+            "component": "component",
+            "conditionalField": "conditionalField",
+            "constantField": "constantField",
+            "description": "description",
+            "dueDate": "dueDate",
+            "label": "label",
+            "multipleDateTimeField": "multipleDateTimeField",
+            "multipleDictionaryField": "multipleDictionaryField",
+            "multipleLinkField": [
+              {
+                "nativeField": "relations",
+                "expression": "{'type': 'relatedTo', 'entity': $}"
+              }
+            ],
+            "multipleNumberField": "multipleNumberField",
+            "multipleStringField": "multipleStringField",
+            "multipleUserField": "multipleUserField",
+            "name": "name",
+            "owner": [
+              {
+                "nativeField": "owner",
+                "expression": "$resolveUser($, 'login')"
+              }
+            ],
+            "parent": "parent",
+            "priority": "priority",
+            "rank": "rank",
+            "reason": "reason",
+            "release": "release",
+            "securityLevel": "securityLevel",
+            "simpleBooleanField": "simpleBooleanField",
+            "simpleDateTimeField": "simpleDateTimeField",
+            "simpleDictionaryField": "simpleDictionaryField",
+            "simpleNumberField": "simpleNumberField",
+            "simpleStringField": "simpleStringField",
+            "simpleTextField": "simpleTextField",
+            "simpleUserField": [
+              {
+                "nativeField": "simpleUserField",
+                "expression": "$resolveUser($, 'login')"
+              }
+            ],
+            "sprint": "sprint",
+            "status": "status",
+            "type": "type",
+            "workItemId": "workItemId"
+          }
+        },
+        "B": {
+          "enumMap": {
+            "type": {
+              "ExampleWorkItem": "exampleWorkItem"
+            }
+          },
+          "canonFields": {
+            "actualSprint": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "area": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "areaId": {
+              "kind": "scalar"
+            },
+            "assignee": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "attachedFileCount": {
+              "kind": "scalar"
+            },
+            "authorizedAs": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "authorizedDate": {
+              "kind": "scalar"
+            },
+            "boardColumn": {
+              "kind": "scalar"
+            },
+            "boardColumnDone": {
+              "kind": "scalar"
+            },
+            "boardLane": {
+              "kind": "scalar"
+            },
+            "commentCount": {
+              "kind": "scalar"
+            },
+            "conditionalField": {
+              "kind": "scalar"
+            },
+            "constantField": {
+              "kind": "scalar"
+            },
+            "createDate": {
+              "kind": "scalar"
+            },
+            "createdBy": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "description": {
+              "kind": "scalar"
+            },
+            "externalLinkCount": {
+              "kind": "scalar"
+            },
+            "hyperLinkCount": {
+              "kind": "scalar"
+            },
+            "iterationId": {
+              "kind": "scalar"
+            },
+            "label": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "multipleDateTimeField": {
+              "kind": "scalar"
+            },
+            "multipleDictionaryField": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "multipleLinkField": {
+              "kind": "link",
+              "cardinality": "many"
+            },
+            "multipleNumberField": {
+              "kind": "scalar"
+            },
+            "multipleStringField": {
+              "kind": "scalar"
+            },
+            "multipleUserField": {
+              "kind": "scalar"
+            },
+            "name": {
+              "kind": "scalar"
+            },
+            "nodeName": {
+              "kind": "scalar"
+            },
+            "parent": {
+              "kind": "link",
+              "cardinality": "one"
+            },
+            "parentWorkItemId": {
+              "kind": "scalar"
+            },
+            "readOnlyField": {
+              "kind": "scalar"
+            },
+            "reason": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "relatedLinkCount": {
+              "kind": "scalar"
+            },
+            "remoteLinkCount": {
+              "kind": "scalar"
+            },
+            "revisedDate": {
+              "kind": "scalar"
+            },
+            "simpleBooleanField": {
+              "kind": "scalar"
+            },
+            "simpleDateTimeField": {
+              "kind": "scalar"
+            },
+            "simpleDictionaryField": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "simpleNumberField": {
+              "kind": "scalar"
+            },
+            "simpleStringField": {
+              "kind": "scalar"
+            },
+            "simpleTextField": {
+              "kind": "scalar"
+            },
+            "simpleUserField": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "status": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "teamProject": {
+              "kind": "scalar"
+            },
+            "type": {
+              "kind": "enum",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "VALUE_NOT_MAPPED"
+              }
+            },
+            "updateDate": {
+              "kind": "scalar"
+            },
+            "updatedBy": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "workItemChangedBy": {
+              "kind": "user",
+              "onUnmapped": {
+                "policy": "incident",
+                "code": "USER_NOT_MAPPED"
+              }
+            },
+            "workItemChangedDate": {
+              "kind": "scalar"
+            },
+            "workItemHistory": {
+              "kind": "scalar"
+            },
+            "workItemId": {
+              "kind": "scalar"
+            },
+            "workItemRev": {
+              "kind": "scalar"
+            },
+            "workItemWatermark": {
+              "kind": "scalar"
+            }
+          },
+          "read": {
+            "actualSprint": [
+              {
+                "nativeField": "System.IterationPath",
+                "expression": "$mapEnum(`System.IterationPath`)"
+              }
+            ],
+            "area": [
+              {
+                "nativeField": "System.AreaPath",
+                "expression": "$mapEnum(`System.AreaPath`)"
+              }
+            ],
+            "areaId": "System.AreaId",
+            "assignee": [
+              {
+                "nativeField": "System.AssignedTo",
+                "expression": "$resolveUser(`System.AssignedTo`.uniqueName, 'login')"
+              }
+            ],
+            "attachedFileCount": "System.AttachedFileCount",
+            "authorizedAs": [
+              {
+                "nativeField": "System.AuthorizedAs",
+                "expression": "$resolveUser(`System.AuthorizedAs`.uniqueName, 'login')"
+              }
+            ],
+            "authorizedDate": "System.AuthorizedDate",
+            "boardColumn": "System.BoardColumn",
+            "boardColumnDone": "System.BoardColumnDone",
+            "boardLane": "System.BoardLane",
+            "commentCount": "System.CommentCount",
+            "conditionalField": [
+              {
+                "when": "$exists(`Example.ConditionalPrimary`)",
+                "nativeField": "Example.ConditionalPrimary"
+              },
+              {
+                "nativeField": "Example.ConditionalFallback"
+              }
+            ],
+            "constantField": [
+              {
+                "nativeField": "System.Id",
+                "expression": "'ExampleWorkItem'"
+              }
+            ],
+            "createDate": "System.CreatedDate",
+            "createdBy": [
+              {
+                "nativeField": "System.CreatedBy",
+                "expression": "$resolveUser(`System.CreatedBy`.uniqueName, 'login')"
+              }
+            ],
+            "description": "System.Description",
+            "externalLinkCount": "System.ExternalLinkCount",
+            "hyperLinkCount": "System.HyperLinkCount",
+            "iterationId": "System.IterationId",
+            "label": [
+              {
+                "nativeField": "System.Tags",
+                "expression": "`System.Tags` ? [$map($filter($split(`System.Tags`, ';'), function($v) { $trim($v) != '' }), function($v) { $mapEnum($trim($v)) })]"
+              }
+            ],
+            "multipleDateTimeField": [
+              {
+                "nativeField": "Example.MultipleDateTime",
+                "expression": "`Example.MultipleDateTime` ? [$map($filter($split(`Example.MultipleDateTime`, ';'), function($v) { $trim($v) != '' }), $trim)]"
+              }
+            ],
+            "multipleDictionaryField": [
+              {
+                "nativeField": "Example.MultipleDictionary",
+                "expression": "`Example.MultipleDictionary` ? [$map($filter($split(`Example.MultipleDictionary`, ';'), function($v) { $trim($v) != '' }), function($v) { $mapEnum($trim($v)) })]"
+              }
+            ],
+            "multipleLinkField": [
+              {
+                "nativeField": "System.LinkTypes.Related"
+              }
+            ],
+            "multipleNumberField": [
+              {
+                "nativeField": "Example.MultipleNumber",
+                "expression": "`Example.MultipleNumber` ? [$map($filter($split(`Example.MultipleNumber`, ';'), function($v) { $trim($v) != '' }), function($v) { $number($trim($v)) })]"
+              }
+            ],
+            "multipleStringField": [
+              {
+                "nativeField": "Example.MultipleString",
+                "expression": "`Example.MultipleString` ? [$map($filter($split(`Example.MultipleString`, ';'), function($v) { $trim($v) != '' }), $trim)]"
+              }
+            ],
+            "multipleUserField": [
+              {
+                "nativeField": "Example.MultipleUser",
+                "expression": "`Example.MultipleUser` ? [$map($filter($split(`Example.MultipleUser`, ';'), function($v) { $trim($v) != '' }), $trim)]"
+              }
+            ],
+            "name": "System.Title",
+            "nodeName": "System.NodeName",
+            "parent": [
+              {
+                "nativeField": "System.LinkTypes.Hierarchy-Reverse"
+              }
+            ],
+            "parentWorkItemId": "System.Parent",
+            "readOnlyField": "Example.ReadOnly",
+            "reason": [
+              {
+                "when": "$exists(`System.Reason`)",
+                "nativeFields": [
+                  "System.WorkItemType",
+                  "System.Reason"
+                ],
+                "expression": "$mapEnum(`System.WorkItemType` & '/' & `System.Reason`)"
+              }
+            ],
+            "relatedLinkCount": "System.RelatedLinkCount",
+            "remoteLinkCount": "System.RemoteLinkCount",
+            "revisedDate": "System.RevisedDate",
+            "simpleBooleanField": "Example.SimpleBoolean",
+            "simpleDateTimeField": "Example.SimpleDateTime",
+            "simpleDictionaryField": [
+              {
+                "nativeField": "Example.SimpleDictionary",
+                "expression": "$mapEnum(`Example.SimpleDictionary`)"
+              }
+            ],
+            "simpleNumberField": "Example.SimpleNumber",
+            "simpleStringField": "Example.SimpleString",
+            "simpleTextField": "Example.SimpleText",
+            "simpleUserField": [
+              {
+                "nativeField": "Example.SimpleUser",
+                "expression": "$resolveUser(`Example.SimpleUser`.uniqueName, 'login')"
+              }
+            ],
+            "status": [
+              {
+                "when": "$exists(`System.State`)",
+                "nativeFields": [
+                  "System.WorkItemType",
+                  "System.State"
+                ],
+                "expression": "$mapEnum(`System.WorkItemType` & '/' & `System.State`)"
+              }
+            ],
+            "teamProject": "System.TeamProject",
+            "type": [
+              {
+                "nativeField": "System.WorkItemType",
+                "expression": "$mapEnum(`System.WorkItemType`)"
+              }
+            ],
+            "updateDate": "System.ChangedDate",
+            "updatedBy": [
+              {
+                "nativeField": "System.ChangedBy",
+                "expression": "$resolveUser(`System.ChangedBy`.uniqueName, 'login')"
+              }
+            ],
+            "workItemChangedBy": [
+              {
+                "nativeField": "System.ChangedBy",
+                "expression": "$resolveUser(`System.ChangedBy`.uniqueName, 'login')"
+              }
+            ],
+            "workItemChangedDate": "System.ChangedDate",
+            "workItemHistory": "System.History",
+            "workItemId": "System.Id",
+            "workItemRev": "System.Rev",
+            "workItemWatermark": "System.Watermark"
+          }
+        }
+      }
+    }
+  }
+}

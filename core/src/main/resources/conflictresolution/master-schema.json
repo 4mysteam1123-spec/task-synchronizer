@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Which side of this flow breaks a tie (CR-10, D65)",
+  "description": "Optional. A flow declaring no master section declares no master, and a divergence of both sides behaves exactly as it did before this capability existed (APL-5, CR-10.3).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["side"],
+  "properties": {
+    "side": {
+      "description": "The side whose value wins where both sides moved away from the snapshot. It breaks a tie and never dictates a direction: an uncontested change of the other side travels exactly as it would without this declaration (D53, CR-9).",
+      "enum": ["A", "B"]
+    },
+    "alert": {
+      "description": "Optional, with no default: without it there is no threshold (D131, OCC-2.2). How often master's word may outweigh edits of ONE field over the window before it is a signal (N9, D73). Applied to every field separately. Crossing it sets a flag in v_flow_health and writes one WARN per event above it; it raises no incident and never stops the flow.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["eventsPerField", "window"],
+      "properties": {
+        "eventsPerField": {
+          "description": "How many events of one field over the window are still normal; one more is above the threshold.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "window": {
+          "description": "An ISO-8601 duration of days and time, such as P7D or PT12H. Months and years are not taken: two readers of the key would measure them differently. Required beside the threshold, because a count over the flow's life only grows and would cross it once and for ever. Each component takes at most six digits: v_flow_health subtracts the window from now, and a longer one would fall before the first moment a timestamp can hold.",
+          "type": "string",
+          "pattern": "^P(\\d{1,6}D)?(T(\\d{1,6}H)?(\\d{1,6}M)?(\\d{1,6}S)?)?$"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "propagationLag",
+  "description": "This flow's target end-to-end delay from a change on the source side to its detection (N7, CD-17). Flow level, because it is one flow's business requirement rather than a property of one selection's external system. A target and not a lever: nothing in the poll cycle reads it to behave differently, and the lever that achieves it — the poll interval — belongs to the deployment (CD-13), set by the strictest flow the nodes serve. What reads it is observability, which compares the flow's actual lag against it and makes a miss visible.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "target": {
+      "description": "ISO-8601 duration. Default: PT15M, which is N7's own figure. Declaring a tighter one does not make this flow poll more often; it makes falling short of it visible, so that an operator can tighten the deployment's poll interval knowingly rather than discover the shortfall from a user.",
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

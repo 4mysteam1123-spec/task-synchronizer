@@ -1,0 +1,15 @@
+# Держит веб-слой выключенным, пока ни одна развёрнутая способность его не
+# просит и база данных не настроена (FAPI-10). Регистрируется здесь, потому что
+# EnvironmentPostProcessor читается именно из spring.factories: списки
+# `.imports` — механизм автоконфигурации, и запись туда молча не действует.
+org.springframework.boot.env.EnvironmentPostProcessor=\
+org.tasksyncronizer.api.WebLayerToggle
+
+# Способности, приносящие HTTP-ресурс, и настройки, которыми они включаются.
+# Отсюда же их читает WebLayerToggle: он отрабатывает до того, как существует
+# контекст, поэтому бином такой список быть не может. Третья поверхность
+# добавляется строкой сюда и ничем больше.
+org.tasksyncronizer.api.DeployedHttpSurface=\
+org.tasksyncronizer.api.FlowAdminHttpSurface,\
+org.tasksyncronizer.api.ConsoleHttpSurface,\
+org.tasksyncronizer.api.publicapi.PublicApiHttpSurface

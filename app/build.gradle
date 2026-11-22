@@ -1,0 +1,92 @@
+plugins {
+    id 'java'
+    alias(libs.plugins.spring.boot)
+}
+
+dependencies {
+    implementation project(':core')
+    // The flow-admin surface (FAPI-1). One line, like a connector — and, like a
+    // connector, it does nothing until a deployment setting turns it on
+    // (FAPI-10).
+    implementation project(':api')
+    // The browser shell (flow-admin-ui): static files served from the same
+    // process, under the same setting (FAPI-10) — one more line, the same
+    // shape as a connector (F2, D6, Р1).
+    implementation project(':ui')
+    // The connector modules this deployment serves. Adding an integration is a
+    // module plus one line here and in settings.gradle — never a change to
+    // core/ (D6, F2).
+    implementation project(':connectors:sfera-tasks')
+    implementation project(':connectors:ms-tfs')
+    implementation libs.spring.boot.starter
+    // The deployment story of N6/N1: this module owns the connection pool and
+    // schema migration, so one JAR plus a PostgreSQL URL is the whole install.
+    implementation libs.hikaricp
+    // Wiring reads a MeterRegistry when one is present, so the load can report
+    // its progress in writes (D89); nothing here creates one.
+    implementation libs.micrometer.core
+    implementation libs.flyway.core
+    runtimeOnly libs.postgresql
+    runtimeOnly libs.flyway.database.postgresql
+
+    testImplementation libs.junit.jupiter
+    testImplementation libs.assertj.core
+    testImplementation libs.bundles.test.integration
+    // OutputCaptureExtension: "no generated password was logged" is checked on
+    // what the service actually printed (PUB-1.2), not on a bean graph.
+    testImplementation libs.spring.boot.starter.test
+    // The end-to-end test registers core's InMemoryConnector fixture as the
+    // flow's external side: a complete Connector that holds no credentials, so
+    // nothing stub-shaped has to ship in the deployable JAR.
+    testImplementation testFixtures(project(':core'))
+    // WireMock stands in for sferaTasks, so the backfill's writes are asserted
+    // where they actually happen.
+    testImplementation libs.wiremock
+    // The TFS fixture the connector module already describes its system with —
+    // one description of that wire shape rather than two that can drift. Test
+    // fixtures are not on runtimeClasspath, so none of it reaches app.jar.
+    testImplementation testFixtures(project(':connectors:ms-tfs'))
+}
+
+springBoot {
+    mainClass = 'org.tasksyncronizer.app.Application'
+}
+
+tasks.named('bootJar') {
+    archiveFileName = 'app.jar'
+}
+
+// Only the executable Spring Boot jar should exist under build/libs/ (N6:
+// single deployable artifact) — the plain (non-executable) jar would
+// otherwise also be built alongside it.
+tasks.named('jar') {
+    enabled = false
+}
+
+tasks.named('test') {
+    dependsOn tasks.named('bootJar')
+    doFirst {
+        systemProperty 'app.jar.path', tasks.bootJar.archiveFile.get().asFile.absolutePath
+    }
+    // Every file these tests read lives outside this module, so Gradle would
+    // otherwise call them up-to-date after one of them changed — and a coverage
+    // check that does not run when the thing it checks changes is worse than
+    // none, because it still reports green. Declared as inputs so editing any
+    // of them re-runs the tests. All of them, not just the two obvious ones:
+    // the README carries the replacement and readiness tables two of these
+    // tests assert against, and the attribute list is derived from the registry
+    // and the analytical table by a rule a third one re-runs.
+    //
+    // The flows are declared as the whole directory rather than file by file on
+    // purpose: one team project is one flow (D-P4), so there are four of these
+    // and a new one arrives as a directory. Enumerated, the next flow's three
+    // files would simply not be listed — and the check over them would report
+    // green without running, which is the exact failure this block exists to
+    // prevent.
+    inputs.dir(rootProject.file('config/flows'))
+            .withPropertyName('shippedFlows')
+    inputs.file(rootProject.file('docs/tfs-workitem-field-registry.md'))
+            .withPropertyName('workItemFieldRegistry')
+    inputs.file(rootProject.file('docs/tfs-sfera-field-mapping.md'))
+            .withPropertyName('tfsSferaFieldMapping')
+}

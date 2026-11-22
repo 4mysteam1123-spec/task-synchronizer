@@ -1,0 +1,100 @@
+schema: spec-driven
+
+# Project context (optional)
+# This is shown to AI when creating artifacts.
+context: |
+  Task Syncronizer: perpetual bidirectional entity sync platform between the
+  organization's own system and external business systems (task trackers,
+  CRMs) — not a one-time migration. New integrations are added via a
+  connector plus JSON config, without touching the core.
+
+  Authoritative domain spec (source of truth — read before writing any
+  proposal or spec delta): docs/sync-platform-requirements-v2.0.md
+  (functional requirements F1-F20, non-functional N1-N11, numbered design
+  decisions D1-D124, all cross-referenced and traceable). Supporting
+  material: docs/sync-platform-diagrams.md (component/sequence/state
+  diagrams), docs/sync-platform-mapping-examples.md (mapping-config
+  walkthroughs per field `kind`). See also AGENTS.md for stack/architecture
+  and CONTRIBUTING.md for commit/branch conventions.
+
+  Tech stack: Java 21, Spring Boot 3, db-scheduler (cluster-safe scheduler,
+  underpins multi-node deployment N11), PostgreSQL + jOOQ + Flyway, MinIO
+  (attachments), JSONata (mapping-config transforms), RFC 8785 JCS
+  (canonicalization — the ONLY allowed serialization before hashing, plain
+  Jackson is forbidden), zjsonpatch/RFC 6902 (diffing for `update` patches),
+  Resilience4j, Micrometer + OpenTelemetry. Single deployable JAR (N6),
+  multiple instances run concurrently against a shared DB (N11) — exclusivity
+  is per-flow via Postgres advisory lock (D34), not per-service.
+
+  Core architectural invariants that any proposal must respect:
+  - Star topology (D6): a connector maps only to the canonical model
+    (`id`, `type`, `updated_at`, `deleted`, `links`, `fields` — D6/D7).
+    Connectors never call each other directly.
+  - Connector contract (D8): `checkAccess`, `listChanged(scope, since,
+    cursor?)`, `get`, `create`, `update(id, patch)`, `delete`,
+    `listIds(scope)`, attachments, `capabilities`. `update` always receives
+    a patch (D99), never a full entity; patch values are fully resolved by
+    the core before reaching the connector (D104).
+  - Conflict resolution is one function for field and entity alike (6.1):
+    three-way compare against a snapshot; master only breaks ties, it does
+    not define sync direction.
+  - Secrets never enter the core (N10, D90-D91) — connector-owned only.
+  - Enums are never canonized (6.2) — mapping tables live in per-flow config.
+
+  When drafting a spec delta, cite the originating F/D/N id from the
+  requirements doc in the requirement text so traceability survives the
+  move into openspec/specs/.
+
+  LANGUAGE (CONTRIBUTING.md, "Языки документации и кода"): every OpenSpec
+  artifact — proposal, design, specs, tasks — is written in RUSSIAN. These
+  are the documents the customer reviews and approves; they must read
+  without a dictionary. Only the CONTENT is Russian: directory names, file
+  names and capability names keep the standard openspec structure (Latin).
+  Keep the format's structural keywords in English, exactly as the tooling
+  expects them: headers (`### Requirement:`, `#### Scenario:`,
+  `## ADDED/MODIFIED/REMOVED Requirements`) and scenario markers
+  (`WHEN`/`THEN`). Write the normative verb as «ДОЛЖЕН/ДОЛЖНА (SHALL)» —
+  the `(SHALL)` marker at the first normative verb of every requirement is
+  mandatory, because the validator requires a literal SHALL/MUST in the
+  requirement text. Likewise, OpenSpec process terms are written in Russian
+  with the English original in parentheses at their first use in a
+  document: «способность (capability)», «изменение (change)», «предложение
+  (proposal)», «проектные решения (design)», «задачи (tasks)»,
+  «спецификация (spec)», «дельта (delta)», «требование (requirement)»,
+  «сценарий (scenario)», «архив (archive)». Code identifiers, file paths,
+  table/column names stay as-is. Never mix languages within one document:
+  when editing an existing English artifact (e.g. in the archive),
+  continue in its language.
+
+  NUMBERING (CONTRIBUTING.md, "Нумерация требований в спецификациях"):
+  every requirement carries an id `<PREFIX>-<number>` as part of its name
+  (`### Requirement: IL-3 <имя>`), every scenario `<PREFIX>-<number>.<n>`
+  (`#### Scenario: IL-3.1 <имя>`). The prefix table lives in
+  CONTRIBUTING.md; a new capability picks its prefix in its proposal and
+  adds a row there. Numbers are append-only: next free number, never
+  reused, never reordered. In deltas, MODIFIED/REMOVED/RENAMED keep the
+  main spec's number; ADDED to an existing capability continues its
+  numbering; a new capability starts at 1.
+
+# Per-artifact rules (optional)
+rules:
+  proposal:
+    - Every requirement referenced or introduced must cite its source F/D/N
+      id from docs/sync-platform-requirements-v2.0.md, or be flagged as a
+      new decision not yet in that document (and note it should be added
+      there too).
+    - Call out cross-capability dependencies explicitly (e.g. "requires
+      canon-model and connector-contract to exist first") — the domain spec
+      is deeply interconnected and slicing it wrong creates rework.
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

@@ -1,0 +1,47 @@
+# Logging, and nothing else.
+#
+# Every other setting of this deployment arrives as an environment variable or
+# a `-D` property and is listed in docs/deployment.md; none of them is given a
+# value here, deliberately. A default written into the artifact is a value an
+# operator did not choose and cannot see in their own configuration — which is
+# the ground on which the flow-admin surface refuses to start with unset
+# credentials rather than inventing some (D128).
+#
+# Logging is the exception because it is a property of the *artifact*: the
+# pattern has to match the fields the code puts in the MDC, and a deployment
+# that has to discover the right pattern before its logs are readable has
+# observability it must configure to obtain.
+logging:
+  # The flow and the job kind every line was written under, put there at the
+  # one boundary every scheduled job passes (FlowJobLogging). Rendered through
+  # `logging.pattern.correlation`, which Spring Boot inserts into its own
+  # default console pattern — so the rest of the pattern stays Spring Boot's
+  # and does not have to be maintained here.
+  #
+  # Both are empty for a line written outside a job: an HTTP request to the
+  # admin surface, a startup check, a connector being built. Such a line reads
+  # `[/]`, and that is the signal that it belongs to no flow's tick — which is
+  # why the brackets are printed even when there is nothing in them. Dropped
+  # when empty, the two kinds of line would differ by a space nobody notices.
+  pattern:
+    correlation: "[%X{flow:-}/%X{job:-}] "
+  level:
+    # The platform's own default. What INFO means here is stated in
+    # docs/deployment.md and is worth keeping to: a line an operator would want
+    # in a log they are not currently investigating — a flow's desired state
+    # moving, a record created or a change carried in an external system, a
+    # cycle that actually did something.
+    org.tasksyncronizer: INFO
+
+    # Third-party loggers this deployment is deliberately quieter about. Each
+    # is turned down because its INFO is about the library's own housekeeping
+    # rather than about this platform's work; none of them is turned *off*,
+    # because a library that has something to say at WARN is worth hearing.
+    #
+    # db-scheduler's failure logging is left at its default (WARN, with the
+    # stack trace): that trace is the one this platform's job boundary
+    # deliberately does not print a second copy of.
+    com.github.kagkarlsson.scheduler: WARN
+    com.zaxxer.hikari: WARN
+    org.jooq.Constants: WARN
+    org.flywaydb: INFO

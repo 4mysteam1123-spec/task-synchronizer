@@ -1,0 +1,36 @@
+plugins {
+    id 'java-library'
+}
+
+// Браузерная оболочка управления жизненным циклом потока (D125, N8 сужен):
+// статические файлы и ничего больше — ни бина, ни контроллера, ни своей
+// цепочки фильтров (Р1, Р6). Отдельный модуль, а не ресурсы в app/, по той
+// же форме, что коннекторы и сама поверхность (F2, D6): подключение — одна
+// строка здесь и в app/build.gradle.
+dependencies {
+    // Редактор документа (Р2). MIT, отдаётся из classpath по /webjars/**
+    // штатным обработчиком статики Spring Boot — без Node на сборке и без
+    // файла библиотеки, вендоренного в репозиторий.
+    api libs.webjars.monaco.editor
+    // Разрешает /webjars/monaco-editor/min/vs/... в путь с версией, которая
+    // действительно лежит на classpath. Ради этого версия редактора записана
+    // ровно один раз — в каталоге версий: без резолвера её пришлось бы
+    // повторить в разметке, в JavaScript и в тесте, а расхождение проявилось
+    // бы как 404 на loader.js, о котором оператору не сообщается ничем.
+    api libs.webjars.locator.lite
+
+    testImplementation libs.junit.jupiter
+    testImplementation libs.assertj.core
+    // JavaScript оболочки исполняется в JVM (см. BrowserlessShell): не браузер
+    // и не Node — образа в прогоне нет, ./gradlew build остаётся
+    // самодостаточным.
+    testImplementation libs.graalvm.polyglot
+    testRuntimeOnly libs.graaljs
+}
+
+tasks.named('test') {
+    // Проверяется не копия оболочки, а её файлы: разметка и скрипт читаются
+    // из src/main/resources прямо в тесте, поэтому правка любого из них
+    // обязана перезапускать эти тесты.
+    inputs.dir(file('src/main/resources/static/ui')).withPropertyName('shellSources')
+}

@@ -1,0 +1,1 @@
+{"message":"Некорректный запрос: ERROR: null value in column \"name\" of relation \"attachments\" violates not-null constraint\n  Detail: Failing row contains (44, null, 25, null, null, 0743b96f-83e4-46e9-a6d9-5fbac0a59658, 2026-09-16 09:19:19.245806, 1, 2026-09-16 09:19:19.245813, 1, 159, ENTITY, Normal, null, default).","traceId":"d60f3b04-47af-46f7"}

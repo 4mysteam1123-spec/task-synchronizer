@@ -1,0 +1,9 @@
+rootProject.name = 'task-syncronizer'
+
+include 'core', 'api', 'ui', 'app'
+
+// connectors/ is a module group: one Gradle module per external system, added
+// by per-system changes. `core` never gains a dependency on any of them (D6,
+// enforced by :core:checkNoConnectorDependencies) — see connectors/README.md.
+include 'connectors:sfera-tasks'
+include 'connectors:ms-tfs'

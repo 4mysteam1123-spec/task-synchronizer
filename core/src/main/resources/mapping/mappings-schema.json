@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "mappings",
+  "description": "One selection's mapping, per side, in three parts: the canonical fields this side declares, and the two directional sections that say where each of them is read from and written to (D100, MAP-18). Short enum correspondences may sit alongside them, keyed by canonical field code; longer ones live in the connector pair's dictionary instead (D45, D136).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "A": {"$ref": "#/$defs/side"},
+    "B": {"$ref": "#/$defs/side"}
+  },
+  "$defs": {
+    "side": {
+      "$comment": "FC-9: the property leading here is the flow side (D79), so a pointer pattern names this position {side} rather than A or B.",
+      "x-flowSide": true,
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["canonFields"],
+      "properties": {
+        "enumMap": {
+          "description": "Short enum correspondences declared inline for this side, keyed by CANONICAL FIELD CODE — the one name MAP-20 already requires both sides to agree on. Each maps a native value to a canonical one and is read backwards on write (D44). A code declared here must have no values in the connector pair's dictionary: correspondences live in exactly one of the two places (MAP-3.9).",
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {"type": "string"}
+          }
+        },
+        "canonFields": {
+          "description": "What this side declares about each canonical field, independently of direction: its kind and whatever that kind requires. The entries of both directional sections refer to these by canonical field name (MAP-18).",
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {"$ref": "#/$defs/declaration"}
+        },
+        "read": {
+          "description": "Where each canonical field is read from, keyed by canonical field name. A field with no entries here is one this side does not read — which is what a kind: crossFlowLookup field is (MAP-7, MAP-18.3).",
+          "type": "object",
+          "additionalProperties": {"$ref": "#/$defs/readEntries"}
+        },
+        "write": {
+          "description": "Where each canonical field is written to, keyed by canonical field name. A field with no entries here has no write channel on this side, and nothing about it is ever sent to this system (MAP-10, MAP-18.2).",
+          "type": "object",
+          "additionalProperties": {"$ref": "#/$defs/writeEntries"}
+        }
+      }
+    },
+
+    "declaration": {
+      "$comment": "Direction-independent properties of one canonical field on one side. Repeating them per directional entry would be repeating the same fact and letting the copies drift (MAP-18).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": {"enum": ["scalar", "enum", "user", "crossFlowLookup", "attachmentRef", "link"]},
+        "onUnmapped": {"$ref": "#/$defs/onUnmapped"},
+        "cardinality": {"enum": ["one", "many"]},
+        "mergeStrategy": {"enum": ["elementwise", "strict"]},
+        "sourceFlow": {"type": "string", "minLength": 1},
+        "sourceSelection": {"type": "string", "minLength": 1},
+        "sourcePath": {"type": "string", "minLength": 1},
+        "joinBy": {"type": "string", "minLength": 1},
+        "recalcInterval": {"type": "string", "pattern": "^P"},
+        "onSourceMissing": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["policy"],
+          "properties": {
+            "policy": {"enum": ["defer"]},
+            "dependencyKind": {"type": "string"}
+          }
+        }
+      },
+      "allOf": [
+        {
+          "$comment": "D100/D45: an enum field resolves through the correspondences recorded under its own canonical field code — inline here or in the pair dictionary — and states what happens to a value neither carries. There is no table to name: the address is the field code itself.",
+          "if": {"required": ["kind"], "properties": {"kind": {"const": "enum"}}},
+          "then": {"required": ["onUnmapped"]}
+        },
+        {
+          "$comment": "D100/D26: a user field resolves through $resolveUser() and states what happens when nothing matches.",
+          "if": {"required": ["kind"], "properties": {"kind": {"const": "user"}}},
+          "then": {"required": ["onUnmapped"]}
+        },
+        {
+          "$comment": "D107: cardinality decides how the field merges, so it is not defaultable.",
+          "if": {"required": ["kind"], "properties": {"kind": {"const": "link"}}},
+          "then": {"required": ["cardinality"]}
+        },
+        {
+          "$comment": "D94: the value comes from the source flow's snapshot, so the declaration itself carries the join — and this flow declares no read of its own (MAP-18.3).",
+          "if": {"required": ["kind"], "properties": {"kind": {"const": "crossFlowLookup"}}},
+          "then": {"required": ["sourceFlow", "sourceSelection", "sourcePath", "joinBy", "onSourceMissing"]},
+          "else": {
+            "not": {
+              "anyOf": [
+                {"required": ["sourceFlow"]},
+                {"required": ["sourceSelection"]},
+                {"required": ["sourcePath"]},
+                {"required": ["joinBy"]},
+                {"required": ["recalcInterval"]},
+                {"required": ["onSourceMissing"]}
+              ]
+            }
+          }
+        },
+        {
+          "if": {"required": ["kind"], "properties": {"kind": {"const": "link"}}},
+          "else": {"not": {"anyOf": [{"required": ["cardinality"]}, {"required": ["mergeStrategy"]}]}}
+        },
+        {
+          "$comment": "MAP-5.5: a strategy says how a set merges, and a single link is compared as one value anyway",
+          "if": {"required": ["cardinality"], "properties": {"cardinality": {"const": "one"}}},
+          "then": {"not": {"required": ["mergeStrategy"]}}
+        },
+        {
+          "if": {"required": ["kind"], "properties": {"kind": {"enum": ["enum", "user"]}}},
+          "else": {"not": {"required": ["onUnmapped"]}}
+        }
+      ]
+    },
+
+    "readEntries": {
+      "$comment": "MAP-18.6: the string form is one unconditional entry that reads the named native field directly. It is a field name, never an expression — the dots in 'System.WorkItemType' are part of the name.",
+      "oneOf": [
+        {"type": "string", "minLength": 1, "x-nativeField": true},
+        {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/readEntry"}}
+      ]
+    },
+
+    "writeEntries": {
+      "oneOf": [
+        {"type": "string", "minLength": 1, "x-nativeField": true},
+        {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/writeEntry"}}
+      ]
+    },
+
+    "readEntry": {
+      "$comment": "MAP-8: a read may draw on several native fields — a composite key, a display name glued from two columns, a link target dug out of a relations collection.",
+      "type": "object",
+      "additionalProperties": false,
+      "oneOf": [{"required": ["nativeField"]}, {"required": ["nativeFields"]}],
+      "properties": {
+        "nativeField": {"type": "string", "minLength": 1, "x-nativeField": true},
+        "nativeFields": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1, "x-nativeField": true}
+        },
+        "when": {
+          "description": "Whether this entry applies to the record being read, evaluated over the native record (MAP-19.2). Absent means unconditional, which is allowed once per field and only last.",
+          "type": "string",
+          "minLength": 1
+        },
+        "expression": {"type": "string", "minLength": 1},
+        "onUnmapped": {"$ref": "#/$defs/onUnmapped"}
+      },
+      "allOf": [
+        {
+          "$comment": "Direct access answers with one field's value; several fields have no direct reading, only an expression that combines them.",
+          "if": {"required": ["nativeFields"]},
+          "then": {"required": ["expression"]}
+        }
+      ]
+    },
+
+    "writeEntry": {
+      "$comment": "MAP-8.5: a write has exactly one address, so there is no plural key here to name a second one.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nativeField"],
+      "properties": {
+        "nativeField": {"type": "string", "minLength": 1, "x-nativeField": true},
+        "when": {
+          "description": "Whether this entry applies, evaluated over the canonical record — the native record does not exist at write time and may not be fetched (D99, D108, MAP-19.2).",
+          "type": "string",
+          "minLength": 1
+        },
+        "expression": {"type": "string", "minLength": 1},
+        "onUnmapped": {"$ref": "#/$defs/onUnmapped"}
+      }
+    },
+
+    "onUnmapped": {
+      "$comment": "D26/D70: what happens to a value the table or the identity registry cannot resolve — never a silent default. Declared as the field's default and overridable per direction, because on read a default enters the canon and reaches both systems while on write it goes no further than the one being written (MAP-3.6).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["policy"],
+      "properties": {
+        "policy": {"enum": ["incident", "defaultValue"]},
+        "code": {"type": "string", "minLength": 1},
+        "value": true
+      },
+      "allOf": [
+        {
+          "if": {"required": ["policy"], "properties": {"policy": {"const": "defaultValue"}}},
+          "then": {"required": ["value"]},
+          "else": {"not": {"required": ["value"]}}
+        }
+      ]
+    }
+  }
+}

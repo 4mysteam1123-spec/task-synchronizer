@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The test backend's configuration. It is here for the MDC adapter, not for the
+  lines: `core` binds no logging provider in its published form, and with none
+  at all slf4j's MDC is a NOP — which would let FlowJobLoggingTest pass against
+  an implementation that stores nothing.
+
+  WARN rather than off, and rather than info: off would hide a failing test's
+  own explanation, and the suite deliberately exercises paths that log at INFO
+  and DEBUG per record — a backfill test alone writes a line per record.
+  Gradle shows a test's output only when it fails, so what this level decides
+  is what a developer sees while reading a failure.
+
+  The pattern carries the same [flow/job] the deployment's does
+  (app/src/main/resources/application.yml), so a line read while debugging a
+  test looks like the line an operator would read.
+-->
+<configuration>
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} %-5level [%X{flow:-}/%X{job:-}] %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+    <root level="WARN">
+        <appender-ref ref="STDOUT"/>
+    </root>
+</configuration>

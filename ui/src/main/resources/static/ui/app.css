@@ -1,0 +1,777 @@
+/*
+ * Оформление оболочки. Снято с досок `docs/console-redesign/`, выемка
+ * 2026-09-10.
+ *
+ * ГРАНИЦА ЭТОГО ФАЙЛА. Здесь нет ни одного правила о поведении: что показано,
+ * что обновляется само и что сказано вслух — решает `app.js` и требования за
+ * ним (UI-*, OPS-*, INSP-*). Доски поведением не распоряжаются: манифест
+ * мокапов постановил, что в пикселях не остаётся ничего, на что можно
+ * сослаться, — поэтому расхождение с ними читается глазами и ничем больше, а
+ * правило, которое захочется отсюда вывести, обязано сначала стать текстом
+ * требования.
+ *
+ * ОДНА ПАЛИТРА. Это не правило, выведенное с досок, а текст требования:
+ * «Оболочка ДОЛЖНА поставляться с **одной** палитрой. Вторая тема оформления
+ * в объём не входит» (UI-21, `openspec/specs/flow-admin-ui/spec.md`). Доски
+ * `08`, `09`, `10` тёмную тему показывают, и манифест мокапов числит её
+ * нарисованной, но в объём не входящей, — поэтому здесь нет ни
+ * `@media (prefers-color-scheme: dark)`, ни переключателя. Цветом окрашена
+ * только третья ступень — то, что требует человека.
+ */
+
+:root {
+  /* Поверхности: страница серая, карточка белая — карточка обязана быть видна
+     на фоне, иначе таблица на весь экран читается как одно полотно. */
+  --bg: #f2f3f5;
+  --surface: #ffffff;
+
+  /* Две линии разной силы: внешняя обводка карточки и внутренняя разлиновка
+     строк. Одной толщиной таблица на девять колонок превращается в сетку, в
+     которой не видно строки. */
+  --rule: #d7dade;
+  --rule-soft: #ecedf0;
+
+  --text: #16181d;
+  --muted: #6b7280;
+  /* Приглушённее `--muted`: подпись под значением, а не значение. */
+  --faint: #8a90a0;
+
+  --accent: #2f6fed;
+  --accent-soft-bg: #eef4fd;
+
+  /* ТРЕТЬЯ СТУПЕНЬ — единственное, что окрашено. */
+  --danger: #c8372d;
+  --danger-soft-bg: #fdeceb;
+
+  --warning: #b54708;
+  --warning-bg: #fff6e5;
+
+  /* Машинные значения набираются моноширинным: их сверяют и копируют, а
+     пропорциональный шрифт сбивает сверку (постановка, §3.11). */
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+          "Liberation Mono", monospace;
+
+  --radius: 8px;
+  --radius-small: 5px;
+
+  /* Палитра одна и светлая (UI-21), и сказано это не только читателю
+     комментария: страница, промолчавшая о своей схеме, достаётся
+     автозатемнению браузера — фон контрола, у которого он не задан явно,
+     темнеет, а `--text` поверх него остаётся тёмным. */
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden { display: none !important; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------ шапка */
+
+/*
+ * Шапка светлая, а не тёмная плашка: единственное цветное пятно на экране
+ * обязано быть тем, что требует человека (UI-21), — тёмная полоса поверху
+ * перетягивает взгляд на себя на каждом экране и ровно на том экране, который
+ * заведён ради вопроса «есть ли здесь то, что ждёт меня».
+ *
+ * И шапка НЕ липкая. Липкой её высоту пришлось бы знать второму месту — шапке
+ * карточки пары, которая встаёт под ней (UI-17.2), — а высоты у неё нет:
+ * подписи разделов переносятся в две строки сами, и на 1440 она занимает 72
+ * точки там, где константа обещала 52. Константа, которую нечем измерить
+ * (вёрстку никто не считает, а стенд оболочки CSS не грузит), разъезжается
+ * молча и прячет под шапкой ровно то, ради чего шапка карточки липкая.
+ */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 1.25rem;
+  background: var(--surface);
+  color: var(--text);
+  border-bottom: 1px solid var(--rule);
+}
+
+.topbar-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  max-width: 7rem;
+}
+
+/* Разделы сжимаются и переносят подпись в две строки, а поиск и «Выйти»
+   остаются на экране: шапка, уехавшая за правый край, прячет выход из
+   оболочки — и прячет молча, потому что горизонтальной прокрутки у страницы
+   нет (UI-17.3). */
+.topbar-nav { display: flex; gap: 0.15rem; align-items: stretch; min-width: 0; flex-shrink: 1; }
+
+/*
+ * Разделы навигации: подчёркивание, а не заливка. Заливка — ещё одно цветное
+ * пятно рядом с тем единственным, которое имеет право быть цветным.
+ *
+ * Класса «активный раздел» здесь нет намеренно: оболочка нигде его не ставит,
+ * а правило, которого никто не включает, тем же способом устаревает, каким
+ * устаревает флаг без читателя — молча.
+ */
+.nav-link {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--muted);
+  font: inherit;
+  padding: 0.55rem 0.7rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+  line-height: 1.2;
+  text-align: left;
+  min-width: 0;
+}
+.nav-link:hover:not(:disabled) { color: var(--text); background: #f6f7f9; }
+/* Выключенный раздел гаснет целиком, значок вместе с текстом: значок,
+   сохранивший цвет, читается как доступный. Гашение ОДНО: глобальная
+   `button:disabled { opacity: .5 }` поверх `--faint` даёт контраст порядка
+   1.7:1 — так набраны три раздела навигации из четырёх, постоянно. Цвет уже
+   сказал, что раздел выключен. */
+.nav-link:disabled { color: var(--faint); cursor: not-allowed; opacity: 1; }
+
+/*
+ * Значки: одноцветные, наследуют currentColor и потому гаснут вместе с текстом
+ * выключенной кнопки. Обводка, а не заливка, — один и тот же файл читается и в
+ * шапке, и в кнопке таблицы.
+ */
+.icon {
+  width: 18px;
+  height: 18px;
+  vertical-align: -0.2em;
+  margin-right: 0.35rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+/* «Ещё нет» — пометка раздела, а не сигнал: у него нет поверхности, и это
+   состояние платформы, а не отказ. */
+.nav-note {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--faint);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0 0.25rem;
+  margin-left: 0.35rem;
+  line-height: 1.5;
+}
+
+.topbar-search {
+  display: flex;
+  gap: 0.4rem;
+  margin-left: auto;
+  align-items: center;
+  min-width: 0;
+  flex: 0 1 26rem;
+}
+.topbar-search input {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-small);
+  font: inherit;
+  min-width: 6rem;
+  flex: 1 1 auto;
+  background: var(--surface);
+  color: var(--text);
+}
+.topbar-search input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft-bg);
+}
+.topbar-search input::placeholder { color: var(--faint); }
+
+.topbar-user { margin-left: 0; color: var(--muted); white-space: nowrap; }
+#logout-button { white-space: nowrap; flex: none; }
+
+/* --------------------------------------------------------------- раскладка */
+
+/*
+ * Ширина снята с операторских экранов и оставлена там, где она работает.
+ *
+ * Таблица здоровья — девять колонок, список инцидентов — восемь, карточка пары
+ * — две колонки рядом: зажатые в 1100 пикселей, они либо переносятся в каждой
+ * ячейке, либо уезжают в горизонтальную прокрутку — то есть ровно туда, куда
+ * UI-17.3 уезжать запрещает. Форма входа и область редактора ширину сохраняют:
+ * строка ввода в половину экрана и документ на всю ширину читаются хуже, а не
+ * лучше.
+ */
+main#app { margin: 0 auto; padding: 1.75rem 1.5rem 4rem; max-width: 1800px; }
+.editor-host, .violations-panel { max-width: 1100px; }
+
+.view-toolbar { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.view-toolbar h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+  margin-right: auto;
+}
+.view-toolbar h2 { font-size: 1.05rem; margin: 0; margin-right: auto; }
+
+/*
+ * Метка раздела: прописные с разрядкой, мельче текста. Заголовок в полтора
+ * кегля над каждой из семи секций карточки состязается с заголовком экрана, и
+ * тогда непонятно, где кончается один раздел и начинается другой.
+ */
+.pair-column h2,
+.tab-panel h2,
+.flows-section h2,
+.violations-panel h2 {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+  margin: 1.75rem 0 0.6rem;
+}
+.pair-column h2:first-child,
+.tab-panel h2:first-child { margin-top: 0; }
+.flows-section h2 { margin: 0; margin-right: auto; }
+
+/* ---------------------------------------------------------------- кнопки */
+
+button {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  line-height: 1.4;
+}
+button:hover:not(:disabled) { background: #f6f7f9; border-color: #c4c8cf; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft-bg);
+}
+
+/* Разрушающее действие названо цветом, потому что оно необратимо, а не потому
+   что оно важное: entity_pair восстановить из двух систем нечем (F13). */
+.button-danger { color: var(--danger); border-color: #e7b6b1; }
+.button-danger:hover:not(:disabled) { background: var(--danger-soft-bg); border-color: var(--danger); }
+
+.button-link {
+  background: none;
+  border: none;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  padding: 0;
+  font: inherit;
+}
+.button-link:hover:not(:disabled) { background: none; color: #1d54c6; }
+
+/* ------------------------------------------------------------------ текст */
+
+.error-text { color: var(--danger); }
+.hint-text { color: var(--muted); font-size: 0.86rem; }
+
+/* Машинное значение: моноширинный набор, чуть мельче и плотнее. UUID, коды
+   причин и состояний, нативные имена полей, идентификаторы записей и JSON
+   Pointer сверяют глазами и переносят в psql — пропорциональный шрифт сбивает
+   и то, и другое (постановка, §3.11). */
+.mono, code, .flow-id, .violation-path {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  letter-spacing: -0.01em;
+}
+
+.flow-id { color: var(--muted); }
+.violation-path { color: var(--muted); }
+.violation-source { color: var(--muted); font-size: 0.85rem; }
+
+/*
+ * Ячейка «поток»: ярлык, оговорка о нём, идентификатор и «копировать» — четыре
+ * вещи одна под другой. Перенос строки в разметке при этом гасится: он стоял
+ * там ради раскладки, а раскладку задаёт этот файл, и вдвоём они дают пустую
+ * строку посреди ячейки.
+ */
+/* Колонке хватает ширины на идентификатор в одну строку: UUID, разорванный на
+   три, — это то, что оператор переносит в psql глазами, когда «копировать» не
+   сработало (а в незащищённом контексте оно и не может сработать, UI-22). */
+.health-table td:first-child, .health-table th:first-child,
+.flows-table td:first-child, .flows-table th:first-child { min-width: 17rem; }
+/* Идентификатор со своей строки. Правило привязано к ячейке, а не к двум
+   таблицам, в которых она сегодня встречается: третий экран, назвавший поток,
+   получал бы её без раскладки — и чинилось бы это ещё одним селектором вместо
+   правки общей функции. Сама функция переноса строки больше не ставит: он
+   стоял там ради этой же раскладки, и вдвоём они давали пустую строку. */
+.flow-cell .flow-id { display: block; margin-top: 0.15rem; }
+
+/*
+ * Имя потока и то, что стоит рядом с ним (UI-22). Ярлык, показанный вместо
+ * незаданного имени, приглушён вместе со своей оговоркой: заданное человеком
+ * имя и выведенное из документа не должны читаться как одно и то же.
+ */
+.derived-note { display: block; color: var(--muted); font-size: 0.82rem; line-height: 1.3; }
+
+/* --------------------------------------------------------------- таблицы */
+
+/*
+ * Таблица — карточка: белая на сером, с обводкой и разлиновкой строк. Шапка
+ * набрана прописными в разрядку и приглушена: имя колонки читают один раз, а
+ * значения в ней — каждый раз.
+ */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid var(--rule-soft);
+  vertical-align: top;
+}
+
+th {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+  background: #fafbfc;
+  border-bottom-color: var(--rule);
+  vertical-align: bottom;
+}
+
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: #fafbfc; }
+
+/*
+ * Широкое содержимое прокручивается ВНУТРИ своего места, а не страницей
+ * (UI-17.3), и прокручивает его ОБЁРТКА, а не сама таблица.
+ *
+ * `display: block` на `<table>` этого не даёт, и перечислять, какие таблицы им
+ * накрыть, — ошибка того же рода, что список без `.pair-table`: группы строк
+ * заворачиваются тогда в анонимную таблицу, а она по ширине `auto`, то есть
+ * ужимается по содержимому. `width: 100%` достаётся блочному боксу, и строки
+ * ложатся ýже карточки: разлиновка, фон шапки и подсветка строки обрываются
+ * посреди белого поля (замерено: `.loads-table` — 617 точек строки в карточке
+ * на 1392). `overflow` на боксе таблицы браузер не исполняет вовсе — таблица
+ * просто вырастает и уводит СТРАНИЦУ, — так что обёртка здесь не стиль, а
+ * единственное, что работает.
+ *
+ * Обёрнута КАЖДАЯ таблица, без перечня: перечень — это место, где следующая
+ * таблица окажется забытой, и узнают об этом по уехавшей вбок странице.
+ */
+.table-scroll { overflow-x: auto; }
+
+/* ------------------------------------------------------- фишки и сигналы */
+
+.badge {
+  display: inline-block;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+.badge-warning { background: var(--warning-bg); color: var(--warning); border-color: #f0d9b0; }
+
+/*
+ * ПАЛИТРА В ТРИ СТУПЕНИ, ОКРАШЕНА ТОЛЬКО ТРЕТЬЯ (UI-21).
+ *
+ * Нейтральное и намеренное (SKIPPED, DELETED) — без цвета; идущее и ожидаемое
+ * (PENDING, DEFERRED) — без цвета; требующее человека (NEEDS_ATTENTION, ERROR)
+ * — цветом. Семь цветов на одной колонке — это семь вещей, которые надо
+ * помнить, чтобы прочитать таблицу, тогда как вопрос, с которым на неё
+ * смотрят, один: есть ли здесь то, что ждёт человека.
+ *
+ * Классов подавленного и удалённого здесь НЕТ и заводить их нельзя: SKIPPED,
+ * окрашенное как отказ, отправляет оператора разбираться с тем, что работает
+ * как задумано.
+ */
+.signal-attention { color: var(--danger); font-weight: 700; }
+
+/* --------------------------------------------------------------- врезки */
+
+/*
+ * Три рода врезок, и различаются они не силой голоса, а тем, чей это голос:
+ * нейтральная — оговорка о том, о чём число молчит; тревожная — то, что уже
+ * произошло и ждёт человека; поясняющая — почему показанное выглядит так.
+ * Одинаковые, они читаются как один шум, и оговорку CD-19 пролистывают вместе
+ * с остальным.
+ */
+/* Оговорки покрытия (COV-17) — те же врезки и тем же голосом: список приходит
+   с поверхности, а не отсюда, но «то, о чём число молчит» — одно и то же
+   утверждение на обоих экранах, и второй вид читался бы как второй род. Одно
+   правило на оба, а не копия: копия расходится на первой правке, и молча. */
+.caveats, .coverage-caveats {
+  margin: 1.25rem 0 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.coverage-caveats { list-style: none; padding-left: 0; }
+.caveats p, .coverage-caveats li {
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--rule);
+  border-radius: var(--radius-small);
+}
+
+/* Врезка «что вкладка не делает»: сказано, а не выясняется по отсутствию
+   реакции. */
+.aside-note {
+  margin: 0.75rem 0 1rem;
+  padding: 0.65rem 0.9rem;
+  background: var(--accent-soft-bg);
+  border: 1px solid #d6e2fa;
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-small);
+  color: #33415c;
+  font-size: 0.86rem;
+  max-width: 1100px;
+}
+
+/* ------------------------------------------------------------ экран входа */
+
+.login-form {
+  max-width: 340px;
+  margin: 5rem auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgba(16, 24, 42, 0.04);
+}
+.login-form h1 { font-size: 1.3rem; margin: 0 0 0.5rem; }
+.login-form label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.86rem; color: var(--muted); }
+.login-form input {
+  padding: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-small);
+  font: inherit;
+  color: var(--text);
+}
+.login-form input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft-bg);
+}
+.login-form button { margin-top: 0.5rem; }
+
+/* ----------------------------------------------------- экран потока: шапка */
+
+.flow-state-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.flow-tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 1.25rem;
+}
+.flow-tab {
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--muted);
+  padding: 0.5rem 0.8rem;
+  margin-bottom: -1px;
+}
+/* Выбранная вкладка исключена из ховера прямо: `.flow-tab:hover:not(:disabled)`
+   весит 0,3,0 против 0,1,0 у `.flow-tab-active` и перебивает её независимо от
+   порядка правил — подчёркивание пропадало бы ровно тогда, когда курсор ещё на
+   вкладке, то есть сразу после каждого переключения. */
+.flow-tab:hover:not(:disabled):not(.flow-tab-active) { color: var(--text); background: none; border-color: transparent; border-bottom-color: var(--rule); }
+.flow-tab-active { color: var(--text); font-weight: 600; border-bottom-color: var(--accent); }
+
+.tab-panel.hidden { display: none; }
+
+.flows-section { margin-top: 2.5rem; }
+
+/* ------------------------------------------------- вкладка «Документ» */
+
+.editor-toolbar { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
+
+.editor-host {
+  height: 60vh;
+  min-height: 320px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.violations-panel {
+  margin-top: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--danger);
+  border-radius: var(--radius-small);
+  padding: 0.75rem 1rem;
+}
+.violations-panel h2 { margin: 0 0 0.5rem; }
+.violations-panel ul { margin: 0; padding-left: 1.1rem; }
+.violation-item { margin-bottom: 0.5rem; cursor: pointer; }
+.violation-item:hover { color: var(--accent); }
+
+/* Панель пробного прогона (UI-14): рядом с редактором, ниже нарушений. */
+.dry-run-panel {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+  max-width: 1100px;
+}
+
+/* Строка управления панелью — одна на обе: пробный прогон и покрытие набраны
+   из одного и того же (подпись, поле, список, кнопки), и два правила об этом
+   разъехались бы на первой правке одного из них, ничего не сломав. */
+.dry-run-controls, .coverage-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+.dry-run-controls label, .coverage-controls label {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+.dry-run-controls input, .dry-run-controls select,
+.coverage-controls input, .coverage-controls select {
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-small);
+  font: inherit;
+}
+
+/* Строка ведёт к месту в документе; пометок в самом документе она не ставит. */
+.dry-run-row-navigable { cursor: pointer; }
+
+/* Подавленное — не отказ: приглушено, а не окрашено (UI-21). */
+.dry-run-suppressed { color: var(--muted); }
+
+/* ------------------------------------------------ фильтр инцидентов (UI-18) */
+
+.incidents-filter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-small);
+}
+.incidents-filter label { color: var(--muted); font-size: 0.86rem; }
+.incidents-filter select {
+  padding: 0.3rem 0.45rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-small);
+  font: inherit;
+  background: var(--surface);
+  color: var(--text);
+}
+/* Число «показано N из M» стоит рядом с фильтром и не прижимается вправо:
+   молчание о полноте читается как полнота. */
+.incidents-filter .hint-text { margin-left: 0.5rem; }
+
+/* ---------------------------------------- сводка по причинам (UI-25) */
+
+.incident-causes { margin-bottom: 1rem; }
+/* Итог классификатора отделён от строк его причин весом, а не цветом: цвет в
+   сводке — только у того, что дошло до порога (UI-21). */
+.causes-total td { font-weight: 600; background: var(--surface); }
+/* Действующее условие «одна причина» видно рядом с остальными условиями
+   фильтра: суженный список без него читается как весь (UI-18). */
+.filter-condition {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-small);
+  font-size: 0.86rem;
+}
+
+/* --------------------------------------------- исследование пары (UI-15) */
+
+/*
+ * Липкая шапка несёт то, что нельзя терять при прокрутке: поток, состояние
+ * пары, обе отметки времени порознь (INSP-10) и признак подавления под
+ * устаревшей версией (INSP-6).
+ */
+.pair-sticky {
+  position: sticky;
+  /* От верха окна: шапка развёртывания не липкая, отмерять не от чего и нечего
+     держать в константе. */
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+  padding: 0.5rem 0 0.75rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 1.25rem;
+}
+.pair-sticky .view-toolbar { margin-bottom: 0.5rem; }
+.pair-sticky .pair-state-bar { margin-bottom: 0; }
+
+.pair-state-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.pair-sides {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+/* Идентификаторы, исходы и коды приходят как есть — переносы строк сохраняются,
+   а не склеиваются в одну (INSP-8). Набрано моноширинным: это машинные значения,
+   а не текст о них. */
+.pair-side {
+  flex: 1 1 20rem;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 0.7rem 0.85rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+/* Живое чтение — отдельное действие (INSP-8), и до него обе коробки пусты.
+   Рамка вокруг пустоты утверждает, что сторону прочитали и она ничего не
+   ответила, — а это разные вещи, и вторую платформа сказать не может. */
+.pair-side:empty { display: none; }
+
+/* Сторона живого чтения — исход и под ним ответ. Растягивается колонкой она, а
+   не коробка исхода: иначе `flex: 1 1 20rem` коробки стал бы её высотой. */
+.pair-live-side {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+.pair-live-side .pair-side { flex: none; }
+
+/* Высоту ставит редактор по своему содержимому; предел — здесь, чтобы запись в
+   сотню полей прокручивалась в редакторе, а не растягивала колонку карточки. */
+.live-payload-host {
+  height: 12rem;
+  min-height: 4rem;
+  max-height: 60vh;
+  margin-top: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/*
+ * Две колонки: слева — чем пара является, справа — что платформа о ней помнит.
+ * `minmax(0, 1fr)`, а не `1fr`: по умолчанию элемент сетки не ýже своего
+ * содержимого, и длинное нативное тело в карточке растянуло бы колонку, уведя
+ * СТРАНИЦУ в горизонтальную прокрутку — ровно то, что UI-17.3 запрещает.
+ */
+.pair-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+.pair-column { min-width: 0; }
+
+/* Значение снапшота приходит как есть — URL, токен, заголовок одним словом, —
+   и в колонке карточки ломается, а не прокручивается: обёртка страницу уже
+   защитила, но каноническое значение сверяют с жалобой инцидента рядом
+   (UI-17.1), а сверять его, таская колонку вбок, нельзя. Ломается только
+   колонка значения: `overflow-wrap: anywhere` опускает минимальную ширину до
+   одного знака, и имя поля соседней колонки разорвалось бы посередине. */
+.pair-table td:last-child { overflow-wrap: anywhere; }
+
+/* Ширины на две колонки не хватило — они схлопываются одна под другую, и
+   горизонтальной прокрутки страницы не возникает (UI-17.3). */
+@media (max-width: 1100px) {
+  .pair-columns { grid-template-columns: minmax(0, 1fr); }
+}
+
+/*
+ * Шапка складывается в две строки раньше, чем разделы налезут друг на друга:
+ * четыре раздела с пометкой «ещё нет», поле поиска и выход не помещаются в
+ * одну строку ýже примерно 1200 точек, а сжатые до упора они перекрывают друг
+ * друга — молча, потому что горизонтальной прокрутки у страницы нет.
+ *
+ * Липкости карточки это не касается: она отмеряется от верха окна, а не от
+ * шапки, и работает на всём диапазоне (UI-17.2).
+ */
+@media (max-width: 1200px) {
+  .topbar { flex-wrap: wrap; row-gap: 0.5rem; }
+  .topbar-nav { flex-wrap: wrap; }
+  .topbar-search { flex: 1 1 18rem; }
+}
+
+/* Строка вотермарки стороны, которую поток не опрашивает (OPS-14.4):
+   показана, но приглушена — это приостановленное перечисление, а не
+   отстающее. Слово на экране говорит то же самое; цвет лишь не даёт строке
+   спорить с ним. */
+.watermarks-table tr.watermark-unpolled td { color: var(--muted); }
+
+/* Неподтверждённая строка журнала уничтоженных значений (OCC-1.2): решение без
+   подтверждённой записи. Не цветом — цвет в палитре оставлен тому, что ждёт
+   человека (UI-21), — а начертанием, вместе со словами в колонке «Запись». */
+.discarded-unconfirmed td {
+  font-style: italic;
+}

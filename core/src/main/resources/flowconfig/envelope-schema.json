@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://task-syncronizer/flowconfig/envelope",
+  "title": "Flow configuration envelope",
+  "description": "The only structure the core itself interprets (F3, §8.3): the flow level, its two sides (D79), and its selections (D78). Every other key is a section owned and validated by the capability that registered it — SectionSchemaRegistry, not this file, decides whether such a key is recognized. This file is not the place to add a capability's settings.",
+  "type": "object",
+  "required": ["sides", "selections"],
+  "properties": {
+    "sides": {
+      "description": "Exactly two sides, labelled as entity_pair labels them (D79).",
+      "type": "object",
+      "required": ["A", "B"],
+      "additionalProperties": false,
+      "properties": {
+        "A": {"$ref": "#/$defs/side"},
+        "B": {"$ref": "#/$defs/side"}
+      }
+    },
+    "selections": {
+      "description": "The selections this flow synchronizes (D78). A key here is a label belonging to the flow: it is the addressable level everything keyed by (flow_id, selection, side, scope) is configured at, and the core never sends it to an external system nor requires it to resolve against one. Which records a selection covers is declared per side by the `scope` section (flow-selection), and one selection may span several of a system's own types. A field mapping under a selection therefore describes how a FIELD resolves to canon and back, not how an external TYPE does; where a system requires a type on creation, that value arrives as a mapped field like any other.",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "description": "Selection-level sections, each validated against its owner's registered schema.",
+        "type": "object"
+      }
+    }
+  },
+  "$defs": {
+    "side": {
+      "description": "One side of the flow: which connector serves it, and whether it is the organization's own system. Closed on purpose — a side names a connector and nothing a connector authenticates with (N10, D90, D91).",
+      "type": "object",
+      "required": ["connector"],
+      "additionalProperties": false,
+      "properties": {
+        "connector": {
+          "description": "The connector serving this side. A name, never a credential.",
+          "type": "string",
+          "minLength": 1
+        },
+        "own": {
+          "description": "True on exactly one of the two sides: the organization's own system (F13, F14, D106).",
+          "type": "boolean"
+        },
+        "polled": {
+          "description": "Whether this side is polled for changes (FC-10, D139). Default true. False closes the whole direction out of this side, not only its enumeration: a change found on it by reading the counterpart is not carried, and neither are its links, attachments, comments or deletions — all of it stays outstanding and travels once the flag is back. The side is still written to, read back after a write, read as the counterpart in a comparison, enumerated by the reconciliation pass and access-checked at activation. Only the own side may be false: the external side is the initial load's source (FC-11).",
+          "type": "boolean",
+          "default": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "recordUrls",
+  "description": "Where a record of each side lives, as an address an operator can open (D67, OPS-2). Flow level with the sides as keys inside the subtree, because the configuration has two levels — flow and selection — and no 'side' level: a section configured per side is declared at one of them and keeps the sides as keys of its own, exactly as `scope` does. The collection's address is a property of the deployment rather than of the system, so the connector contract (D8) is not extended for it.",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["template"],
+    "properties": {
+      "template": {
+        "description": "The address, with {id} where the record's identifier goes. Rendered when the incident is raised and stored on the row, never recomputed at read time: recomputing reintroduces the very lookup the row is denormalized to avoid (OPS-2). The consequence is a URL that goes stale if the address changes afterwards — a documented limitation, keyed on a stable external identifier.",
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\{id\\}",
+        "$comment": "The placeholder is required rather than merely documented: a template written without it renders no address at all for every incident of that side, and the document is otherwise accepted with no violation — configuration taken, nothing reported, nothing working."
+      }
+    }
+  }
+}

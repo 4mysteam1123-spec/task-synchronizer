@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "attachments",
+  "description": "Whether this flow carries attachment bytes between its two systems (LINK-31, D16). Flow level, and off unless declared: a flow that says nothing gets no attachment job at all, so it pays neither the advisory lock nor a read. On by default the first release would have pushed the whole attachment history of every configured flow across the deployment, which none of them asked for — the same reason the transfer of deletions is declared (DEL-13). The section carries the declaration and nothing else on purpose: the job's interval and the size limit are properties of the nodes rather than of the document (CD-13, LINK-30), and the native fields the references are read from belong to the mappings section.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["transferAttachments"],
+  "properties": {
+    "transferAttachments": {
+      "description": "Default: absent, which is off. True makes the attachment job carry content present on one side of a pair to the other, deduplicated by SHA-256 of the content (D17). Required inside the section rather than optional, so that a present section and a flow that carries attachments are the same thing.",
+      "type": "boolean"
+    }
+  }
+}

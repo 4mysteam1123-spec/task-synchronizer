@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "changeDetection",
+  "description": "How far back each poll of this selection reaches to absorb the lag between a record being committed in the external system and becoming visible to a query (D4, D38). Declared per selection because the lag belongs to one external system read one way, and a single conservative window imposed on every connector would inflate re-delivery for the ones with little lag and buy nothing. Closed on purpose: the poll interval is NOT declared here. How often a job takes the flow's advisory lock is the serving nodes' throughput question and is a deployment property, next to the initial-load interval — a second place to answer it would give two answers to one question (D60, D62, CD-13).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "overlapWindow": {
+      "description": "ISO-8601 duration Δ. Every cycle queries from (watermark − Δ), never from the watermark itself, so a record that was committed before the last cycle's newest observation but became visible after it is still picked up. Recommended starting values (D38): PT1M–PT2M for a connector querying its system's primary store over REST, PT5M–PT15M for one behind a search index or a read replica. Widening it costs re-delivery, which is always safe (D4); narrowing it past the real lag loses records silently. Independent of the poll interval (D62): the interval says how often the engine looks, Δ says how far back each look reaches. Default: PT5M.",
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

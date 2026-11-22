@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "restore",
+  "description": "Whether this flow re-creates a record under a new external identifier on the side where it is gone (RST-1, D77, D152) — both where a declared master decides it (CR-5, RST-2) and where a record comes back under a tombstone (RST-3). Off unless declared. What a restore does not bring back is the record's history and its former number (D77); comments and attachments come back from the surviving side where their transfers are declared (RST-8). A section declared in a document with neither a master nor a transfer of deletions is refused, because it would do nothing (RST-1.3).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["enabled"],
+  "properties": {
+    "enabled": {
+      "description": "Default: absent, which is off. True makes the platform re-create a record on the side where it is gone, rebinding the same pair (RST-4). Required inside the section rather than optional, so that a section that is present and a flow that restores are the same thing: a section saying nothing would have to be read as one of the two, and both readings are wrong somewhere.",
+      "type": "boolean"
+    }
+  }
+}

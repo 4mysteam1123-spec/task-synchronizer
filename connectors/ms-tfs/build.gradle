@@ -1,0 +1,54 @@
+plugins {
+    id 'java'
+    // The WireMock-hosted TFS fixture has a second consumer: the app module's
+    // end-to-end test drives a real flow against it. Published as test fixtures
+    // rather than copied, so one description of TFS's wire shape serves both —
+    // and none of it reaches the deployable JAR, which packages runtimeClasspath.
+    id 'java-test-fixtures'
+}
+
+// The second connectors:* module, and the first that reaches its external
+// system through a ready-made client library rather than hand-built calls. It
+// knows the platform only through `Connector` and the shapes in
+// core/.../connector/ — no Spring, no jOOQ, no scheduler — and reaches TFS over
+// the Work Item Tracking REST API alone (N2, checked by
+// `checkNoExternalDatabaseDriver` in the root build: `azd` is a thin wrapper
+// over that REST API and is no database driver, D-T1).
+dependencies {
+    implementation project(':core')
+    implementation libs.slf4j.api
+    // io.github.hkarthik7:azd — MIT, Maven Central, built for Java 11 (D-T2).
+    // Its Jackson is declared at a lower version than this catalog's; Gradle
+    // resolves to the higher one, and `MsTfsDependencyResolutionTest` pins that
+    // result so a downgrade is a failing test rather than a deserialization
+    // surprise (task 1.4).
+    implementation libs.azd
+
+    testImplementation libs.bundles.test.unit
+    // The compliance suite every connector runs against its own implementation
+    // (D8): extending it turns the contract's prohibitions into a build failure.
+    testImplementation testFixtures(project(':core'))
+    // TFS stands in as WireMock. The library speaks HTTP to a URL it is given,
+    // so the boundary the contract's prohibitions are observable at stays where
+    // it belongs: D99, D117, D119 and "no credential on the wire" (D90) are
+    // checked on the bytes the connector actually sends (D-T3).
+    testImplementation libs.wiremock
+
+    testFixturesImplementation project(':core')
+    testFixturesImplementation libs.wiremock
+}
+
+// The live test reaches a real TFS collection and is opt-in: an ordinary build
+// must not need one (TFS-17.1). It is skipped by its own assumptions when the
+// environment carries no collection, and excluded by tag as well so a run
+// without `-PliveTfs` does not even construct it.
+tasks.named('test') {
+    // What `MsTfsDependencyResolutionTest` checks the resolved classpath
+    // against, taken from the catalog rather than restated in the test.
+    systemProperty 'expectedJacksonVersion', libs.versions.jackson.get()
+    if (!project.hasProperty('liveTfs')) {
+        useJUnitPlatform {
+            excludeTags 'live'
+        }
+    }
+}
